@@ -1,0 +1,462 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Estadística descriptiva en Excel: de los datos crudos a las conclusiones</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e1-estadistica-descriptiva-excel"
+                  title="Estadística descriptiva en Excel: de los datos crudos a las conclusiones"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Estadística descriptiva en Excel: de los datos crudos a las conclusiones.</li>
+<li>⏱️ <strong>Duración:</strong> 95 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística I.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Manejo básico de Excel (celdas, fórmulas y gráficos). Tener Excel 2016 o posterior, o Excel para la web. Descargar el archivo <a href="recursos/Movilidad%20estudiantil%20-%20datos.xlsx">Movilidad estudiantil - datos.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de estadística descriptiva!</strong></p>
+<p>Vamos a analizar una encuesta de movilidad de 150 estudiantes de una universidad del Oriente antioqueño: de qué municipio vienen, en qué se transportan y cuánto tardan en llegar. Con esos datos vamos a construir, paso a paso, las herramientas de la estadística descriptiva en Excel.</p>
+<p>A lo largo del codelab vas a encontrar notas, ejemplos, ejercicios y advertencias como estas:</p>
+<aside class="special"><p><strong>Nota:</strong> La estadística descriptiva resume y organiza los datos que tenemos; no intenta sacar conclusiones sobre una población más grande. Eso lo hace la estadística inferencial, que verás en Estadística II.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> En Excel en español los argumentos de las funciones se separan con punto y coma (<code>;</code>) y los decimales con coma. Si tu Excel está en inglés, usa coma (<code>,</code>) y los nombres de las funciones en inglés.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Movilidad%20estudiantil%20-%20datos.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (Excel): Movilidad estudiantil - datos.xlsx</paper-button></a></p>
+
+<p><a href="recursos/Movilidad%20estudiantil%20-%20datos.csv" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (CSV): Movilidad estudiantil - datos.csv</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Construir una tabla de distribución de frecuencias con intervalos de clase.</li>
+<li>Calcular e interpretar medidas de tendencia central, posición y variabilidad.</li>
+<li>Resumir datos con tablas dinámicas.</li>
+<li>Elegir y construir el diagrama adecuado para cada tipo de variable.</li>
+</ul>
+<p>El recorrido tiene cuatro partes: primero revisamos los datos y sus tipos de variables; luego construimos la tabla de frecuencias; después calculamos las medidas de resumen; y al final usamos tablas dinámicas y diagramas para comparar grupos.</p>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="10">
+        <h2 is-upgraded>Tipos de variables</h2>
+<p>Antes de calcular cualquier cosa hay que saber qué tipo de variable tenemos, porque de eso depende qué medidas y gráficos tienen sentido.</p>
+<table>
+<thead>
+<tr>
+<th>Variable del archivo</th>
+<th>Tipo</th>
+<th>Ejemplo de resumen adecuado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Municipio</td>
+<td>Cualitativa nominal</td>
+<td>Frecuencias y porcentajes, diagrama de barras</td>
+</tr>
+<tr>
+<td>Medio de transporte</td>
+<td>Cualitativa nominal</td>
+<td>Frecuencias y porcentajes, diagrama de barras</td>
+</tr>
+<tr>
+<td>Jornada</td>
+<td>Cualitativa nominal (dos categorías)</td>
+<td>Proporción</td>
+</tr>
+<tr>
+<td>Semestre</td>
+<td>Cuantitativa discreta</td>
+<td>Frecuencias, mediana</td>
+</tr>
+<tr>
+<td>Tiempo de desplazamiento (min)</td>
+<td>Cuantitativa continua</td>
+<td>Histograma, media, desviación estándar</td>
+</tr>
+<tr>
+<td>Gasto semanal en transporte (COP)</td>
+<td>Cuantitativa continua</td>
+<td>Histograma, mediana, cuartiles</td>
+</tr>
+</tbody>
+</table>
+<h2 is-upgraded>Medidas de resumen</h2>
+<ul>
+<li><strong>Tendencia central:</strong> dónde se ubica el centro de los datos. La <strong>media</strong> es el promedio: $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. La <strong>mediana</strong> es el valor que deja la mitad de los datos a cada lado. La <strong>moda</strong> es el valor más frecuente.</li>
+<li><strong>Posición:</strong> los <strong>cuartiles</strong> dividen los datos ordenados en cuatro partes iguales. $Q_1$ deja el 25 % de los datos por debajo y $Q_3$ el 75 %.</li>
+<li><strong>Variabilidad:</strong> qué tan dispersos están los datos. La <strong>varianza muestral</strong> es $s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2$, la <strong>desviación estándar</strong> es $s=\sqrt{s^2}$ y el <strong>coeficiente de variación</strong> es $CV = \frac{s}{\bar{x}}\times 100\%$.</li>
+</ul>
+<aside class="special"><p><strong>Ejemplo:</strong> Los tiempos de cinco estudiantes son 20, 25, 30, 35 y 90 minutos.</p>
+<p>La media es $\frac{20+25+30+35+90}{5} = 40$ minutos y la mediana es 30 minutos.</p>
+<p>La media queda por encima de cuatro de los cinco datos porque el valor de 90 la "jala" hacia arriba. La mediana no se ve afectada por ese valor extremo: por eso se dice que es una medida <strong>robusta</strong>.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Para los mismos cinco tiempos, calcula a mano el rango y la desviación estándar muestral. Luego verifica tu resultado en Excel con <code>=DESVEST.M(20;25;30;35;90)</code>.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Preparar los datos" duration="5">
+        <ol>
+<li>Abre el archivo <a href="recursos/Movilidad%20estudiantil%20-%20datos.xlsx">Movilidad estudiantil - datos.xlsx</a>. La hoja <strong>Datos</strong> tiene 150 filas, una por estudiante.</li>
+<li>Haz clic en cualquier celda de los datos. Verás la pestaña <strong>Diseño de tabla</strong>: los datos ya están en formato de <strong>tabla de Excel</strong> con el nombre <code>Datos</code>.</li>
+<li>Revisa cada columna y confirma su tipo con la tabla del paso anterior.</li>
+</ol>
+<aside class="special"><p><strong>Nota:</strong> Trabajar con una tabla de Excel tiene una gran ventaja: puedes usar <strong>referencias estructuradas</strong>, como <code>Datos[Tiempo de desplazamiento (min)]</code>, en lugar de rangos como <code>F2:F151</code>. Si se agregan filas, las fórmulas se actualizan solas.</p></aside>
+<ol start="4">
+<li>Crea una hoja nueva llamada <strong>Análisis</strong>. Ahí vas a hacer todos los cálculos de este codelab.</li>
+</ol>
+<aside class="warning"><p><strong>Advertencia:</strong> No modifiques la hoja <strong>Datos</strong>. Si necesitas ordenar o filtrar, hazlo sobre una copia o usa los filtros de la tabla sin borrar filas.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Tabla de frecuencias con intervalos" duration="15">
+        <p>Vamos a agrupar el <strong>tiempo de desplazamiento</strong> en intervalos de clase. Para eso necesitamos el número de clases y su ancho.</p>
+<h2 is-upgraded>Paso 1: número de clases y ancho</h2>
+<p>En la hoja <strong>Análisis</strong> escribe estas fórmulas (la columna A es la etiqueta y la B la fórmula):</p>
+<table>
+<thead>
+<tr>
+<th>Celda</th>
+<th>Etiqueta</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>n</td>
+<td><code>=CONTAR(Datos[Tiempo de desplazamiento (min)])</code></td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Mínimo</td>
+<td><code>=MIN(Datos[Tiempo de desplazamiento (min)])</code></td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Máximo</td>
+<td><code>=MAX(Datos[Tiempo de desplazamiento (min)])</code></td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Rango</td>
+<td><code>=B3-B2</code></td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Número de clases (Sturges)</td>
+<td><code>=REDONDEAR.MAS(1+3,322*LOG10(B1);0)</code></td>
+</tr>
+<tr>
+<td>B6</td>
+<td>Ancho de clase</td>
+<td><code>=REDONDEAR.MAS(B4/B5;0)</code></td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>regla de Sturges</strong> propone $k = 1 + 3{,}322\log_{10}(n)$ clases. Con $n = 150$, $k \approx 8{,}2$, que redondeamos hacia arriba a 9 clases.</p>
+<aside class="special"><p><strong>Punto de control:</strong> Debes obtener n = 150, mínimo = 8, máximo = 80, rango = 72, 9 clases y ancho de clase = 8 minutos.</p></aside>
+<h2 is-upgraded>Paso 2: límites y frecuencias</h2>
+<ol>
+<li>En D2 escribe el primer límite inferior: <code>=B2</code> (8). En D3 escribe <code>=D2+$B$6</code> y arrastra hasta D10.</li>
+<li>En E2 escribe el límite superior: <code>=D2+$B$6</code> y arrastra hasta E10.</li>
+<li>En F2 cuenta los datos de cada intervalo $[L_i, L_s)$:</li>
+</ol>
+<pre><code>=CONTAR.SI.CONJUNTO(Datos[Tiempo de desplazamiento (min)];&quot;&gt;=&quot;&amp;D2;Datos[Tiempo de desplazamiento (min)];&quot;&lt;&quot;&amp;E2)
+</code></pre>
+<ol start="4">
+<li>Para el <strong>último intervalo</strong> cambia <code>"&lt;"</code> por <code>"&lt;="</code> para incluir el valor máximo (80).</li>
+<li>Completa las columnas de frecuencia acumulada ($F_i$), relativa ($h_i = f_i/n$) y relativa acumulada ($H_i$).</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> Tu tabla debe quedar así.</p>
+
+<table>
+<thead>
+<tr>
+<th>Intervalo (min)</th>
+<th>$f_i$</th>
+<th>$F_i$</th>
+<th>$h_i$</th>
+<th>$H_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[8, 16)</td>
+<td>3</td>
+<td>3</td>
+<td>2,0 %</td>
+<td>2,0 %</td>
+</tr>
+<tr>
+<td>[16, 24)</td>
+<td>21</td>
+<td>24</td>
+<td>14,0 %</td>
+<td>16,0 %</td>
+</tr>
+<tr>
+<td>[24, 32)</td>
+<td>34</td>
+<td>58</td>
+<td>22,7 %</td>
+<td>38,7 %</td>
+</tr>
+<tr>
+<td>[32, 40)</td>
+<td>26</td>
+<td>84</td>
+<td>17,3 %</td>
+<td>56,0 %</td>
+</tr>
+<tr>
+<td>[40, 48)</td>
+<td>20</td>
+<td>104</td>
+<td>13,3 %</td>
+<td>69,3 %</td>
+</tr>
+<tr>
+<td>[48, 56)</td>
+<td>25</td>
+<td>129</td>
+<td>16,7 %</td>
+<td>86,0 %</td>
+</tr>
+<tr>
+<td>[56, 64)</td>
+<td>18</td>
+<td>147</td>
+<td>12,0 %</td>
+<td>98,0 %</td>
+</tr>
+<tr>
+<td>[64, 72)</td>
+<td>1</td>
+<td>148</td>
+<td>0,7 %</td>
+<td>98,7 %</td>
+</tr>
+<tr>
+<td>[72, 80]</td>
+<td>2</td>
+<td>150</td>
+<td>1,3 %</td>
+<td>100,0 %</td>
+</tr>
+</tbody>
+</table></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Con la tabla responde: ¿qué porcentaje de estudiantes tarda menos de 40 minutos en llegar? ¿Y 56 minutos o más?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Medidas de tendencia central y posición" duration="10">
+        <p>Agrega estas medidas a la hoja <strong>Análisis</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula en Excel (español)</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media</td>
+<td><code>=PROMEDIO(Datos[Tiempo de desplazamiento (min)])</code></td>
+<td>38,24</td>
+</tr>
+<tr>
+<td>Mediana</td>
+<td><code>=MEDIANA(Datos[Tiempo de desplazamiento (min)])</code></td>
+<td>35</td>
+</tr>
+<tr>
+<td>Moda</td>
+<td><code>=MODA.UNO(Datos[Tiempo de desplazamiento (min)])</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td>Primer cuartil</td>
+<td><code>=CUARTIL.INC(Datos[Tiempo de desplazamiento (min)];1)</code></td>
+<td>27</td>
+</tr>
+<tr>
+<td>Tercer cuartil</td>
+<td><code>=CUARTIL.INC(Datos[Tiempo de desplazamiento (min)];3)</code></td>
+<td>49,75</td>
+</tr>
+<tr>
+<td>Percentil 90</td>
+<td><code>=PERCENTIL.INC(Datos[Tiempo de desplazamiento (min)];0,9)</code></td>
+<td>(calcúlalo)</td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Interpretación:</strong> La mitad de los estudiantes tarda 35 minutos o menos en llegar. Como la media (38,24) es mayor que la mediana (35), la distribución tiene una <strong>asimetría positiva</strong>: hay algunos estudiantes con tiempos largos que suben el promedio.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> <code>MODA.UNO</code> devuelve una sola moda, la primera que encuentra. Si hay varios valores con la misma frecuencia máxima, usa <code>MODA.VARIOS</code> para verlos todos. En variables continuas la moda de los datos individuales suele ser poco útil; es mejor hablar del <strong>intervalo modal</strong>, que aquí es [24, 32).</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Medidas de variabilidad" duration="10">
+        <table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula en Excel (español)</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rango intercuartílico</td>
+<td><code>=CUARTIL.INC(...;3)-CUARTIL.INC(...;1)</code></td>
+<td>22,75</td>
+</tr>
+<tr>
+<td>Varianza muestral</td>
+<td><code>=VAR.S(Datos[Tiempo de desplazamiento (min)])</code></td>
+<td>205,07</td>
+</tr>
+<tr>
+<td>Desviación estándar</td>
+<td><code>=DESVEST.M(Datos[Tiempo de desplazamiento (min)])</code></td>
+<td>14,32</td>
+</tr>
+<tr>
+<td>Coeficiente de variación</td>
+<td><code>=DESVEST.M(...)/PROMEDIO(...)</code> con formato de porcentaje</td>
+<td>37,4 %</td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Interpretación:</strong> En promedio, los tiempos se alejan unos 14 minutos de la media. Un coeficiente de variación del 37 % indica una variabilidad alta: no todos los estudiantes viven a una distancia parecida del campus.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> <code>DESVEST.M</code> y <code>VAR.S</code> dividen entre $n-1$ (muestra). <code>DESVEST.P</code> y <code>VAR.P</code> dividen entre $n$ (población). Como nuestros 150 estudiantes son una muestra de todos los estudiantes, usamos las versiones muestrales.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Calcula la media, la mediana y la desviación estándar del <strong>gasto semanal en transporte</strong>. ¿Cuál medida de tendencia central describe mejor el gasto típico? Pista: hay estudiantes que no gastan nada porque caminan o van en bicicleta.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Tablas dinámicas" duration="15">
+        <p>Una <strong>tabla dinámica</strong> resume miles de filas en segundos, sin escribir fórmulas. Vamos a usarla para comparar grupos.</p>
+<h2 is-upgraded>Tabla 1: estudiantes por medio de transporte</h2>
+<ol>
+<li>Haz clic dentro de la tabla de datos y ve a <strong>Insertar &gt; Tabla dinámica &gt; Nueva hoja de cálculo</strong>.</li>
+<li>Arrastra <strong>Medio de transporte</strong> al área <strong>Filas</strong>.</li>
+<li>Arrastra <strong>ID</strong> al área <strong>Valores</strong>. Cambia el cálculo a <strong>Recuento</strong> (clic en el campo &gt; Configuración de campo de valor &gt; Recuento).</li>
+<li>Agrega otra vez <strong>ID</strong> a <strong>Valores</strong> y en <strong>Mostrar valores como</strong> elige <strong>% del total general</strong>.</li>
+</ol>
+<p><img alt="Distribución por medio de transporte" src="img/63fc76c58adce446.png" /></p>
+<h2 is-upgraded>Tabla 2: tiempo promedio por municipio</h2>
+<ol>
+<li>Crea otra tabla dinámica con <strong>Municipio</strong> en <strong>Filas</strong>.</li>
+<li>Lleva <strong>Tiempo de desplazamiento (min)</strong> a <strong>Valores</strong> y resume por <strong>Promedio</strong>.</li>
+<li>Ordena de menor a mayor.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> Rionegro tiene el menor tiempo promedio (27,3 minutos, 56 estudiantes). El mayor es El Retiro (47,1 minutos), aunque solo hay 8 estudiantes de ese municipio.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Un promedio calculado con pocos datos (como los 8 estudiantes de El Retiro) es poco estable. Siempre reporta el número de datos junto al promedio de cada grupo.</p></aside>
+<h2 is-upgraded>Tabla 3: tabla de contingencia</h2>
+<p>Pon <strong>Municipio</strong> en <strong>Filas</strong>, <strong>Medio de transporte</strong> en <strong>Columnas</strong> y el recuento de <strong>ID</strong> en <strong>Valores</strong>. Obtienes una tabla de contingencia, que relaciona dos variables cualitativas. La volverás a usar en el codelab de probabilidad.</p>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Diagramas" duration="10">
+        <p>Cada tipo de variable tiene su gráfico. Construye estos tres:</p>
+<h2 is-upgraded>Histograma (variable cuantitativa continua)</h2>
+<p>Selecciona la columna de frecuencias absolutas de tu tabla de intervalos y ve a <strong>Insertar &gt; Gráfico de columnas</strong>. En el formato de la serie, pon el <strong>ancho del intervalo</strong> en 0 % para que las barras queden pegadas, como en un histograma.</p>
+<p><img alt="Histograma del tiempo de desplazamiento" src="img/93737e208575844b.png" /></p>
+<h2 is-upgraded>Diagrama de caja y bigotes (comparar grupos)</h2>
+<p>Selecciona las columnas <strong>Medio de transporte</strong> y <strong>Tiempo de desplazamiento (min)</strong> y ve a <strong>Insertar &gt; Gráfico estadístico &gt; Cajas y bigotes</strong>.</p>
+<p><img alt="Diagrama de cajas por medio de transporte" src="img/cc8e63e07472abbd.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Los estudiantes que llegan en bus tardan más (mediana cercana a 50 minutos) y sus tiempos son más variables. Quienes caminan o van en bicicleta tienen los tiempos más cortos, porque viven cerca del campus.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> No uses un diagrama circular para una variable cuantitativa, ni un histograma para una variable cualitativa. Los diagramas circulares solo funcionan bien con pocas categorías que suman un todo.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="10">
+        <p>Responde con un párrafo corto para cada pregunta, apoyándote en tablas dinámicas, medidas y gráficos:</p>
+<ol>
+<li>¿Qué medio de transporte usa la mayoría de los estudiantes de La Ceja? ¿Y los de Rionegro?</li>
+<li>Compara el gasto semanal en transporte entre quienes usan bus y quienes usan moto, con la mediana y el rango intercuartílico.</li>
+<li>¿La jornada (diurna o nocturna) cambia el tiempo de desplazamiento? Justifica con una medida de tendencia central y una de variabilidad.</li>
+</ol>
+<aside class="special"><p><strong>Nota:</strong> Cuando termines, compara tus resultados con los puntos de control de cada paso. Tu docente tiene un archivo de solución con todas las fórmulas del codelab.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ahora puedes tomar un conjunto de datos crudos y convertirlo en tablas, medidas y gráficos que cuentan una historia.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Identificar el tipo de cada variable y elegir cómo resumirla.</li>
+<li>Construir una tabla de frecuencias con intervalos usando la regla de Sturges.</li>
+<li>Calcular e interpretar media, mediana, moda, cuartiles, varianza, desviación estándar y coeficiente de variación.</li>
+<li>Resumir y comparar grupos con tablas dinámicas.</li>
+<li>Construir histogramas, diagramas de caja y diagramas de barras.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Medidas de forma: asimetría (<code>COEFICIENTE.ASIMETRIA</code>) y curtosis (<code>CURTOSIS</code>).</li>
+<li>Detección de valores atípicos con la regla de 1,5 veces el rango intercuartílico.</li>
+<li>Segmentación de datos y gráficos dinámicos para crear tableros.</li>
+<li>Análisis de datos multivariados con tablas de contingencia.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson.</p>
+<p>Anderson, D. R., Sweeney, D. J. y Williams, T. A. (2019). <em>Estadística para negocios y economía</em> (13.ª ed.). Cengage Learning.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Crear una tabla dinámica: <a target="_blank" href="https://support.microsoft.com/es-es/Excel/get-started/create-a-pivottable-to-analyze-worksheet-data">Soporte de Microsoft – Tablas dinámicas</a></li>
+<li>Datos de ejemplo del codelab: <a href="recursos/Movilidad%20estudiantil%20-%20datos.xlsx">Movilidad estudiantil - datos.xlsx</a> (datos simulados con fines didácticos).</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

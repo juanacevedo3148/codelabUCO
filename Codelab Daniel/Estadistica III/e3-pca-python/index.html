@@ -1,0 +1,225 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Análisis de componentes principales (PCA) con Python: resumir 13 variables en 2</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e3-pca-python"
+                  title="Análisis de componentes principales (PCA) con Python: resumir 13 variables en 2"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Análisis de componentes principales (PCA) con Python: resumir 13 variables en 2.</li>
+<li>⏱️ <strong>Duración:</strong> 85 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística III.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Python con NumPy, pandas y Matplotlib. Nociones de álgebra lineal (matrices, vectores y valores propios) y de varianza y correlación. Google Colab o Python con scikit-learn.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de análisis de componentes principales!</strong></p>
+<p>Tenemos 178 vinos de tres cultivares italianos, y de cada uno se midieron 13 propiedades químicas: alcohol, acidez, fenoles, intensidad de color, entre otras. Es imposible dibujar 13 dimensiones. El PCA encuentra unas pocas direcciones que concentran la mayor parte de la información, y con solo dos de ellas vamos a poder ver los tres cultivares separados en un plano.</p>
+<aside class="special"><p><strong>Nota:</strong> El PCA es un método de aprendizaje <strong>no supervisado</strong>: no usa la etiqueta del cultivar para construir los componentes. Las etiquetas solo las usamos al final para colorear el gráfico y comprobar que el resumen conserva la estructura de los datos.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> El PCA busca direcciones de máxima <strong>varianza</strong>. Si las variables están en escalas muy distintas (la prolina va de 278 a 1680 y el tono, `hue`, de 0,48 a 1,71), la de mayor escala domina todo. Casi siempre hay que estandarizar antes.</p></aside>
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Explicar qué es un componente principal y cómo se relaciona con los valores y vectores propios.</li>
+<li>Calcular el PCA a mano con NumPy y con scikit-learn.</li>
+<li>Elegir cuántos componentes conservar.</li>
+<li>Interpretar las cargas y un biplot.</li>
+<li>Usar el PCA como paso previo a un modelo de clasificación.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="15">
+        <h2 is-upgraded>La idea</h2>
+<p>Un componente principal es una combinación lineal de las variables originales:</p>
+<p>$$PC_1 = a_{11}z_1 + a_{12}z_2 + \cdots + a_{1p}z_p$$</p>
+<p>Los coeficientes $a_{1j}$ (las <strong>cargas</strong>) se eligen para que $PC_1$ tenga la máxima varianza posible, con la condición $\sum_j a_{1j}^2 = 1$. El segundo componente hace lo mismo con la condición adicional de no estar correlacionado con el primero, y así sucesivamente.</p>
+<h2 is-upgraded>La solución: valores y vectores propios</h2>
+<p>Si $\mathbf{Z}$ son los datos estandarizados y $\mathbf{C}$ es su matriz de covarianza (que en este caso es la matriz de correlación), entonces:</p>
+<p>$$\mathbf{C}\,\mathbf{a}_k = \lambda_k\,\mathbf{a}_k$$</p>
+<ul>
+<li>El vector propio $\mathbf{a}_k$ contiene las cargas del componente $k$.</li>
+<li>El valor propio $\lambda_k$ es la varianza de ese componente.</li>
+<li>La proporción de varianza explicada por el componente $k$ es $\lambda_k / \sum_j \lambda_j$.</li>
+</ul>
+<aside class="special"><p><strong>Ejemplo:</strong> Con dos variables estandarizadas con correlación $r = 0{,}8$, la matriz de correlación es $\begin{pmatrix} 1 &amp; 0{,}8 \\ 0{,}8 &amp; 1 \end{pmatrix}$.</p>
+<p>Sus valores propios son $1 + 0{,}8 = 1{,}8$ y $1 - 0{,}8 = 0{,}2$. El primer componente explica $1{,}8/2 = 90\%$ de la varianza: las dos variables dicen casi lo mismo, y un solo eje las resume.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Repite el ejemplo con $r = 0$. ¿Cuánta varianza explica el primer componente? ¿Tiene sentido reducir la dimensión en ese caso?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Cargar y estandarizar" duration="10">
+        <pre><code class="language-Python">import numpy as np, pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+wine = load_wine(as_frame=True)
+X, y = wine.data, wine.target
+print(X.shape)                                   # (178, 13)
+X.describe().T[[&quot;mean&quot;, &quot;std&quot;]].round(2)
+</code></pre>
+<p>Fíjate en las desviaciones estándar: la de <code>proline</code> es 314,9 y la de <code>hue</code> es 0,23. Por eso estandarizamos: cada variable queda con media 0 y desviación estándar 1.</p>
+<pre><code class="language-Python">Z = StandardScaler().fit_transform(X)
+</code></pre>
+<p><img alt="Varianza explicada con y sin estandarizar" src="img/6f300a17f7554d19.png" /></p>
+<aside class="special"><p><strong>Punto de control:</strong> Sin estandarizar, el primer componente "explica" el 99,8 % de la varianza. No es que los datos sean unidimensionales: es que ese componente es casi solo la prolina, la variable con mayor escala. Al estandarizar, la varianza se reparte entre varios componentes.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="PCA a mano con NumPy" duration="10">
+        <pre><code class="language-Python">C = np.cov(Z, rowvar=False)              # matriz 13 x 13
+valores, vectores = np.linalg.eigh(C)    # eigh: para matrices simétricas
+orden = np.argsort(valores)[::-1]        # de mayor a menor
+valores, vectores = valores[orden], vectores[:, orden]
+
+print(&quot;Valores propios:&quot;, valores.round(3))
+print(&quot;Varianza explicada:&quot;, (valores / valores.sum()).round(3))
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> Los tres primeros valores propios son 4,732; 2,511 y 1,454. Los dos primeros componentes explican el 36,2 % y el 19,2 % de la varianza.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> El signo de un vector propio es arbitrario: si $\mathbf{a}$ es vector propio, $-\mathbf{a}$ también lo es. Por eso tus cargas pueden salir con el signo contrario a las de un compañero o a las de scikit-learn. La interpretación no cambia.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="PCA con scikit-learn" duration="10">
+        <pre><code class="language-Python">pca = PCA()
+scores = pca.fit_transform(Z)            # coordenadas de cada vino en los componentes
+
+print(&quot;Varianza explicada:&quot;, pca.explained_variance_ratio_.round(3))
+print(&quot;Acumulada:&quot;, np.cumsum(pca.explained_variance_ratio_).round(3))
+</code></pre>
+<h2 is-upgraded>¿Cuántos componentes conservar?</h2>
+<p>Hay tres criterios habituales:</p>
+<ol>
+<li><strong>Varianza acumulada:</strong> conservar los componentes necesarios para llegar a un umbral, por ejemplo el 80 %. Aquí hacen falta 5.</li>
+<li><strong>Criterio de Kaiser:</strong> conservar los componentes con valor propio mayor que 1. Aquí son 3.</li>
+<li><strong>Codo del gráfico de sedimentación:</strong> el punto en que la curva deja de bajar bruscamente.</li>
+</ol>
+<p><img alt="Gráfico de sedimentación y varianza acumulada" src="img/4dc349f660dc9603.png" /></p>
+<aside class="warning"><p><strong>Ejercicio:</strong> Usa <code>PCA(n_components=0.90)</code>. scikit-learn elige automáticamente cuántos componentes hacen falta para el 90 % de la varianza. ¿Cuántos elige?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Interpretar cargas y biplot" duration="15">
+        <pre><code class="language-Python">cargas = pd.DataFrame(pca.components_[:2].T, index=X.columns, columns=[&quot;PC1&quot;, &quot;PC2&quot;])
+cargas.round(3).sort_values(&quot;PC1&quot;)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> Las cargas más altas del PC1 son <code>flavanoids</code> (0,42), <code>total_phenols</code> (0,40) y <code>od280/od315</code> (0,38), y las más negativas son <code>nonflavanoid_phenols</code> (−0,30) y <code>malic_acid</code> (−0,25). En el PC2 dominan <code>color_intensity</code> (0,53) y <code>alcohol</code> (0,48).</p></aside>
+<p>Con eso podemos ponerles nombre a los ejes: el <strong>PC1 mide el contenido de fenoles</strong> del vino y el <strong>PC2 mide su intensidad de color y su grado alcohólico</strong>.</p>
+<pre><code class="language-Python">plt.scatter(scores[:, 0], scores[:, 1], c=y, cmap=&quot;viridis&quot;)
+plt.xlabel(&quot;PC1&quot;); plt.ylabel(&quot;PC2&quot;); plt.show()
+</code></pre>
+<p><img alt="Biplot de los vinos en los dos primeros componentes" src="img/ccc991bb563ffc84.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Con solo dos componentes (55,4 % de la varianza) los tres cultivares quedan casi separados. El cultivar 0 tiene muchos fenoles (derecha). El cultivar 2 tiene pocos fenoles y mucho color (arriba a la izquierda). El cultivar 1 tiene poco color y alcohol (abajo). Las flechas del biplot muestran hacia dónde crece cada variable.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reconstrucción y uso antes de un modelo" duration="10">
+        <h2 is-upgraded>Perder información a propósito</h2>
+<p>Al quedarnos con $k$ componentes descartamos parte de la información. Podemos medir cuánta reconstruyendo los datos:</p>
+<pre><code class="language-Python">for k in [2, 5, 8, 13]:
+    p = PCA(n_components=k).fit(Z)
+    Zr = p.inverse_transform(p.transform(Z))
+    print(k, &quot;componentes -&gt; error cuadrático medio:&quot;, round(np.mean((Z - Zr) ** 2), 3))
+</code></pre>
+<p>El error baja de 0,446 con 2 componentes a 0,198 con 5 y a 0 con los 13: con todos los componentes la reconstrucción es exacta.</p>
+<h2 is-upgraded>PCA dentro de un pipeline</h2>
+<pre><code class="language-Python">from sklearn.pipeline import make_pipeline
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+
+for k in [1, 2, 3, 5, 13]:
+    modelo = make_pipeline(StandardScaler(), PCA(n_components=k),
+                           LogisticRegression(max_iter=1000))
+    acc = cross_val_score(modelo, X, y, cv=5).mean()
+    print(f&quot;{k:2d} componentes -&gt; exactitud media: {acc:.3f}&quot;)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> Con 2 componentes la exactitud ya es de 0,955; con 5 llega a 0,978 y con las 13 variables a 0,983. Reducimos el modelo de 13 a 5 variables perdiendo apenas medio punto de exactitud.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> El escalador y el PCA deben ajustarse solo con los datos de entrenamiento. Por eso los ponemos dentro de un <code>pipeline</code>: en cada pliegue de la validación cruzada se ajustan de nuevo sin "ver" los datos de prueba. Si estandarizas y aplicas PCA a todo el dataset antes de dividirlo, filtras información de la prueba al entrenamiento.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>Aplica PCA al dataset <code>load_breast_cancer()</code> de scikit-learn (30 variables). ¿Cuántos componentes necesitas para el 90 % de la varianza? Haz el gráfico de los dos primeros componentes coloreado por diagnóstico.</li>
+<li>Escribe un párrafo que explique a un enólogo qué significan los dos primeros componentes de los vinos, sin usar las palabras "vector propio".</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya puedes reducir la dimensión de un conjunto de datos, interpretar lo que queda y usarlo dentro de un modelo.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Qué es un componente principal y por qué se obtiene de los valores y vectores propios de la matriz de covarianza.</li>
+<li>Por qué hay que estandarizar antes del PCA.</li>
+<li>Cómo calcular el PCA con NumPy y con scikit-learn.</li>
+<li>Cómo elegir el número de componentes y cómo interpretar cargas y biplots.</li>
+<li>Cómo usar el PCA dentro de un pipeline sin filtrar información.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Descomposición en valores singulares (SVD), que es como scikit-learn calcula el PCA.</li>
+<li>Análisis factorial.</li>
+<li>Métodos no lineales de reducción de dimensión: t-SNE y UMAP.</li>
+<li>Agrupamiento (K-Means) sobre los componentes principales.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Jolliffe, I. T. y Cadima, J. (2016). Principal component analysis: a review and recent developments. <em>Philosophical Transactions of the Royal Society A</em>, 374(2065), 20150202.</p>
+<p>James, G., Witten, D., Hastie, T. y Tibshirani, R. (2023). <em>An Introduction to Statistical Learning with Applications in Python</em>. Springer.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>PCA en scikit-learn: <a target="_blank" href="https://scikit-learn.org/stable/modules/decomposition.html#pca">Guía de usuario – Decomposition</a></li>
+<li>Dataset de vinos: <a target="_blank" href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html">load_wine</a></li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "io2-programacion-entera-binarias-solver",
+  "duration": 85,
+  "title": "Programación entera con variables binarias: ¿dónde abrir los centros de distribución?",
+  "summary": "Programación entera con variables binarias: localización de centros de distribución con costos fijos, resuelta con Solver de Excel",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "investigacion-de-operaciones",
+    "optimizacion"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "io2-programacion-entera-binarias-solver"
+}

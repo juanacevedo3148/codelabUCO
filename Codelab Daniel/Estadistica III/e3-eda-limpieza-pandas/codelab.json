@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e3-eda-limpieza-pandas",
+  "duration": 90,
+  "title": "EDA y limpieza de datos con pandas: del archivo sucio al dataset confiable",
+  "summary": "Análisis exploratorio de datos y limpieza con pandas: duplicados, texto inconsistente, valores faltantes, atípicos y visualización",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "python",
+    "data-science",
+    "estadistica"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e3-eda-limpieza-pandas"
+}

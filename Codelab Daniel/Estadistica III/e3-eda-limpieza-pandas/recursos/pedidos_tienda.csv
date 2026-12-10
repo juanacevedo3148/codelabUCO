@@ -1,0 +1,1219 @@
+id_pedido,fecha,ciudad,categoria,metodo_pago,edad_cliente,unidades,monto,tiempo_entrega_dias,calificacion
+10757,2026-09-28,Rionegro,Tecnología,PSE,35.0,3,1690700.0,6.0,3.0
+10892,2026-03-06,Rionegro,Hogar,Nequi,,1,191600.0,7.0,4.0
+10711,2026-03-21,Cali,Tecnología,Nequi,25.0,1,867000.0,6.0,4.0
+11058,2026-04-05,Barranquilla,Libros,Tarjeta de crédito,38.0,5,137100.0,5.0,5.0
+10514,2026-04-29,Bogotá,Hogar,Tarjeta de crédito,34.0,3,132000.0,4.0,4.0
+11002,2026-10-18,Medellín,Hogar,Tarjeta de crédito,37.0,2,296100.0,4.0,3.0
+10408,2026-09-06,Medellín,Hogar,Tarjeta de crédito,32.0,4,314500.0,2.0,5.0
+10048,2026-01-05,Rionegro,Tecnología,PSE,36.0,5,3727400.0,2.0,4.0
+10227,2026-10-01,Rionegro,Tecnología,PSE,38.0,1,1290500.0,2.0,3.0
+10147,2026-06-23,Cali,Tecnología,Tarjeta de crédito,45.0,1,378300.0,3.0,5.0
+10997,2026-04-30,Bogotá,Deportes,Nequi,35.0,3,202200.0,3.0,4.0
+11134,2026-11-23,Bogotá,Hogar,Nequi,31.0,4,258600.0,1.0,5.0
+11136,2026-08-14,Bogotá,Libros,Tarjeta de crédito,29.0,3,171800.0,1.0,5.0
+10100,2026-07-03,Bogotá,Libros,PSE,29.0,2,167300.0,4.0,4.0
+10629,2026-08-01,Cali,Tecnología,Tarjeta de crédito,43.0,1,822000.0,5.0,3.0
+10329,2026-03-28,Bogota,Tecnología,Contraentrega,23.0,5,3030500.0,3.0,3.0
+10622,2026-03-03,Cali,Tecnología,Tarjeta de crédito,35.0,1,1162000.0,3.0,5.0
+10664,2026-10-22,Rionegro,Deportes,Contraentrega,41.0,3,886800.0,1.0,5.0
+10472,2026-05-04,Cali,Libros,Nequi,32.0,5,462500.0,4.0,
+10791,2026-04-14,Medellín,Tecnología,Nequi,39.0,3,669800.0,1.0,5.0
+10764,2026-06-25,Cali,Ropa,PSE,43.0,2,328400.0,4.0,5.0
+10441,2026-02-18,Barranquilla,Libros,Nequi,27.0,3,263100.0,4.0,4.0
+10642,2026-10-09,Cali,Deportes,PSE,36.0,5,398700.0,2.0,5.0
+10240,2026-06-22,Bogotá,Ropa,PSE,36.0,2,408200.0,4.0,5.0
+10878,2026-05-18,Cali,Tecnología,Tarjeta de crédito,27.0,4,,3.0,3.0
+10356,2026-02-26,Medellín,Tecnología,Tarjeta de crédito,28.0,2,1978200.0,2.0,5.0
+11152,2026-03-19,Barranquilla,Tecnología,PSE,24.0,1,1314200.0,7.0,1.0
+10784,2026-05-04,Medellín,Deportes,PSE,36.0,1,244600.0,2.0,4.0
+10657,2026-02-26,Bogotá,Tecnología,Nequi,29.0,4,4220600.0,2.0,5.0
+10103,2026-01-12,Barranquilla,Libros,Tarjeta de crédito,,5,121700.0,2.0,5.0
+10021,2026-02-25,Bogotá,Ropa,Nequi,42.0,2,197500.0,4.0,5.0
+10274,2026-08-28,Medellín,Tecnología,Contraentrega,22.0,2,1199400.0,4.0,5.0
+11198,2026-11-06,Bogotá,Deportes,Tarjeta de crédito,34.0,5,464900.0,2.0,
+10269,2026-01-23,Medellín,Tecnología,Nequi,37.0,2,1296400.0,3.0,
+10849,2026-10-24,Barranquilla,Hogar,Nequi,54.0,1,104900.0,4.0,4.0
+10488,2026-06-11,Medellín,Hogar,Tarjeta de crédito,40.0,1,224900.0,6.0,3.0
+10350,2026-11-09,Medellín,Hogar,PSE,46.0,2,197700.0,4.0,4.0
+10572,2026-10-21,bogotá ,Hogar,Tarjeta de crédito,,4,570300.0,7.0,3.0
+10912,2026-02-12,Barranquilla,Hogar,Tarjeta de crédito,32.0,5,420800.0,10.0,2.0
+10412,2026-09-15,Medellín,Tecnología,Contraentrega,29.0,5,3491600.0,4.0,4.0
+10733,2026-07-15,Barranquilla,Ropa,Tarjeta de crédito,46.0,4,755700.0,6.0,4.0
+10506,2026-02-06,Bogotá,Tecnología,Tarjeta de crédito,36.0,2,715000.0,4.0,4.0
+10294,2026-02-07,Cali,Ropa,PSE,40.0,3,237000.0,3.0,4.0
+10509,2026-03-16,Bogotá,Hogar,Tarjeta de crédito,39.0,2,126100.0,1.0,5.0
+10322,2026-07-05,Rionegro,Hogar,PSE,40.0,2,299200.0,1.0,5.0
+10138,2026-09-01,Bogotá,Hogar,PSE,27.0,5,521900.0,2.0,5.0
+10652,2026-09-07,Medellín,Ropa,Nequi,36.0,3,186000.0,4.0,5.0
+11135,2026-10-18,Rionegro,Tecnología,Nequi,32.0,2,1716900.0,4.0,3.0
+11092,2026-06-30,Rionegro,Hogar,Tarjeta de crédito,34.0,4,285900.0,4.0,4.0
+11161,2026-03-31,Medellín,Deportes,PSE,45.0,3,534200.0,4.0,4.0
+10285,2026-02-15,Medellín,Ropa,PSE,,4,303700.0,1.0,
+10981,2026-01-08,Bogotá,Libros,Contraentrega,34.0,3,200200.0,5.0,5.0
+11156,2026-01-20,Rionegro,Hogar,Tarjeta de crédito,20.0,2,776000.0,2.0,5.0
+10236,2026-07-05,Medellín,Hogar,Contraentrega,24.0,5,570900.0,1.0,5.0
+10477,2026-08-28,Rionegro,Hogar,Nequi,29.0,5,522400.0,1.0,5.0
+10062,2026-03-11,Bogotá,Hogar,PSE,26.0,5,684300.0,5.0,5.0
+10380,2026-04-18,Bogotá,Hogar,Contraentrega,31.0,5,343000.0,1.0,
+10742,2026-05-05,Medellín,Ropa,Tarjeta de crédito,44.0,2,394800.0,4.0,5.0
+10182,2026-11-03,Bogotá,Tecnología,Nequi,41.0,5,1122000.0,7.0,4.0
+10702,2026-02-19,Barranquilla,Tecnología,Nequi,34.0,5,2240700.0,6.0,4.0
+10900,2026-07-20,Cali,Tecnología,Tarjeta de crédito,46.0,5,1565400.0,7.0,5.0
+11040,2026-02-08,Cali,Libros,Contraentrega,25.0,3,182500.0,4.0,5.0
+10904,2026-01-30,Cali,Ropa,Tarjeta de crédito,29.0,4,525200.0,7.0,3.0
+10273,2026-08-25,Bogotá,Tecnología,PSE,,5,2045500.0,2.0,5.0
+10478,2026-05-03,Medellín,Libros,Tarjeta de crédito,42.0,5,322300.0,3.0,3.0
+11199,2026-06-04,MEDELLÍN,Ropa,Tarjeta de crédito,-5.0,4,476400.0,2.0,3.0
+10438,2026-07-16,Medellín,Tecnología,Tarjeta de crédito,31.0,2,,5.0,5.0
+10362,2026-08-28,Rionegro,Tecnología,Contraentrega,38.0,3,4975800.0,1.0,5.0
+10778,2026-07-19,Bogotá,Ropa,Contraentrega,34.0,4,358600.0,1.0,5.0
+11052,2026-08-14,Barranquilla,Hogar,Tarjeta de crédito,27.0,4,291600.0,3.0,
+10442,2026-05-23,Bogota,Libros,Tarjeta de crédito,32.0,4,97300.0,5.0,3.0
+11068,2026-11-23,Medellín,Tecnología,Tarjeta de crédito,48.0,4,1552000.0,8.0,2.0
+10069,2026-03-11,Barranquilla,Hogar,Tarjeta de crédito,23.0,1,175200.0,3.0,4.0
+10432,2026-04-05,Bogotá,Tecnología,Nequi,28.0,4,1772200.0,7.0,4.0
+10437,2026-06-03,Medellín,Tecnología,Tarjeta de crédito,45.0,3,737000.0,6.0,4.0
+10881,2026-05-23,Rionegro,Tecnología,Tarjeta de crédito,38.0,2,652700.0,3.0,
+10324,2026-05-27,Barranquilla,Deportes,PSE,28.0,2,357800.0,2.0,
+10585,2026-04-20,Bogotá,Tecnología,PSE,31.0,1,,3.0,4.0
+10264,2026-08-22,Bogotá,Ropa,PSE,40.0,2,206700.0,2.0,
+10847,2026-04-06,Barranquilla,Tecnología,Nequi,,3,1483600.0,5.0,
+10531,2026-09-28,Cali,Deportes,Nequi,23.0,5,,4.0,4.0
+10762,2026-01-11,Bogotá,Hogar,Contraentrega,31.0,2,379200.0,3.0,
+10454,2026-07-12,Bogotá,Hogar,Nequi,29.0,2,140400.0,6.0,4.0
+10452,2026-04-14,Rionegro,Hogar,Tarjeta de crédito,33.0,1,244400.0,1.0,5.0
+10310,2026-08-12,Barranquilla,Deportes,Nequi,28.0,4,368800.0,3.0,5.0
+11074,2026-06-30,Medellín,Ropa,PSE,48.0,2,360400.0,3.0,5.0
+10016,2026-03-01,Bogotá,Deportes,Contraentrega,24.0,2,190800.0,2.0,4.0
+11147,2026-06-23,Cali,Tecnología,Nequi,18.0,1,566600.0,9.0,2.0
+10697,2026-07-15,Medellín,Hogar,Contraentrega,23.0,1,320400.0,2.0,4.0
+10678,2026-11-17,Medellín,Ropa,Nequi,41.0,3,299000.0,1.0,5.0
+10364,2026-08-29,Medellín,Tecnología,Tarjeta de crédito,21.0,1,923500.0,4.0,5.0
+10827,2026-05-06,Bogotá,Hogar,PSE,30.0,2,469500.0,4.0,5.0
+10955,2026-11-06,Rionegro,Hogar,PSE,43.0,1,92800.0,6.0,5.0
+10068,2026-07-22,Barranquilla,Hogar,Tarjeta de crédito,30.0,1,566900.0,6.0,4.0
+10072,2026-11-13,Cali,Deportes,Nequi,20.0,4,242000.0,2.0,5.0
+10400,2026-04-29,Rionegro,Libros,Nequi,51.0,1,42400.0,3.0,5.0
+10440,2026-03-01,Medellín,Libros,Tarjeta de crédito,22.0,4,191000.0,3.0,5.0
+10418,2026-10-27,Medellín,Deportes,PSE,18.0,1,223200.0,2.0,5.0
+10319,2026-08-11,Bogotá,Hogar,Tarjeta de crédito,24.0,4,465100.0,1.0,5.0
+10685,2026-09-28,Cali,Hogar,PSE,36.0,5,617000.0,3.0,
+10084,2026-04-15,Bogotá,Hogar,Contraentrega,30.0,5,283600.0,3.0,3.0
+10403,2026-08-30,Bogota,Hogar,Contraentrega,45.0,2,584100.0,2.0,
+10882,2026-08-22,Medellín,Tecnología,Nequi,34.0,3,860200.0,3.0,4.0
+10734,2026-10-19,Bogotá,Hogar,Tarjeta de crédito,32.0,1,169200.0,1.0,5.0
+10933,2026-04-23,Bogotá,Deportes,Nequi,32.0,5,933800.0,6.0,
+10718,2026-04-06,Cali,Libros,Contraentrega,48.0,1,66600.0,2.0,5.0
+10059,2026-08-10,Barranquilla,Hogar,PSE,18.0,4,538200.0,4.0,4.0
+10841,2026-06-10,Medellín,Ropa,Tarjeta de crédito,49.0,1,98200.0,3.0,4.0
+10796,2026-10-05,BOGOTÁ,Libros,Tarjeta de crédito,38.0,5,270600.0,7.0,4.0
+11063,2026-05-19,Bogotá,Hogar,Contraentrega,40.0,1,310600.0,1.0,5.0
+10371,2026-09-27,Rionegro,Tecnología,Tarjeta de crédito,29.0,2,1160800.0,3.0,5.0
+10522,2026-11-26,MEDELLÍN,Tecnología,Nequi,42.0,1,1688900.0,3.0,5.0
+10923,2026-06-05,Cali,Deportes,Tarjeta de crédito,26.0,3,625500.0,10.0,3.0
+10574,2026-09-05,Rionegro,Deportes,PSE,30.0,4,408300.0,3.0,5.0
+10870,2026-02-11,Medellín,Hogar,Tarjeta de crédito,53.0,5,668300.0,2.0,5.0
+10288,2026-04-28,Rionegro,Deportes,Tarjeta de crédito,18.0,3,386800.0,1.0,4.0
+10812,2026-08-10,Cali,Tecnología,Nequi,40.0,4,2661600.0,4.0,5.0
+10280,2026-08-19,Rionegro,Hogar,Tarjeta de crédito,42.0,3,305100.0,7.0,5.0
+10071,2026-06-04,BARRANQUILLA,Libros,Tarjeta de crédito,36.0,3,130500.0,7.0,4.0
+10008,2026-05-04,medellín ,Ropa,Tarjeta de crédito,31.0,2,256000.0,8.0,2.0
+11067,2026-08-13,Rionegro,Ropa,PSE,37.0,1,166500.0,2.0,5.0
+10795,2026-05-10,Cali,Ropa,Contraentrega,53.0,4,701400.0,6.0,3.0
+10888,2026-06-15,Barranquilla,Deportes,Nequi,40.0,5,426900.0,6.0,
+10398,2026-04-07,Medellín,Deportes,PSE,,4,1398000.0,6.0,4.0
+11106,2026-05-28,Medellín,Tecnología,PSE,31.0,4,2568600.0,3.0,5.0
+10249,2026-10-15,Cali,Deportes,Contraentrega,50.0,1,574000.0,2.0,5.0
+10224,2026-04-23,Cali,Tecnología,Tarjeta de crédito,36.0,3,2452700.0,3.0,4.0
+10402,2026-09-16,Medellín,Ropa,Tarjeta de crédito,52.0,1,,5.0,4.0
+10999,2026-04-22,Medellín,Hogar,PSE,38.0,2,610900.0,1.0,5.0
+10213,2026-04-05,Barranquilla,Tecnología,PSE,18.0,3,1226500.0,5.0,5.0
+10102,2026-07-27,Medellín,Ropa,Tarjeta de crédito,40.0,1,130300.0,6.0,3.0
+10266,2026-09-06,Medellín,Hogar,Tarjeta de crédito,26.0,4,430700.0,3.0,4.0
+10834,2026-09-12,Medellín,Hogar,PSE,33.0,2,339300.0,3.0,4.0
+10673,2026-10-10,Medellín,Hogar,PSE,42.0,3,322000.0,2.0,4.0
+10691,2026-09-18,rionegro ,Libros,Nequi,43.0,1,93600.0,1.0,5.0
+10336,2026-01-11,Bogotá,Hogar,Tarjeta de crédito,44.0,1,437000.0,4.0,4.0
+11000,2026-02-24,Rionegro,Deportes,Tarjeta de crédito,34.0,3,265100.0,4.0,3.0
+10491,2026-04-30,Barranquilla,Hogar,Contraentrega,34.0,2,332400.0,5.0,3.0
+10334,2026-11-19,Barranquilla,Hogar,PSE,39.0,3,195900.0,5.0,
+10120,2026-09-23,Medellín,Hogar,Tarjeta de crédito,40.0,5,624800.0,8.0,
+10281,2026-07-21,Rionegro,Hogar,Nequi,44.0,4,,3.0,4.0
+10469,2026-08-04,Medellín,Ropa,PSE,31.0,1,188400.0,2.0,4.0
+10415,2026-05-17,Rionegro,Tecnología,PSE,28.0,1,684100.0,1.0,
+10388,2026-07-12,Barranquilla,Libros,Nequi,38.0,4,179800.0,8.0,3.0
+10550,2026-05-25,Bogotá,Tecnología,Tarjeta de crédito,31.0,1,1235300.0,3.0,
+10616,2026-05-11,MEDELLÍN,Ropa,Nequi,33.0,3,358800.0,4.0,4.0
+11120,2026-06-22,Medellín,Ropa,PSE,39.0,4,,3.0,5.0
+10471,2026-06-20,Medellín,Ropa,PSE,37.0,2,407600.0,5.0,
+10906,2026-03-11,Medellín,Hogar,Nequi,36.0,1,627800.0,3.0,5.0
+10575,2026-04-04,Bogotá,Deportes,Contraentrega,46.0,2,98000000.0,2.0,
+11162,2026-08-15,Barranquilla,Hogar,Nequi,35.0,5,695400.0,8.0,
+10200,2026-07-20,Medellín,Deportes,PSE,,2,207900.0,1.0,4.0
+10286,2026-02-03,Medellín,Ropa,PSE,40.0,3,,1.0,4.0
+10482,2026-09-17,Rionegro,Hogar,Tarjeta de crédito,18.0,2,792400.0,3.0,4.0
+10284,2026-05-17,Cali,Tecnología,PSE,47.0,2,1499400.0,3.0,3.0
+10046,2026-08-10,Bogotá,Deportes,PSE,51.0,2,,2.0,5.0
+10183,2026-02-27,Cali,Hogar,Tarjeta de crédito,48.0,3,750300.0,3.0,
+10785,2026-04-04,RIONEGRO,Hogar,Nequi,18.0,3,611400.0,1.0,
+10130,2026-10-30,Bogotá,Hogar,PSE,36.0,3,332000.0,2.0,5.0
+10159,2026-01-13,Cali,Tecnología,Nequi,22.0,1,511700.0,2.0,
+10978,2026-10-07,Medellín,Deportes,PSE,36.0,4,404400.0,1.0,5.0
+10328,2026-09-18,rionegro ,Deportes,PSE,31.0,4,572400.0,6.0,4.0
+10578,2026-06-24,Bogotá,Deportes,PSE,33.0,4,648500.0,4.0,4.0
+10497,2026-10-07,Cali,Deportes,Nequi,18.0,4,618500.0,6.0,3.0
+11190,2026-02-24,Medellín,Tecnología,Nequi,33.0,2,1283500.0,2.0,4.0
+11024,2026-06-14,Rionegro,Deportes,PSE,25.0,3,928300.0,6.0,4.0
+10738,2026-11-28,Bogotá,Deportes,Nequi,20.0,5,543600.0,3.0,5.0
+10127,2026-04-12,Barranquilla,Ropa,Tarjeta de crédito,32.0,5,260400.0,2.0,5.0
+11151,2026-06-28,Medellín,Deportes,Tarjeta de crédito,46.0,5,147400.0,2.0,5.0
+10750,2026-11-18,Rionegro,Tecnología,Contraentrega,33.0,5,3847100.0,3.0,4.0
+10665,2026-04-15,Medellín,Hogar,Nequi,36.0,3,265900.0,1.0,4.0
+10389,2026-06-20,Barranquilla,Hogar,Tarjeta de crédito,28.0,4,777700.0,7.0,3.0
+10489,2026-07-02,Medellín,Ropa,Nequi,18.0,4,288200.0,4.0,5.0
+11013,2026-04-30,Rionegro,Tecnología,PSE,42.0,1,1266600.0,2.0,5.0
+10835,2026-11-05,Medellín,Hogar,PSE,33.0,5,463300.0,2.0,4.0
+10991,2026-01-29,Bogotá,Tecnología,Tarjeta de crédito,44.0,5,2357800.0,3.0,5.0
+10105,2026-04-30,Medellín,Ropa,Nequi,38.0,1,216800.0,4.0,5.0
+10158,2026-01-08,Cali,Ropa,Tarjeta de crédito,31.0,2,101500.0,2.0,4.0
+10984,2026-06-27,Cali,Libros,Nequi,42.0,5,112800.0,7.0,4.0
+10660,2026-09-30,Bogotá,Tecnología,Nequi,45.0,1,1277500.0,5.0,5.0
+10695,2026-07-10,Bogotá,Hogar,PSE,36.0,3,728800.0,4.0,4.0
+11099,2026-05-20,Medellín,Tecnología,Nequi,,5,6374000.0,2.0,5.0
+10655,2026-08-30,Medellín,Hogar,Nequi,26.0,2,402500.0,8.0,
+10952,2026-10-04,Rionegro,Libros,Tarjeta de crédito,37.0,2,105600.0,3.0,4.0
+10038,2026-04-03,Bogotá,Hogar,PSE,29.0,4,473500.0,4.0,5.0
+10565,2026-05-28,Medellín,Tecnología,Tarjeta de crédito,23.0,4,3896500.0,3.0,5.0
+10233,2026-05-21,Rionegro,Ropa,Tarjeta de crédito,27.0,2,287800.0,2.0,4.0
+10568,2026-08-21,Barranquilla,Tecnología,PSE,37.0,5,1635100.0,4.0,5.0
+11083,2026-04-21,Barranquilla,Tecnología,Tarjeta de crédito,32.0,2,1689500.0,3.0,
+10117,2026-09-24,Cali,Tecnología,Tarjeta de crédito,24.0,1,368500.0,6.0,4.0
+10092,2026-06-14,Bogotá,Tecnología,Nequi,44.0,1,594800.0,3.0,
+10580,2026-09-16,Medellín,Ropa,Nequi,,1,100400.0,8.0,
+10386,2026-06-04,Cali,Ropa,Contraentrega,29.0,1,186900.0,6.0,3.0
+10769,2026-03-04,Barranquilla,Ropa,PSE,,1,130100.0,7.0,4.0
+10474,2026-04-09,Cali,Tecnología,PSE,58.0,3,548800.0,3.0,
+11084,2026-10-10,Medellín,Ropa,Tarjeta de crédito,27.0,5,546300.0,2.0,5.0
+10091,2026-06-30,Medellín,Ropa,Nequi,41.0,4,522600.0,8.0,2.0
+10945,2026-09-21,Medellín,Hogar,PSE,54.0,3,465400.0,1.0,
+10316,2026-05-22,Medellín,Hogar,PSE,41.0,3,296400.0,1.0,5.0
+10271,2026-06-02,Cali,Tecnología,Contraentrega,20.0,5,1271900.0,5.0,3.0
+10231,2026-04-22,Barranquilla,Deportes,PSE,26.0,4,581100.0,10.0,3.0
+10972,2026-11-16,Barranquilla,Libros,Tarjeta de crédito,31.0,2,143600.0,8.0,2.0
+11123,2026-07-19,Cali,Ropa,Tarjeta de crédito,44.0,5,365500.0,5.0,5.0
+10170,2026-01-05,Bogotá,Ropa,PSE,37.0,3,332200.0,1.0,5.0
+10927,2026-01-11,Medellín,Ropa,PSE,28.0,1,167700.0,3.0,5.0
+10315,2026-03-31,Rionegro,Deportes,Nequi,37.0,1,118500.0,1.0,5.0
+10640,2026-01-29,Bogotá,Hogar,Nequi,45.0,2,,3.0,4.0
+10814,2026-04-16,Rionegro,Tecnología,Tarjeta de crédito,40.0,4,1092500.0,2.0,
+10883,2026-07-05,Cali,Tecnología,Nequi,26.0,2,1791900.0,4.0,4.0
+10861,2026-08-11,Bogotá,Ropa,PSE,30.0,4,659600.0,2.0,
+10456,2026-11-22,Rionegro,Hogar,Contraentrega,45.0,4,350700.0,4.0,
+10287,2026-01-01,Rionegro,Ropa,Tarjeta de crédito,42.0,4,307400.0,3.0,5.0
+10552,2026-07-17,Bogotá,Tecnología,Tarjeta de crédito,33.0,4,2360100.0,5.0,4.0
+10306,2026-07-15,Barranquilla,Ropa,Contraentrega,,4,499000.0,10.0,2.0
+10545,2026-06-19,Bogotá,Libros,Nequi,43.0,1,66600.0,2.0,5.0
+10781,2026-07-14,Rionegro,Deportes,PSE,34.0,2,225500.0,2.0,5.0
+10581,2026-04-19,Medellín,Libros,Contraentrega,27.0,3,123600.0,1.0,5.0
+11167,2026-02-10,Medellín,Deportes,Nequi,35.0,4,763600.0,3.0,4.0
+10503,2026-01-10,Rionegro,Ropa,PSE,42.0,1,88500.0,3.0,4.0
+10142,2026-07-09,Rionegro,Tecnología,Contraentrega,18.0,1,479300.0,1.0,4.0
+11032,2026-11-26,Medellín,Hogar,Tarjeta de crédito,32.0,2,291700.0,2.0,4.0
+10748,2026-06-12,Medellín,Hogar,Contraentrega,37.0,1,371900.0,2.0,5.0
+10214,2026-07-22,Medellín,Hogar,Tarjeta de crédito,29.0,2,372700.0,2.0,4.0
+10989,2026-11-25,Medellín,Hogar,Contraentrega,42.0,5,814100.0,2.0,4.0
+10061,2026-11-19,Bogotá,Hogar,Tarjeta de crédito,30.0,3,734800.0,3.0,4.0
+10942,2026-05-15,Rionegro,Deportes,Contraentrega,43.0,5,510500.0,3.0,4.0
+10240,2026-06-22,Bogotá,Ropa,PSE,36.0,2,408200.0,4.0,5.0
+10910,2026-04-21,Medellín,Ropa,PSE,32.0,5,791000.0,3.0,4.0
+11124,2026-04-29,Rionegro,Ropa,Nequi,41.0,1,256100.0,3.0,4.0
+10725,2026-04-15,Barranquilla,Libros,PSE,41.0,3,60100.0,3.0,5.0
+10001,2026-10-12,Bogotá,Deportes,Nequi,27.0,3,376300.0,1.0,4.0
+11185,2026-04-17,Medellín,Hogar,Contraentrega,44.0,4,498600.0,3.0,5.0
+10559,2026-11-06,Medellín,Deportes,Nequi,41.0,5,,9.0,
+10184,2026-03-04,Bogotá,Libros,PSE,40.0,3,93000.0,4.0,4.0
+11029,2026-08-22,Barranquilla,Hogar,Contraentrega,,1,217000.0,3.0,5.0
+10323,2026-04-03,BARRANQUILLA,Deportes,Nequi,48.0,5,786500.0,8.0,3.0
+10375,2026-08-19,Bogotá,Hogar,Contraentrega,32.0,2,278800.0,3.0,4.0
+10666,2026-05-14,Rionegro,Hogar,Tarjeta de crédito,35.0,2,312500.0,4.0,3.0
+11137,2026-01-18,Rionegro,Deportes,Nequi,35.0,1,103700.0,1.0,3.0
+10968,2026-06-11,Medellín,Tecnología,Nequi,24.0,5,4629700.0,2.0,4.0
+10879,2026-03-16,Cali,Ropa,Tarjeta de crédito,34.0,1,363900.0,4.0,3.0
+10556,2026-02-06,Medellín,Libros,Tarjeta de crédito,36.0,1,89000.0,5.0,4.0
+11182,2026-05-31,Medellín,Ropa,Tarjeta de crédito,18.0,3,438600.0,4.0,3.0
+11008,2026-04-13,Cali,Deportes,Tarjeta de crédito,47.0,4,711200.0,4.0,5.0
+11189,2026-11-26,Rionegro,Deportes,Nequi,18.0,1,243100.0,5.0,5.0
+10022,2026-11-19,Cali,Hogar,PSE,37.0,2,363400.0,6.0,3.0
+10526,2026-05-27,Medellín,Ropa,Contraentrega,,1,193400.0,4.0,4.0
+10720,2026-06-22,Barranquilla,Ropa,Nequi,38.0,3,201700.0,6.0,3.0
+10787,2026-10-30,Medellín,Tecnología,Contraentrega,33.0,3,1739300.0,2.0,
+11042,2026-08-28,Medellín,Hogar,Tarjeta de crédito,43.0,3,0.0,2.0,5.0
+10067,2026-06-26,MEDELLÍN,Deportes,PSE,31.0,4,705200.0,1.0,4.0
+10716,2026-06-06,Cali,Hogar,Tarjeta de crédito,46.0,2,290400.0,6.0,4.0
+11059,2026-08-03,Medellín,Tecnología,Nequi,34.0,1,1061900.0,4.0,3.0
+10986,2026-09-11,Medellín,Hogar,Tarjeta de crédito,18.0,4,1039300.0,4.0,5.0
+10463,2026-01-10,Bogotá,Deportes,Tarjeta de crédito,40.0,4,339100.0,2.0,4.0
+10717,2026-04-24,Medellín,Tecnología,PSE,,4,2233800.0,4.0,4.0
+11126,2026-03-20,Bogotá,Deportes,Nequi,36.0,2,233000.0,5.0,2.0
+10505,2026-04-22,Cali,Hogar,Tarjeta de crédito,38.0,5,685100.0,9.0,3.0
+10772,2026-04-12,Cali,Ropa,PSE,35.0,5,520100.0,2.0,5.0
+10802,2026-03-14,CALI,Ropa,Nequi,30.0,4,235100.0,4.0,5.0
+11175,2026-07-11,Bogotá,Ropa,Tarjeta de crédito,26.0,3,359700.0,6.0,4.0
+10793,2026-02-16,Medellín,Deportes,Tarjeta de crédito,,2,409100.0,3.0,5.0
+10811,2026-05-02,Medellín,Hogar,Tarjeta de crédito,28.0,3,539000.0,4.0,5.0
+10453,2026-06-23,Cali,Deportes,Tarjeta de crédito,35.0,4,346100.0,4.0,5.0
+10998,2026-02-05,Medellín,Deportes,Tarjeta de crédito,39.0,3,357400.0,4.0,4.0
+10547,2026-09-15,Rionegro,Ropa,Tarjeta de crédito,31.0,5,1026400.0,2.0,5.0
+10282,2026-07-21,Bogotá,Tecnología,Tarjeta de crédito,33.0,4,2111400.0,1.0,5.0
+11168,2026-07-26,Medellín,Libros,Nequi,30.0,4,144100.0,2.0,5.0
+10198,2026-03-19,Cali,Hogar,PSE,23.0,1,311300.0,4.0,3.0
+10582,2026-05-20,Bogotá,Deportes,Nequi,26.0,1,167700.0,3.0,4.0
+11200,2026-01-23,Cali,Deportes,PSE,39.0,2,254200.0,7.0,4.0
+10129,2026-02-28,Bogota,Ropa,PSE,18.0,1,,4.0,3.0
+11158,2026-02-26,Rionegro,Tecnología,Nequi,34.0,4,2866200.0,2.0,4.0
+10201,2026-09-03,Cali,Ropa,Tarjeta de crédito,32.0,5,479000.0,6.0,4.0
+10461,2026-08-04,Cali,Tecnología,PSE,18.0,1,996900.0,4.0,4.0
+10530,2026-08-04,Rionegro,Tecnología,Tarjeta de crédito,34.0,3,1135300.0,2.0,4.0
+10874,2026-09-20,Medellín,Ropa,PSE,35.0,1,201500.0,1.0,5.0
+10149,2026-11-12,Bogotá,Deportes,Nequi,31.0,5,1100400.0,4.0,5.0
+11164,2026-01-10,Medellín,Ropa,Nequi,18.0,4,371000.0,2.0,5.0
+10958,2026-03-28,Medellín,Tecnología,Tarjeta de crédito,37.0,4,2561700.0,2.0,3.0
+10066,2026-09-24,Medellín,Deportes,Nequi,26.0,2,520600.0,4.0,5.0
+10357,2026-04-11,Bogotá,Libros,PSE,42.0,4,180600.0,7.0,3.0
+10921,2026-08-26,Medellín,Ropa,PSE,27.0,1,,7.0,4.0
+10825,2026-02-11,Bogotá,Ropa,Contraentrega,31.0,5,616300.0,3.0,4.0
+10272,2026-08-06,Bogotá,Tecnología,Tarjeta de crédito,40.0,1,1932500.0,6.0,3.0
+10144,2026-05-20,Medellín,Deportes,PSE,45.0,2,110800.0,5.0,3.0
+10683,2026-05-26,Cali,Hogar,PSE,20.0,5,833800.0,4.0,3.0
+11105,2026-01-11,Barranquilla,Deportes,Tarjeta de crédito,23.0,5,1180800.0,3.0,4.0
+10840,2026-07-10,Medellín,Libros,PSE,,4,209600.0,7.0,
+10087,2026-02-05,Cali,Ropa,Contraentrega,26.0,3,266600.0,3.0,5.0
+10165,2026-01-20,Barranquilla,Tecnología,Nequi,39.0,5,,7.0,2.0
+10344,2026-04-22,Medellín,Ropa,Tarjeta de crédito,40.0,2,335100.0,3.0,5.0
+11101,2026-01-13,Medellín,Libros,Tarjeta de crédito,48.0,5,146900.0,3.0,4.0
+10527,2026-05-26,Rionegro,Tecnología,Tarjeta de crédito,38.0,4,2120900.0,6.0,3.0
+10523,2026-10-14,Barranquilla,Tecnología,Contraentrega,37.0,1,1204900.0,5.0,5.0
+11142,2026-08-28,Cali,Deportes,Tarjeta de crédito,27.0,4,594600.0,8.0,3.0
+10392,2026-06-16,Barranquilla,Libros,Tarjeta de crédito,48.0,2,112600.0,3.0,5.0
+10194,2026-07-02,Medellín,Hogar,Tarjeta de crédito,40.0,2,514000.0,6.0,3.0
+11015,2026-02-02,Cali,Hogar,Nequi,30.0,3,743300.0,3.0,4.0
+10109,2026-10-13,Bogotá,Hogar,Contraentrega,37.0,3,551600.0,5.0,4.0
+10577,2026-04-13,Cali,Hogar,Contraentrega,29.0,1,251800.0,5.0,5.0
+10172,2026-07-21,Bogotá,Ropa,PSE,36.0,3,264300.0,1.0,5.0
+10019,2026-02-02,Medellín,Hogar,PSE,29.0,2,559400.0,3.0,5.0
+10916,2026-09-02,Medellín,Libros,Tarjeta de crédito,,1,166800.0,3.0,4.0
+10156,2026-11-13,Medellín,Tecnología,Nequi,39.0,1,1716300.0,5.0,4.0
+10366,2026-10-12,Bogota,Deportes,Tarjeta de crédito,43.0,1,133100.0,1.0,4.0
+10433,2026-05-01,Medellín,Tecnología,Tarjeta de crédito,53.0,4,2576400.0,5.0,4.0
+11176,2026-10-16,Medellín,Ropa,Tarjeta de crédito,46.0,3,248100.0,5.0,4.0
+10466,2026-10-16,Cali,Hogar,Contraentrega,38.0,5,844300.0,4.0,
+11034,2026-06-15,Medellín,Ropa,PSE,30.0,4,630100.0,4.0,4.0
+10858,2026-11-08,Cali,Ropa,Nequi,29.0,2,313600.0,4.0,5.0
+10331,2026-01-13,Medellín,Libros,Tarjeta de crédito,28.0,5,335400.0,5.0,4.0
+10017,2026-10-14,Rionegro,Tecnología,Contraentrega,25.0,4,2651100.0,9.0,3.0
+10594,2026-02-07,Medellín,Hogar,Tarjeta de crédito,18.0,5,976100.0,2.0,4.0
+10076,2026-05-25,Medellín,Tecnología,Tarjeta de crédito,,1,861500.0,2.0,
+10422,2026-03-10,Cali,Tecnología,Tarjeta de crédito,26.0,4,1334500.0,2.0,5.0
+11004,2026-03-31,Barranquilla,Tecnología,PSE,20.0,5,1615000.0,4.0,4.0
+10525,2026-03-19,Medellín,Hogar,PSE,30.0,1,150500.0,1.0,4.0
+10376,2026-01-27,Rionegro,Hogar,PSE,,4,419000.0,1.0,5.0
+11069,2026-02-19,RIONEGRO,Tecnología,Tarjeta de crédito,36.0,5,2633100.0,3.0,4.0
+10320,2026-09-11,Cali,Libros,PSE,40.0,5,100600.0,6.0,3.0
+10242,2026-08-09,Rionegro,Tecnología,Contraentrega,28.0,2,1110700.0,5.0,
+10621,2026-05-03,Rionegro,Ropa,Contraentrega,58.0,1,201000.0,2.0,4.0
+10576,2026-11-25,Medellín,Hogar,Tarjeta de crédito,50.0,3,407900.0,3.0,5.0
+10681,2026-05-11,Barranquilla,Ropa,Contraentrega,47.0,5,375100.0,3.0,5.0
+10824,2026-10-18,Cali,Hogar,PSE,52.0,2,,4.0,3.0
+10982,2026-07-19,Bogota,Libros,Contraentrega,40.0,5,213800.0,1.0,5.0
+10970,2026-01-26,Medellín,Hogar,PSE,43.0,2,477100.0,2.0,5.0
+10322,2026-07-05,Rionegro,Hogar,PSE,40.0,2,299200.0,1.0,5.0
+11132,2026-06-11,Medellín,Tecnología,Tarjeta de crédito,21.0,2,1209800.0,3.0,4.0
+10569,2026-02-17,medellín ,Ropa,Tarjeta de crédito,28.0,3,548000.0,2.0,5.0
+10499,2026-03-19,Cali,Deportes,Tarjeta de crédito,43.0,2,203900.0,5.0,4.0
+11133,2026-01-26,Medellín,Deportes,Tarjeta de crédito,53.0,2,692400.0,1.0,5.0
+10493,2026-02-09,Rionegro,Ropa,Contraentrega,30.0,5,627600.0,2.0,5.0
+10401,2026-10-11,Cali,Tecnología,Nequi,,1,2513900.0,2.0,5.0
+10090,2026-03-18,Barranquilla,Deportes,PSE,30.0,2,305600.0,4.0,5.0
+10543,2026-01-20,Cali,Tecnología,Nequi,,3,3471300.0,8.0,
+10533,2026-09-17,Bogota,Deportes,Tarjeta de crédito,46.0,3,435500.0,6.0,
+10950,2026-04-19,Medellín,Tecnología,Tarjeta de crédito,35.0,5,,1.0,
+10083,2026-05-18,CALI,Ropa,PSE,34.0,4,224900.0,2.0,3.0
+10368,2026-11-24,Medellín,Tecnología,Tarjeta de crédito,37.0,2,1660000.0,3.0,4.0
+10602,2026-09-05,Rionegro,Libros,Contraentrega,35.0,2,104800.0,1.0,5.0
+10557,2026-11-09,Medellín,Libros,PSE,34.0,4,92800.0,8.0,
+10864,2026-01-25,Rionegro,Tecnología,Tarjeta de crédito,37.0,1,,2.0,5.0
+10195,2026-09-20,Barranquilla,Hogar,Nequi,,3,408000.0,5.0,4.0
+10252,2026-02-09,Barranquilla,Ropa,Contraentrega,24.0,3,,3.0,5.0
+10819,2026-04-24,Cali,Hogar,Tarjeta de crédito,41.0,4,525800.0,9.0,2.0
+10645,2026-04-10,barranquilla ,Hogar,Contraentrega,21.0,3,631000.0,2.0,4.0
+10609,2026-06-14,Medellín,Libros,Tarjeta de crédito,31.0,3,145100.0,2.0,
+10844,2026-05-31,Barranquilla,Tecnología,Tarjeta de crédito,36.0,5,2938200.0,6.0,3.0
+10807,2026-11-03,Medellín,Hogar,Tarjeta de crédito,,4,598700.0,3.0,4.0
+10312,2026-02-12,Medellín,Ropa,Tarjeta de crédito,18.0,5,470000.0,4.0,5.0
+10931,2026-10-16,Rionegro,Tecnología,Contraentrega,28.0,4,2399300.0,2.0,4.0
+10654,2026-04-16,Bogotá,Ropa,PSE,37.0,2,277100.0,4.0,4.0
+10596,2026-02-12,Cali,Tecnología,Tarjeta de crédito,,5,2430300.0,3.0,5.0
+10794,2026-04-05,Medellín,Tecnología,PSE,34.0,5,2518600.0,3.0,4.0
+10458,2026-07-04,Bogotá,Hogar,PSE,41.0,2,300900.0,3.0,5.0
+11087,2026-05-23,Cali,Deportes,Contraentrega,23.0,3,349200.0,2.0,4.0
+10659,2026-05-12,Bogotá,Hogar,Tarjeta de crédito,20.0,2,187100.0,3.0,3.0
+10420,2026-10-21,Barranquilla,Tecnología,PSE,40.0,1,931100.0,2.0,5.0
+11089,2026-10-29,Medellín,Hogar,Tarjeta de crédito,41.0,1,208500.0,2.0,5.0
+11094,2026-03-05,Medellín,Libros,PSE,,3,241500.0,3.0,4.0
+10789,2026-01-22,Cali,Hogar,Nequi,36.0,4,597200.0,3.0,5.0
+10620,2026-01-17,Medellín,Hogar,Nequi,37.0,5,466000.0,3.0,4.0
+10918,2026-03-16,Rionegro,Tecnología,Tarjeta de crédito,32.0,3,2456700.0,3.0,
+10749,2026-03-26,Medellín,Ropa,Nequi,,4,442600.0,3.0,4.0
+10352,2026-01-25,medellín ,Tecnología,Tarjeta de crédito,43.0,5,3196300.0,5.0,4.0
+10634,2026-05-14,Cali,Ropa,Nequi,33.0,5,968800.0,3.0,4.0
+10081,2026-05-17,Medellín,Hogar,Contraentrega,55.0,1,400000.0,2.0,3.0
+10346,2026-07-09,Medellín,Libros,Tarjeta de crédito,31.0,4,184500.0,6.0,3.0
+10992,2026-09-22,Rionegro,Hogar,Nequi,47.0,3,570000.0,4.0,4.0
+10251,2026-01-26,Bogotá,Tecnología,Tarjeta de crédito,31.0,2,2062100.0,3.0,4.0
+10309,2026-08-14,Rionegro,Libros,Tarjeta de crédito,57.0,4,319000.0,5.0,4.0
+10296,2026-05-03,Cali,Libros,Nequi,28.0,4,142400.0,2.0,5.0
+10848,2026-09-26,Bogotá,Hogar,Nequi,28.0,5,784700.0,4.0,5.0
+10908,2026-08-09,Medellín,Hogar,Nequi,41.0,4,484700.0,1.0,4.0
+10546,2026-11-30,Bogotá,Hogar,PSE,37.0,1,358200.0,6.0,4.0
+11118,2026-06-17,Bogota,Deportes,PSE,23.0,1,237600.0,6.0,3.0
+10327,2026-06-10,Medellín,Tecnología,PSE,44.0,1,666900.0,3.0,4.0
+10746,2026-10-06,Bogotá,Deportes,PSE,24.0,2,434100.0,5.0,5.0
+10121,2026-10-19,Cali,Deportes,PSE,35.0,3,428700.0,4.0,4.0
+11091,2026-02-21,Rionegro,Ropa,Tarjeta de crédito,35.0,2,169900.0,5.0,3.0
+10399,2026-11-29,Medellín,Deportes,Contraentrega,42.0,4,382700.0,4.0,5.0
+10220,2026-04-18,Barranquilla,Deportes,Tarjeta de crédito,20.0,2,362100.0,3.0,
+11028,2026-03-13,Bogotá,Ropa,Tarjeta de crédito,31.0,2,367900.0,4.0,4.0
+11010,2026-01-20,Bogotá,Libros,Nequi,46.0,4,160300.0,1.0,5.0
+10193,2026-01-24,Rionegro,Ropa,Contraentrega,33.0,3,205600.0,4.0,4.0
+10833,2026-11-01,Bogotá,Hogar,Contraentrega,43.0,4,395200.0,3.0,3.0
+10291,2026-03-22,Rionegro,Libros,PSE,,2,109300.0,2.0,5.0
+10181,2026-04-12,Bogotá,Libros,Contraentrega,18.0,5,174500.0,1.0,5.0
+10512,2026-09-05,Cali,Ropa,Contraentrega,42.0,3,387900.0,3.0,
+10186,2026-11-11,Cali,Hogar,PSE,52.0,2,813900.0,3.0,5.0
+10406,2026-03-10,Medellín,Hogar,Tarjeta de crédito,33.0,4,258800.0,3.0,4.0
+10684,2026-10-31,Rionegro,Hogar,Nequi,,3,402300.0,6.0,3.0
+10597,2026-03-17,Rionegro,Tecnología,PSE,34.0,4,1441400.0,1.0,5.0
+10205,2026-09-21,Medellín,Libros,Tarjeta de crédito,29.0,2,92500.0,1.0,5.0
+11005,2026-07-14,Medellín,Tecnología,Contraentrega,47.0,5,2008200.0,3.0,5.0
+10544,2026-11-10,Medellín,Ropa,Nequi,56.0,5,808400.0,2.0,5.0
+10075,2026-07-18,Rionegro,Hogar,Tarjeta de crédito,40.0,2,201200.0,4.0,5.0
+11197,2026-03-31,Cali,Ropa,PSE,23.0,4,1037400.0,6.0,4.0
+10553,2026-02-16,Bogotá,Hogar,PSE,51.0,2,314700.0,3.0,4.0
+10932,2026-02-14,CALI,Tecnología,Tarjeta de crédito,50.0,2,2204400.0,5.0,2.0
+10003,2026-01-09,Bogota,Libros,Tarjeta de crédito,49.0,1,52300.0,3.0,4.0
+10268,2026-10-25,Medellín,Ropa,Contraentrega,39.0,3,207900.0,3.0,3.0
+10085,2026-01-27,Bogotá,Tecnología,Tarjeta de crédito,26.0,2,1602800.0,3.0,4.0
+10419,2026-03-09,Bogotá,Hogar,Tarjeta de crédito,46.0,1,138400.0,2.0,
+10993,2026-07-26,Medellín,Deportes,Contraentrega,45.0,1,169300.0,3.0,5.0
+10487,2026-04-03,Rionegro,Ropa,PSE,31.0,1,88100.0,1.0,
+10744,2026-02-01,Rionegro,Deportes,Tarjeta de crédito,18.0,1,196700.0,5.0,
+10465,2026-10-02,Bogotá,Hogar,PSE,36.0,1,518800.0,6.0,4.0
+10143,2026-07-22,Bogotá,Tecnología,Tarjeta de crédito,45.0,3,1169500.0,1.0,5.0
+10853,2026-07-12,Rionegro,Ropa,Nequi,34.0,3,267000.0,6.0,3.0
+10641,2026-05-03,Cali,Tecnología,Nequi,39.0,1,985600.0,3.0,4.0
+10157,2026-04-01,Cali,Hogar,Tarjeta de crédito,47.0,2,265400.0,4.0,5.0
+10210,2026-09-13,Barranquilla,Deportes,PSE,43.0,5,636100.0,2.0,
+11153,2026-04-02,Rionegro,Deportes,Contraentrega,18.0,3,496400.0,3.0,5.0
+10745,2026-11-13,Bogotá,Ropa,Tarjeta de crédito,,2,387700.0,4.0,
+10828,2026-08-19,Barranquilla,Hogar,PSE,49.0,5,1650900.0,5.0,
+11023,2026-04-16,Medellín,Deportes,Tarjeta de crédito,51.0,5,437600.0,2.0,4.0
+10180,2026-10-25,Barranquilla,Tecnología,Tarjeta de crédito,21.0,4,1122000.0,4.0,4.0
+10929,2026-05-17,Cali,Tecnología,Contraentrega,21.0,5,1605600.0,7.0,4.0
+10135,2026-03-27,Medellín,Hogar,Nequi,48.0,3,374400.0,1.0,
+10002,2026-03-01,Cali,Tecnología,Nequi,37.0,1,1433200.0,4.0,4.0
+10313,2026-03-22,Cali,Deportes,PSE,36.0,1,334100.0,7.0,4.0
+10110,2026-06-06,Rionegro,Tecnología,Contraentrega,28.0,3,2736400.0,4.0,5.0
+10161,2026-11-24,Cali,Libros,Nequi,18.0,4,166100.0,3.0,3.0
+10843,2026-02-04,Medellín,Ropa,Nequi,,3,136600.0,2.0,
+10551,2026-07-08,Rionegro,Hogar,PSE,,2,326400.0,3.0,4.0
+10377,2026-03-18,Barranquilla,Deportes,Tarjeta de crédito,,2,258300.0,6.0,5.0
+10206,2026-07-25,Rionegro,Libros,Tarjeta de crédito,41.0,5,243600.0,1.0,4.0
+11031,2026-09-06,Medellín,Tecnología,PSE,34.0,3,1340200.0,1.0,5.0
+10289,2026-05-05,Bogotá,Tecnología,Contraentrega,65.0,2,1090800.0,4.0,5.0
+10057,2026-04-20,Barranquilla,Ropa,Tarjeta de crédito,30.0,1,216900.0,6.0,3.0
+10173,2026-11-08,bogotá ,Tecnología,PSE,20.0,3,1955300.0,2.0,4.0
+10385,2026-01-03,Medellín,Hogar,Tarjeta de crédito,,1,481800.0,5.0,4.0
+10593,2026-01-21,Bogotá,Libros,Tarjeta de crédito,32.0,1,,4.0,4.0
+10872,2026-02-18,Rionegro,Ropa,PSE,28.0,2,252200.0,3.0,4.0
+10232,2026-01-11,Rionegro,Hogar,PSE,45.0,3,526200.0,5.0,4.0
+11109,2026-01-24,Bogotá,Ropa,Tarjeta de crédito,29.0,5,270600.0,1.0,5.0
+10728,2026-09-19,Barranquilla,Tecnología,Nequi,26.0,5,3080200.0,4.0,4.0
+11146,2026-07-31,Cali,Hogar,PSE,38.0,1,342500.0,4.0,5.0
+10964,2026-05-14,Bogota,Tecnología,Nequi,,1,994300.0,4.0,3.0
+11006,2026-10-26,Bogotá,Tecnología,Nequi,39.0,4,2781600.0,1.0,5.0
+10311,2026-02-18,Medellín,Ropa,Tarjeta de crédito,50.0,3,345400.0,1.0,5.0
+10078,2026-10-28,Rionegro,Libros,PSE,34.0,4,331000.0,3.0,5.0
+11009,2026-04-13,Medellín,Libros,Tarjeta de crédito,30.0,2,89300.0,4.0,3.0
+10967,2026-11-26,Rionegro,Tecnología,Tarjeta de crédito,46.0,4,3960800.0,4.0,4.0
+10237,2026-05-21,Cali,Hogar,Tarjeta de crédito,35.0,1,177900.0,7.0,4.0
+10427,2026-08-22,Bogotá,Libros,Tarjeta de crédito,42.0,1,176100.0,4.0,4.0
+10613,2026-01-14,Bogotá,Ropa,Tarjeta de crédito,33.0,2,271300.0,3.0,4.0
+11079,2026-04-19,Medellín,Tecnología,PSE,33.0,5,1786900.0,5.0,4.0
+10959,2026-06-16,Cali,Tecnología,Tarjeta de crédito,,5,3670800.0,3.0,
+10922,2026-10-09,Medellín,Ropa,Nequi,31.0,1,60000.0,5.0,4.0
+10705,2026-02-19,Barranquilla,Ropa,Tarjeta de crédito,45.0,3,942700.0,3.0,5.0
+10176,2026-07-20,Bogotá,Libros,PSE,64.0,5,209800.0,6.0,5.0
+10971,2026-01-17,Cali,Libros,Tarjeta de crédito,22.0,1,53200.0,4.0,4.0
+10813,2026-03-21,Medellín,Libros,Nequi,23.0,1,45000.0,3.0,4.0
+10670,2026-08-26,Medellín,Ropa,Tarjeta de crédito,40.0,3,346800.0,1.0,5.0
+10780,2026-02-21,Medellín,Ropa,Tarjeta de crédito,24.0,2,289200.0,3.0,4.0
+10457,2026-02-21,Bogotá,Tecnología,Tarjeta de crédito,48.0,2,1616900.0,5.0,4.0
+10963,2026-03-11,Medellín,Ropa,Tarjeta de crédito,,1,162300.0,3.0,4.0
+11055,2026-05-13,Medellín,Ropa,PSE,26.0,5,735500.0,7.0,3.0
+10520,2026-07-06,Bogotá,Deportes,Nequi,40.0,5,,2.0,5.0
+11174,2026-02-12,Medellín,Ropa,Nequi,31.0,5,533000.0,2.0,5.0
+10318,2026-03-03,Cali,Hogar,Tarjeta de crédito,27.0,2,358200.0,6.0,4.0
+10625,2026-11-18,Bogotá,Tecnología,Tarjeta de crédito,29.0,2,505700.0,3.0,3.0
+10601,2026-11-08,Rionegro,Ropa,PSE,34.0,2,164000.0,1.0,5.0
+10644,2026-10-04,Rionegro,Hogar,Contraentrega,36.0,5,331700.0,1.0,
+10153,2026-04-10,Cali,Deportes,PSE,30.0,2,254400.0,6.0,4.0
+10047,2026-10-05,Barranquilla,Hogar,PSE,53.0,3,652700.0,3.0,
+10855,2026-08-29,Medellín,Hogar,Tarjeta de crédito,40.0,3,547600.0,5.0,4.0
+11098,2026-06-20,Bogota,Ropa,PSE,31.0,4,430500.0,3.0,5.0
+10875,2026-01-03,Bogotá,Hogar,Tarjeta de crédito,23.0,2,664500.0,4.0,5.0
+10619,2026-01-25,cali ,Ropa,Tarjeta de crédito,22.0,1,320800.0,3.0,5.0
+10348,2026-11-16,Medellín,Libros,Tarjeta de crédito,42.0,3,186900.0,4.0,3.0
+11017,2026-07-14,Medellín,Deportes,PSE,38.0,1,236300.0,5.0,4.0
+11096,2026-04-26,Medellín,Ropa,Contraentrega,33.0,2,82700.0,2.0,4.0
+10241,2026-11-26,BOGOTÁ,Deportes,Tarjeta de crédito,41.0,5,644000.0,2.0,
+11054,2026-11-12,Barranquilla,Tecnología,Tarjeta de crédito,19.0,2,912000.0,5.0,
+10485,2026-10-15,Medellín,Ropa,PSE,37.0,5,497200.0,1.0,5.0
+10898,2026-07-23,Rionegro,Ropa,Tarjeta de crédito,,2,198000.0,3.0,5.0
+11085,2026-02-08,Medellín,Ropa,Tarjeta de crédito,36.0,4,351900.0,1.0,4.0
+10063,2026-11-09,Bogotá,Hogar,Nequi,21.0,1,346100.0,2.0,4.0
+11050,2026-04-28,Barranquilla,Tecnología,Tarjeta de crédito,21.0,2,2689000.0,3.0,4.0
+10965,2026-02-08,Medellín,Hogar,Tarjeta de crédito,45.0,4,597800.0,1.0,5.0
+10292,2026-03-14,Bogota,Ropa,PSE,27.0,3,333900.0,5.0,5.0
+11038,2026-07-02,Bogotá,Hogar,Contraentrega,59.0,3,624200.0,7.0,3.0
+10961,2026-01-30,Medellín,Deportes,Tarjeta de crédito,36.0,5,657400.0,3.0,3.0
+11047,2026-01-21,Medellín,Deportes,PSE,,5,849100.0,3.0,3.0
+10591,2026-09-27,Rionegro,Deportes,Tarjeta de crédito,44.0,5,804900.0,7.0,3.0
+10937,2026-08-02,Medellín,Tecnología,Nequi,,1,950500.0,4.0,5.0
+10607,2026-09-02,Medellín,Hogar,Nequi,49.0,5,635600.0,3.0,5.0
+10023,2026-09-01,Cali,Hogar,PSE,46.0,5,955300.0,3.0,
+10590,2026-09-07,Medellín,Hogar,Tarjeta de crédito,33.0,3,322300.0,4.0,3.0
+10934,2026-05-20,Medellín,Tecnología,Tarjeta de crédito,36.0,1,927200.0,1.0,5.0
+10481,2026-07-21,Barranquilla,Tecnología,Nequi,20.0,5,3844800.0,7.0,2.0
+10189,2026-07-14,Medellín,Tecnología,Tarjeta de crédito,29.0,4,,6.0,4.0
+11107,2026-11-24,Bogotá,Tecnología,Contraentrega,47.0,5,1597700.0,3.0,5.0
+10808,2026-01-12,Medellín,Ropa,Tarjeta de crédito,25.0,2,220900.0,1.0,5.0
+10558,2026-04-21,Bogotá,Ropa,Tarjeta de crédito,50.0,1,377900.0,9.0,
+11043,2026-10-02,Bogotá,Ropa,PSE,36.0,3,324300.0,3.0,
+11131,2026-08-28,Medellín,Deportes,PSE,49.0,4,937600.0,1.0,5.0
+10513,2026-01-15,Rionegro,Ropa,PSE,33.0,3,418400.0,1.0,5.0
+10259,2026-04-23,Rionegro,Ropa,Contraentrega,31.0,4,442500.0,8.0,4.0
+10228,2026-02-12,Bogota,Deportes,PSE,22.0,4,506900.0,5.0,2.0
+11045,2026-08-05,Medellín,Ropa,Contraentrega,43.0,2,393700.0,3.0,3.0
+10317,2026-02-12,Medellín,Tecnología,Nequi,40.0,3,1983100.0,1.0,5.0
+10911,2026-06-15,Medellín,Tecnología,Contraentrega,48.0,4,1318600.0,2.0,5.0
+10108,2026-06-15,Bogotá,Ropa,Tarjeta de crédito,34.0,5,625600.0,1.0,5.0
+11110,2026-07-21,Cali,Hogar,Nequi,26.0,5,906000.0,2.0,5.0
+10838,2026-01-28,Medellín,Tecnología,Nequi,,3,2328700.0,2.0,5.0
+10428,2026-05-20,Medellín,Hogar,Tarjeta de crédito,34.0,2,430400.0,2.0,5.0
+10086,2026-03-29,Cali,Ropa,Nequi,32.0,5,670500.0,4.0,3.0
+10902,2026-11-18,Bogotá,Tecnología,Contraentrega,38.0,4,1145500.0,3.0,5.0
+10684,2026-10-31,Rionegro,Hogar,Nequi,,3,402300.0,6.0,3.0
+10031,2026-08-04,Medellín,Hogar,Tarjeta de crédito,35.0,5,1337900.0,6.0,4.0
+10011,2026-10-05,Barranquilla,Libros,Tarjeta de crédito,28.0,1,31100.0,5.0,4.0
+10439,2026-09-21,Bogotá,Tecnología,Tarjeta de crédito,23.0,3,2173700.0,3.0,5.0
+10343,2026-02-28,Bogotá,Deportes,Nequi,33.0,5,838800.0,3.0,5.0
+10541,2026-02-01,Medellín,Tecnología,Nequi,37.0,3,2457700.0,3.0,5.0
+10459,2026-04-14,Medellín,Hogar,Tarjeta de crédito,47.0,3,537600.0,1.0,5.0
+10969,2026-09-30,Bogotá,Hogar,PSE,,1,152200.0,3.0,4.0
+10126,2026-06-16,Cali,Hogar,Nequi,37.0,4,345400.0,8.0,3.0
+10258,2026-06-07,Bogotá,Tecnología,Tarjeta de crédito,37.0,5,8563900.0,2.0,3.0
+11041,2026-05-27,Rionegro,Deportes,Tarjeta de crédito,,4,296300.0,4.0,5.0
+10536,2026-01-06,Medellín,Ropa,Contraentrega,,2,246200.0,4.0,3.0
+10314,2026-09-21,Rionegro,Tecnología,Nequi,,4,2111200.0,5.0,4.0
+11154,2026-06-27,Barranquilla,Tecnología,PSE,18.0,4,2541800.0,6.0,4.0
+10709,2026-06-16,Barranquilla,Tecnología,Tarjeta de crédito,31.0,5,1385500.0,5.0,
+10005,2026-05-03,Cali,Hogar,Tarjeta de crédito,37.0,3,629200.0,4.0,5.0
+10712,2026-08-09,Barranquilla,Libros,Contraentrega,25.0,3,57700.0,5.0,4.0
+10199,2026-09-14,Medellín,Tecnología,PSE,23.0,2,1247900.0,3.0,5.0
+10410,2026-09-15,Medellín,Deportes,Nequi,23.0,2,381900.0,1.0,5.0
+10175,2026-07-05,Medellín,Libros,Tarjeta de crédito,45.0,2,132400.0,5.0,4.0
+11011,2026-09-14,Barranquilla,Tecnología,Tarjeta de crédito,30.0,3,754300.0,10.0,3.0
+11186,2026-11-24,Cali,Tecnología,Tarjeta de crédito,39.0,4,1221100.0,11.0,3.0
+10203,2026-06-08,Cali,Tecnología,Nequi,35.0,1,1173800.0,4.0,4.0
+10178,2026-07-08,Bogotá,Deportes,Nequi,,1,345000.0,11.0,2.0
+10276,2026-10-09,Bogotá,Ropa,Nequi,40.0,1,118700.0,3.0,
+10689,2026-03-23,Bogotá,Tecnología,Tarjeta de crédito,31.0,4,824900.0,9.0,2.0
+10413,2026-06-28,Rionegro,Ropa,Nequi,25.0,5,718400.0,2.0,5.0
+10014,2026-10-30,Bogotá,Ropa,Nequi,37.0,5,606400.0,2.0,4.0
+10484,2026-11-13,Medellín,Hogar,Nequi,37.0,1,233700.0,6.0,
+11165,2026-10-18,Rionegro,Deportes,Contraentrega,22.0,2,1069100.0,3.0,
+11103,2026-01-13,Rionegro,Deportes,Tarjeta de crédito,44.0,3,505300.0,3.0,4.0
+10539,2026-01-22,Bogotá,Hogar,PSE,,5,1634300.0,5.0,4.0
+10118,2026-01-01,Bogotá,Tecnología,Tarjeta de crédito,39.0,1,1061100.0,3.0,4.0
+10537,2026-10-23,Bogotá,Ropa,PSE,33.0,1,120000.0,6.0,4.0
+10164,2026-08-13,Bogotá,Hogar,Nequi,,3,512600.0,5.0,5.0
+10112,2026-08-14,Barranquilla,Tecnología,Tarjeta de crédito,47.0,2,1266300.0,8.0,3.0
+10345,2026-05-31,Medellín,Deportes,Tarjeta de crédito,37.0,3,357000.0,3.0,4.0
+10782,2026-09-10,Bogotá,Tecnología,Contraentrega,42.0,1,993600.0,2.0,5.0
+10483,2026-01-03,Bogotá,Deportes,PSE,48.0,1,102100.0,3.0,5.0
+11073,2026-03-28,Cali,Hogar,Contraentrega,59.0,2,301200.0,3.0,3.0
+10131,2026-05-29,Bogota,Tecnología,Nequi,27.0,5,2359800.0,5.0,4.0
+11027,2026-04-08,Medellín,Hogar,Nequi,,1,345600.0,2.0,5.0
+11093,2026-02-22,Medellín,Deportes,Tarjeta de crédito,30.0,1,282900.0,8.0,3.0
+10339,2026-08-20,RIONEGRO,Ropa,Contraentrega,46.0,1,154800.0,4.0,4.0
+10771,2026-05-28,Barranquilla,Libros,Nequi,33.0,2,65900.0,3.0,5.0
+10073,2026-09-23,Cali,Tecnología,Tarjeta de crédito,44.0,3,1619200.0,7.0,2.0
+10957,2026-10-19,Medellín,Hogar,Tarjeta de crédito,34.0,5,924500.0,2.0,4.0
+10615,2026-07-10,Medellín,Libros,PSE,34.0,2,68100.0,1.0,5.0
+10516,2026-11-08,Rionegro,Libros,Nequi,41.0,3,165100.0,1.0,5.0
+10924,2026-07-10,Bogotá,Tecnología,Tarjeta de crédito,23.0,1,888800.0,1.0,4.0
+10706,2026-01-26,Barranquilla,Ropa,Nequi,22.0,2,189400.0,4.0,5.0
+10013,2026-08-24,Cali,Libros,Nequi,28.0,5,164900.0,4.0,
+10448,2026-06-27,Medellín,Ropa,PSE,49.0,3,209200.0,3.0,4.0
+10626,2026-06-20,Bogotá,Ropa,Tarjeta de crédito,35.0,5,444100.0,2.0,5.0
+10209,2026-02-18,Barranquilla,Hogar,PSE,27.0,5,482300.0,8.0,3.0
+10983,2026-06-30,Bogotá,Ropa,Contraentrega,44.0,3,125000.0,4.0,5.0
+10566,2026-02-08,Barranquilla,Libros,Nequi,,3,101400.0,7.0,5.0
+11097,2026-11-25,Barranquilla,Tecnología,Tarjeta de crédito,,2,2001300.0,3.0,5.0
+10996,2026-04-27,Bogota,Hogar,Tarjeta de crédito,18.0,3,,4.0,3.0
+10341,2026-05-02,Bogota,Hogar,Tarjeta de crédito,53.0,3,403700.0,8.0,
+10347,2026-08-19,Rionegro,Tecnología,Tarjeta de crédito,36.0,3,3074600.0,2.0,4.0
+11053,2026-05-29,Bogotá,Hogar,PSE,19.0,3,554600.0,6.0,3.0
+10305,2026-01-17,Medellín,Tecnología,Tarjeta de crédito,37.0,2,918800.0,1.0,5.0
+10037,2026-02-22,Bogotá,Hogar,Contraentrega,29.0,5,866000.0,4.0,5.0
+10043,2026-01-31,Medellín,Ropa,Contraentrega,44.0,4,321200.0,4.0,4.0
+10600,2026-08-25,Medellín,Hogar,Tarjeta de crédito,32.0,2,334500.0,2.0,5.0
+10696,2026-03-09,Bogotá,Deportes,PSE,41.0,3,264100.0,1.0,5.0
+10758,2026-03-20,Rionegro,Libros,Tarjeta de crédito,28.0,3,213700.0,2.0,4.0
+11138,2026-08-13,Rionegro,Hogar,Tarjeta de crédito,35.0,3,509000.0,4.0,4.0
+10460,2026-10-24,Rionegro,Tecnología,PSE,36.0,4,1351400.0,3.0,
+10424,2026-07-04,Bogotá,Hogar,PSE,24.0,5,680900.0,3.0,5.0
+11194,2026-09-16,Cali,Libros,Tarjeta de crédito,,3,,5.0,
+10598,2026-06-20,Medellín,Ropa,Nequi,35.0,3,497900.0,1.0,5.0
+10295,2026-08-08,Bogotá,Tecnología,PSE,,3,1030200.0,2.0,4.0
+10586,2026-11-01,Rionegro,Deportes,Tarjeta de crédito,39.0,5,2117100.0,8.0,2.0
+10027,2026-07-21,Medellín,Ropa,Tarjeta de crédito,58.0,1,133700.0,2.0,5.0
+10693,2026-09-18,Rionegro,Hogar,Tarjeta de crédito,41.0,4,433100.0,1.0,5.0
+10960,2026-10-08,Medellín,Hogar,Nequi,30.0,2,231100.0,3.0,5.0
+10846,2026-07-24,Bogotá,Hogar,PSE,32.0,4,655900.0,2.0,4.0
+10511,2026-10-23,Cali,Deportes,Tarjeta de crédito,42.0,5,936100.0,2.0,5.0
+10914,2026-10-27,Rionegro,Tecnología,Contraentrega,33.0,2,1663000.0,5.0,3.0
+10354,2026-10-13,Bogotá,Hogar,PSE,25.0,4,115200.0,2.0,5.0
+10979,2026-01-04,Rionegro,Hogar,Tarjeta de crédito,29.0,5,419900.0,6.0,4.0
+10056,2026-07-18,Medellín,Ropa,Nequi,20.0,5,816800.0,2.0,5.0
+10464,2026-03-09,Cali,Deportes,Contraentrega,18.0,4,619500.0,4.0,4.0
+10217,2026-05-01,Cali,Hogar,Tarjeta de crédito,51.0,3,764500.0,5.0,5.0
+10739,2026-06-05,Medellín,Ropa,Contraentrega,,4,559000.0,4.0,4.0
+10041,2026-10-13,Cali,Hogar,Contraentrega,38.0,2,575100.0,6.0,5.0
+10397,2026-10-13,Cali,Tecnología,PSE,30.0,4,2324600.0,6.0,3.0
+11173,2026-10-20,Medellín,Hogar,Tarjeta de crédito,54.0,1,166500.0,5.0,4.0
+10708,2026-05-18,Medellín,Hogar,PSE,39.0,4,276200.0,1.0,5.0
+10962,2026-03-18,Bogotá,Deportes,Tarjeta de crédito,55.0,2,,2.0,4.0
+10951,2026-09-14,Medellín,Deportes,Nequi,18.0,1,194900.0,1.0,
+11121,2026-03-12,Cali,Hogar,PSE,53.0,2,370600.0,5.0,3.0
+10179,2026-07-11,Cali,Ropa,Nequi,,2,420300.0,7.0,4.0
+10177,2026-06-05,Bogotá,Libros,PSE,36.0,4,243600.0,5.0,5.0
+10508,2026-11-02,Medellín,Tecnología,Tarjeta de crédito,37.0,1,578900.0,1.0,5.0
+10571,2026-11-24,Bogotá,Ropa,Nequi,30.0,1,157000.0,4.0,5.0
+11062,2026-09-01,Cali,Hogar,PSE,,5,652800.0,3.0,4.0
+10301,2026-01-20,Bogotá,Hogar,PSE,,5,599900.0,4.0,3.0
+11145,2026-09-19,Medellín,Hogar,Tarjeta de crédito,38.0,5,569300.0,1.0,5.0
+11021,2026-03-14,Rionegro,Libros,Contraentrega,,5,218100.0,3.0,4.0
+10845,2026-10-04,Bogota,Ropa,Tarjeta de crédito,38.0,1,182300.0,1.0,5.0
+10980,2026-02-14,Medellín,Tecnología,PSE,39.0,1,271700.0,1.0,4.0
+11166,2026-02-24,Cali,Libros,Contraentrega,38.0,3,93500.0,2.0,5.0
+10519,2026-05-14,Bogotá,Tecnología,Nequi,34.0,5,2773400.0,7.0,3.0
+11184,2026-07-18,Medellín,Ropa,PSE,33.0,4,589700.0,2.0,5.0
+10901,2026-04-27,Medellín,Libros,PSE,,4,197300.0,5.0,3.0
+10777,2026-06-28,Bogota,Hogar,Tarjeta de crédito,31.0,2,456500.0,4.0,4.0
+11178,2026-03-28,Barranquilla,Tecnología,Tarjeta de crédito,27.0,3,2658900.0,2.0,5.0
+10030,2026-06-22,Rionegro,Tecnología,Tarjeta de crédito,50.0,3,,6.0,4.0
+10562,2026-09-10,Medellín,Deportes,PSE,,5,622200.0,2.0,4.0
+11159,2026-07-04,Medellín,Ropa,Tarjeta de crédito,38.0,1,174600.0,2.0,4.0
+10663,2026-09-25,Medellín,Ropa,Tarjeta de crédito,43.0,2,543200.0,2.0,4.0
+10703,2026-09-21,Barranquilla,Tecnología,PSE,41.0,3,783400.0,6.0,4.0
+10204,2026-02-15,Rionegro,Libros,Tarjeta de crédito,45.0,5,157400.0,2.0,4.0
+10445,2026-02-09,Cali,Libros,Nequi,34.0,4,128200.0,3.0,4.0
+10372,2026-07-29,Cali,Deportes,PSE,24.0,4,285100.0,5.0,3.0
+10033,2026-08-08,Cali,Hogar,PSE,39.0,4,502700.0,11.0,2.0
+11128,2026-09-08,Medellín,Hogar,PSE,37.0,3,305300.0,1.0,4.0
+10335,2026-07-12,Medellín,Deportes,Nequi,35.0,2,194800.0,7.0,
+10383,2026-11-25,Bogotá,Tecnología,Tarjeta de crédito,35.0,2,488900.0,1.0,5.0
+10886,2026-09-29,Medellín,Deportes,PSE,30.0,1,113800.0,1.0,5.0
+10817,2026-08-04,Rionegro,Hogar,Contraentrega,30.0,2,648100.0,1.0,5.0
+10373,2026-06-08,Cali,Tecnología,Tarjeta de crédito,18.0,3,1304800.0,5.0,4.0
+10862,2026-07-21,Medellín,Hogar,Tarjeta de crédito,35.0,2,176100.0,2.0,5.0
+10650,2026-06-22,Bogotá,Tecnología,Nequi,38.0,2,1575400.0,4.0,5.0
+10004,2026-08-02,Rionegro,Libros,Nequi,21.0,3,262400.0,2.0,4.0
+11143,2026-05-11,Bogotá,Ropa,Nequi,23.0,3,516000.0,2.0,5.0
+10643,2026-09-05,Cali,Deportes,Tarjeta de crédito,51.0,3,383100.0,3.0,5.0
+10430,2026-01-07,Bogotá,Tecnología,Nequi,33.0,1,838000.0,4.0,3.0
+10885,2026-07-25,Rionegro,Ropa,Contraentrega,38.0,2,321100.0,4.0,3.0
+11078,2026-08-31,Bogota,Libros,PSE,35.0,1,87400.0,3.0,4.0
+10446,2026-08-01,Rionegro,Hogar,PSE,36.0,2,311300.0,2.0,3.0
+10042,2026-06-25,Rionegro,Hogar,PSE,18.0,3,310300.0,3.0,5.0
+10223,2026-07-20,Medellín,Deportes,Tarjeta de crédito,40.0,3,760900.0,8.0,4.0
+11116,2026-03-16,Barranquilla,Hogar,Contraentrega,36.0,4,684800.0,3.0,4.0
+10850,2026-04-08,Bogotá,Ropa,Tarjeta de crédito,27.0,5,547900.0,5.0,4.0
+11090,2026-09-12,Medellín,Hogar,PSE,24.0,5,,3.0,5.0
+10114,2026-07-12,Barranquilla,Libros,Tarjeta de crédito,18.0,2,,6.0,4.0
+10049,2026-06-05,Cali,Ropa,PSE,41.0,2,337400.0,3.0,
+10290,2026-11-18,Bogotá,Ropa,Tarjeta de crédito,40.0,4,764800.0,2.0,4.0
+10077,2026-05-21,Rionegro,Hogar,Tarjeta de crédito,23.0,4,214000.0,6.0,3.0
+10207,2026-02-14,Bogotá,Hogar,Tarjeta de crédito,35.0,2,327300.0,3.0,4.0
+10722,2026-08-08,Barranquilla,Hogar,PSE,31.0,3,549700.0,3.0,4.0
+10124,2026-04-20,Barranquilla,Tecnología,Tarjeta de crédito,38.0,3,2143500.0,2.0,4.0
+11048,2026-07-15,Bogota,Libros,Tarjeta de crédito,26.0,2,86800.0,3.0,5.0
+10387,2026-09-06,Medellín,Ropa,Contraentrega,30.0,1,321300.0,4.0,4.0
+10226,2026-08-12,Bogotá,Tecnología,PSE,35.0,5,2448700.0,2.0,4.0
+10830,2026-05-12,Cali,Hogar,Tarjeta de crédito,21.0,5,,7.0,4.0
+10633,2026-01-19,Medellín,Tecnología,Contraentrega,48.0,5,4747300.0,4.0,4.0
+10679,2026-11-11,Medellín,Deportes,PSE,40.0,2,323800.0,12.0,3.0
+10222,2026-08-08,Bogotá,Hogar,Tarjeta de crédito,29.0,5,927800.0,2.0,
+11095,2026-04-10,bogotá ,Hogar,Nequi,33.0,4,477400.0,2.0,5.0
+11065,2026-09-18,Rionegro,Libros,Nequi,27.0,5,270800.0,3.0,
+10618,2026-06-03,Medellín,Hogar,Tarjeta de crédito,47.0,2,350100.0,4.0,4.0
+10766,2026-06-08,Barranquilla,Hogar,Tarjeta de crédito,35.0,2,558600.0,7.0,3.0
+10698,2026-02-23,Cali,Libros,Tarjeta de crédito,23.0,5,202300.0,6.0,4.0
+11144,2026-11-15,Cali,Hogar,PSE,19.0,5,430400.0,10.0,3.0
+10162,2026-04-05,Barranquilla,Deportes,Tarjeta de crédito,25.0,1,170400.0,7.0,4.0
+10674,2026-10-04,Rionegro,Deportes,PSE,60.0,2,241500.0,1.0,5.0
+10409,2026-06-04,Cali,Hogar,Tarjeta de crédito,52.0,4,564900.0,5.0,4.0
+10630,2026-10-14,Medellín,Deportes,PSE,30.0,2,577700.0,1.0,5.0
+10917,2026-07-18,Medellín,Libros,Contraentrega,35.0,5,152500.0,1.0,5.0
+10326,2026-03-22,Bogotá,Deportes,Contraentrega,30.0,3,227300.0,2.0,4.0
+10815,2026-08-14,Bogotá,Tecnología,Tarjeta de crédito,50.0,3,1759200.0,1.0,5.0
+10954,2026-10-04,Bogota,Tecnología,PSE,51.0,5,,3.0,5.0
+10672,2026-05-15,Medellín,Ropa,PSE,42.0,4,366200.0,1.0,4.0
+10797,2026-07-03,Medellín,Hogar,Contraentrega,19.0,3,626200.0,3.0,5.0
+10647,2026-11-17,Rionegro,Ropa,Tarjeta de crédito,20.0,5,566100.0,6.0,5.0
+10668,2026-08-16,Rionegro,Hogar,Tarjeta de crédito,42.0,1,168400.0,3.0,4.0
+10140,2026-04-15,Medellín,Ropa,Contraentrega,29.0,3,,4.0,3.0
+10889,2026-09-10,Bogotá,Ropa,Contraentrega,34.0,1,160100.0,4.0,4.0
+10947,2026-08-12,Cali,Ropa,PSE,22.0,1,159800.0,6.0,5.0
+10573,2026-09-26,Cali,Tecnología,Nequi,22.0,2,788100.0,5.0,4.0
+10353,2026-10-17,Medellín,Tecnología,Tarjeta de crédito,36.0,4,1773500.0,2.0,5.0
+11115,2026-04-28,Bogotá,Ropa,Tarjeta de crédito,24.0,2,,7.0,2.0
+10166,2026-06-12,Bogotá,Ropa,Tarjeta de crédito,36.0,5,630800.0,4.0,5.0
+10215,2026-07-17,Medellín,Hogar,Contraentrega,33.0,3,425000.0,3.0,5.0
+10740,2026-03-12,Medellín,Deportes,Tarjeta de crédito,39.0,4,356400.0,2.0,5.0
+10298,2026-02-03,Bogota,Tecnología,Nequi,22.0,2,1509600.0,6.0,3.0
+10395,2026-07-14,Medellín,Hogar,Tarjeta de crédito,26.0,1,560300.0,4.0,4.0
+10132,2026-11-27,Bogotá,Hogar,PSE,39.0,4,872000.0,3.0,5.0
+10315,2026-03-31,Rionegro,Deportes,Nequi,37.0,1,118500.0,1.0,5.0
+10139,2026-09-04,Barranquilla,Deportes,Contraentrega,18.0,4,510700.0,4.0,
+11183,2026-11-02,Rionegro,Tecnología,Tarjeta de crédito,46.0,4,777700.0,1.0,
+10342,2026-03-11,Barranquilla,Tecnología,Tarjeta de crédito,36.0,2,1769400.0,8.0,4.0
+10417,2026-10-16,Bogotá,Deportes,Tarjeta de crédito,25.0,2,1571100.0,2.0,5.0
+10974,2026-01-05,Rionegro,Ropa,Nequi,,4,238400.0,3.0,5.0
+10039,2026-02-18,Medellín,Ropa,Tarjeta de crédito,27.0,2,,1.0,4.0
+10250,2026-04-15,Medellín,Deportes,PSE,23.0,5,891800.0,2.0,5.0
+10810,2026-01-19,Rionegro,Hogar,Tarjeta de crédito,49.0,1,482500.0,2.0,4.0
+10054,2026-03-07,Rionegro,Hogar,PSE,30.0,2,433900.0,5.0,
+10707,2026-08-06,Rionegro,Ropa,Tarjeta de crédito,31.0,2,164300.0,9.0,4.0
+10137,2026-08-23,Medellín,Hogar,Nequi,32.0,4,186600.0,2.0,5.0
+11076,2026-02-07,Rionegro,Hogar,Tarjeta de crédito,39.0,3,583500.0,1.0,5.0
+10953,2026-02-21,Medellín,Deportes,Nequi,55.0,4,320500.0,3.0,5.0
+10036,2026-04-24,Barranquilla,Hogar,Nequi,44.0,4,607600.0,3.0,
+10774,2026-03-25,Bogotá,Tecnología,PSE,23.0,5,2479100.0,5.0,4.0
+10658,2026-10-26,Rionegro,Hogar,Contraentrega,33.0,1,388300.0,5.0,3.0
+10379,2026-05-16,Medellín,Hogar,Tarjeta de crédito,44.0,3,643500.0,4.0,5.0
+11057,2026-04-08,Medellín,Tecnología,Tarjeta de crédito,22.0,1,879400.0,3.0,4.0
+10579,2026-08-23,Medellín,Hogar,Tarjeta de crédito,54.0,1,214800.0,5.0,3.0
+10820,2026-09-05,Medellín,Deportes,Tarjeta de crédito,44.0,2,249700.0,2.0,
+10741,2026-10-22,Medellín,Deportes,Tarjeta de crédito,37.0,1,382200.0,2.0,4.0
+10753,2026-03-23,Rionegro,Hogar,PSE,24.0,1,182100.0,2.0,5.0
+10053,2026-02-25,Bogota,Ropa,PSE,30.0,1,86200.0,3.0,
+10378,2026-08-10,Medellín,Libros,Tarjeta de crédito,28.0,5,,4.0,5.0
+11155,2026-07-31,Rionegro,Libros,Nequi,,1,51300.0,2.0,4.0
+10854,2026-04-21,Medellín,Hogar,PSE,44.0,2,668200.0,5.0,4.0
+10303,2026-05-01,Rionegro,Tecnología,Contraentrega,48.0,1,1353900.0,1.0,4.0
+10247,2026-09-17,Rionegro,Ropa,Tarjeta de crédito,,4,412300.0,3.0,4.0
+11181,2026-01-29,Medellín,Tecnología,Tarjeta de crédito,29.0,5,,3.0,4.0
+10426,2026-03-29,Medellín,Libros,Tarjeta de crédito,47.0,3,211300.0,2.0,5.0
+10865,2026-01-17,Cali,Ropa,Contraentrega,37.0,1,,4.0,3.0
+10029,2026-02-09,Barranquilla,Hogar,Tarjeta de crédito,31.0,3,219100.0,3.0,3.0
+10880,2026-05-17,Medellín,Libros,Nequi,44.0,5,322700.0,1.0,
+11044,2026-11-01,Medellín,Hogar,Tarjeta de crédito,28.0,3,888300.0,2.0,5.0
+10245,2026-09-05,Bogota,Ropa,Tarjeta de crédito,40.0,3,501400.0,1.0,5.0
+10104,2026-05-05,Rionegro,Tecnología,Nequi,31.0,5,1846000.0,2.0,3.0
+10277,2026-11-02,Medellín,Hogar,Tarjeta de crédito,34.0,1,161700.0,3.0,4.0
+10394,2026-10-30,Bogotá,Hogar,PSE,,4,982100.0,2.0,4.0
+10111,2026-01-12,Medellín,Hogar,Tarjeta de crédito,44.0,1,151000.0,4.0,4.0
+10788,2026-05-07,Bogotá,Libros,Nequi,53.0,1,39700.0,5.0,5.0
+10160,2026-04-10,Cali,Deportes,Nequi,35.0,1,166700.0,5.0,5.0
+10113,2026-09-24,Medellín,Ropa,PSE,32.0,1,256700.0,7.0,4.0
+10884,2026-06-07,Medellín,Libros,Nequi,23.0,2,155900.0,3.0,5.0
+10661,2026-05-16,Barranquilla,Ropa,Contraentrega,22.0,3,176500.0,5.0,5.0
+10803,2026-08-02,Bogotá,Hogar,Tarjeta de crédito,51.0,4,295400.0,1.0,5.0
+10776,2026-11-07,Cali,Tecnología,PSE,42.0,2,1182400.0,6.0,5.0
+10330,2026-05-03,Rionegro,Tecnología,Tarjeta de crédito,42.0,1,361400.0,8.0,2.0
+10263,2026-11-06,Medellín,Deportes,PSE,36.0,5,772700.0,1.0,5.0
+10736,2026-02-01,Bogotá,Ropa,Contraentrega,49.0,5,420300.0,3.0,4.0
+10134,2026-01-20,Medellín,Ropa,Tarjeta de crédito,20.0,2,370000.0,4.0,5.0
+10638,2026-02-02,Medellín,Hogar,Contraentrega,31.0,5,737000.0,3.0,4.0
+10686,2026-02-19,Rionegro,Tecnología,PSE,39.0,3,1131000.0,2.0,4.0
+10926,2026-11-07,Bogotá,Deportes,PSE,27.0,2,214300.0,1.0,5.0
+10168,2026-02-01,Barranquilla,Hogar,Tarjeta de crédito,35.0,2,229900.0,4.0,4.0
+11191,2026-09-29,Bogotá,Hogar,Nequi,50.0,3,662600.0,1.0,5.0
+11036,2026-07-17,Medellín,Hogar,Tarjeta de crédito,,4,548700.0,5.0,4.0
+10155,2026-02-05,Medellín,Hogar,Tarjeta de crédito,40.0,1,205600.0,4.0,4.0
+10051,2026-11-27,CALI,Deportes,PSE,30.0,1,335200.0,10.0,3.0
+10025,2026-04-05,Bogotá,Tecnología,PSE,35.0,3,857400.0,1.0,5.0
+11125,2026-07-19,Medellín,Tecnología,Tarjeta de crédito,28.0,2,992500.0,3.0,5.0
+10444,2026-06-14,Cali,Libros,Nequi,,3,190100.0,7.0,4.0
+10756,2026-05-01,Cali,Tecnología,PSE,41.0,1,1230100.0,9.0,2.0
+11003,2026-09-06,Medellín,Ropa,Tarjeta de crédito,18.0,2,171000.0,1.0,5.0
+10151,2026-11-17,Bogotá,Tecnología,Tarjeta de crédito,35.0,2,1063600.0,3.0,5.0
+10554,2026-01-04,Barranquilla,Deportes,Tarjeta de crédito,,4,241300.0,6.0,4.0
+10095,2026-07-29,Bogotá,Deportes,Tarjeta de crédito,36.0,4,685100.0,2.0,5.0
+11077,2026-01-14,Medellín,Hogar,Contraentrega,33.0,1,296900.0,4.0,4.0
+10218,2026-07-29,Cali,Ropa,Tarjeta de crédito,24.0,2,256900.0,2.0,5.0
+10646,2026-05-09,Cali,Hogar,Tarjeta de crédito,23.0,2,155300.0,3.0,
+10382,2026-02-23,Bogotá,Tecnología,PSE,23.0,4,2126300.0,3.0,4.0
+10024,2026-11-04,Rionegro,Hogar,PSE,31.0,3,526800.0,4.0,4.0
+10293,2026-01-15,Rionegro,Deportes,Nequi,18.0,3,375800.0,4.0,5.0
+10713,2026-07-31,Bogotá,Deportes,PSE,61.0,2,275600.0,2.0,5.0
+10174,2026-06-14,Rionegro,Ropa,PSE,18.0,4,762400.0,2.0,5.0
+10101,2026-05-31,Rionegro,Ropa,Contraentrega,38.0,2,205400.0,4.0,
+10026,2026-08-01,Bogota,Ropa,Tarjeta de crédito,46.0,1,278400.0,2.0,
+11016,2026-02-04,Bogotá,Hogar,Tarjeta de crédito,48.0,2,618400.0,1.0,4.0
+10340,2026-06-05,Rionegro,Tecnología,Tarjeta de crédito,25.0,4,1500100.0,2.0,
+10826,2026-10-30,Barranquilla,Hogar,Nequi,43.0,1,490300.0,3.0,5.0
+11007,2026-11-14,Rionegro,Ropa,Tarjeta de crédito,20.0,4,416800.0,1.0,4.0
+10490,2026-02-16,Cali,Libros,PSE,34.0,3,84300.0,3.0,5.0
+10836,2026-07-07,medellín ,Hogar,Nequi,41.0,1,321400.0,1.0,4.0
+10735,2026-05-26,Medellín,Ropa,Contraentrega,33.0,4,464700.0,6.0,4.0
+10930,2026-03-19,Barranquilla,Hogar,Nequi,26.0,1,373100.0,7.0,3.0
+10701,2026-09-14,Cali,Hogar,Tarjeta de crédito,28.0,2,193300.0,4.0,4.0
+10355,2026-04-07,Rionegro,Ropa,Tarjeta de crédito,32.0,5,665200.0,3.0,5.0
+10822,2026-03-13,Rionegro,Tecnología,Nequi,33.0,3,1090700.0,4.0,5.0
+10751,2026-11-03,Medellín,Ropa,Tarjeta de crédito,24.0,2,77300.0,1.0,5.0
+10915,2026-11-28,medellín ,Deportes,Tarjeta de crédito,24.0,5,411900.0,2.0,5.0
+10589,2026-02-19,Bogotá,Ropa,Nequi,40.0,4,,2.0,5.0
+10243,2026-11-28,Medellín,Hogar,Tarjeta de crédito,24.0,5,871700.0,3.0,5.0
+10169,2026-05-01,Medellín,Tecnología,PSE,34.0,4,2836700.0,5.0,5.0
+10074,2026-07-08,Bogota,Deportes,Tarjeta de crédito,32.0,5,661300.0,2.0,5.0
+10560,2026-05-18,Rionegro,Ropa,PSE,35.0,3,216100.0,3.0,5.0
+11049,2026-03-28,Rionegro,Ropa,Contraentrega,24.0,2,326500.0,3.0,5.0
+11192,2026-02-18,Rionegro,Tecnología,PSE,52.0,2,939200.0,3.0,5.0
+10119,2026-01-14,Bogota,Hogar,PSE,22.0,2,350200.0,1.0,5.0
+10783,2026-01-15,Barranquilla,Ropa,Nequi,26.0,3,137400.0,5.0,5.0
+10115,2026-11-10,Medellín,Tecnología,Tarjeta de crédito,22.0,2,982400.0,2.0,3.0
+10521,2026-01-21,Bogota,Ropa,Tarjeta de crédito,40.0,1,279600.0,5.0,4.0
+10229,2026-06-07,cali ,Deportes,PSE,38.0,3,113300.0,3.0,4.0
+10006,2026-06-06,Bogotá,Hogar,Tarjeta de crédito,39.0,2,185800.0,7.0,4.0
+10476,2026-08-15,Medellín,Ropa,Nequi,,1,164400.0,1.0,4.0
+10928,2026-06-22,Bogotá,Hogar,Nequi,43.0,4,311200.0,2.0,5.0
+11056,2026-11-23,Medellín,Hogar,Nequi,39.0,4,801300.0,1.0,
+10070,2026-04-26,Medellín,Deportes,Nequi,37.0,5,1218000.0,1.0,5.0
+10015,2026-08-29,Cali,Hogar,Contraentrega,,3,510800.0,3.0,4.0
+10136,2026-04-30,Rionegro,Hogar,Tarjeta de crédito,30.0,2,186600.0,1.0,5.0
+11196,2026-05-08,Cali,Libros,PSE,49.0,5,200200.0,2.0,5.0
+10370,2026-04-03,Rionegro,Tecnología,Tarjeta de crédito,43.0,5,,1.0,5.0
+10079,2026-01-02,Medellín,Hogar,Nequi,24.0,5,601600.0,5.0,5.0
+11140,2026-11-08,Rionegro,Ropa,Tarjeta de crédito,30.0,4,475300.0,2.0,4.0
+10946,2026-03-07,Bogotá,Tecnología,Nequi,49.0,1,533400.0,2.0,5.0
+10480,2026-05-26,Medellín,Libros,PSE,39.0,3,86400.0,1.0,5.0
+10517,2026-06-04,Medellín,Ropa,Nequi,25.0,4,350900.0,3.0,4.0
+11104,2026-02-04,Medellín,Tecnología,Tarjeta de crédito,34.0,4,1456100.0,2.0,5.0
+10653,2026-05-04,Cali,Hogar,PSE,51.0,4,195200.0,3.0,5.0
+10055,2026-06-09,Barranquilla,Tecnología,PSE,39.0,1,1331400.0,3.0,5.0
+10468,2026-07-10,Medellín,Hogar,Contraentrega,24.0,1,194700.0,1.0,
+10267,2026-06-06,Cali,Libros,Tarjeta de crédito,28.0,4,166500.0,3.0,3.0
+11080,2026-07-18,Medellín,Tecnología,Tarjeta de crédito,18.0,3,1109900.0,2.0,4.0
+10637,2026-07-03,Bogotá,Libros,Nequi,21.0,2,82900.0,10.0,3.0
+10584,2026-04-28,Bogota,Deportes,Contraentrega,26.0,3,,4.0,4.0
+10767,2026-02-12,Medellín,Hogar,Tarjeta de crédito,28.0,2,265100.0,2.0,5.0
+10515,2026-01-17,Bogotá,Libros,Tarjeta de crédito,27.0,1,55100.0,1.0,5.0
+10538,2026-10-20,Bogotá,Tecnología,PSE,50.0,3,1709500.0,6.0,4.0
+11148,2026-07-16,Bogotá,Hogar,Tarjeta de crédito,22.0,5,1003500.0,4.0,
+10729,2026-05-11,Bogotá,Hogar,Contraentrega,18.0,2,584400.0,2.0,4.0
+10060,2026-04-11,Cali,Hogar,Tarjeta de crédito,33.0,4,726300.0,8.0,4.0
+10504,2026-02-24,Cali,Libros,PSE,29.0,1,40700.0,2.0,4.0
+10857,2026-01-18,Rionegro,Hogar,PSE,18.0,4,-45000.0,4.0,4.0
+10167,2026-01-29,Medellín,Hogar,Tarjeta de crédito,31.0,3,308200.0,5.0,3.0
+10985,2026-03-09,Barranquilla,Hogar,Tarjeta de crédito,32.0,5,610200.0,6.0,3.0
+10941,2026-10-21,Medellín,Hogar,PSE,40.0,2,413100.0,1.0,5.0
+10332,2026-01-15,Bogotá,Libros,Contraentrega,,2,110500.0,2.0,5.0
+11129,2026-10-04,Rionegro,Hogar,Tarjeta de crédito,31.0,3,298300.0,4.0,
+10501,2026-06-22,Bogotá,Tecnología,Tarjeta de crédito,31.0,3,978600.0,2.0,4.0
+10248,2026-04-17,Rionegro,Ropa,Tarjeta de crédito,37.0,1,158400.0,1.0,5.0
+10374,2026-09-04,Medellín,Deportes,Tarjeta de crédito,26.0,5,965700.0,2.0,5.0
+10894,2026-09-10,Cali,Deportes,Tarjeta de crédito,36.0,1,85600.0,5.0,4.0
+10473,2026-06-13,Medellín,Tecnología,Nequi,18.0,3,1210300.0,3.0,
+10500,2026-03-20,Medellín,Tecnología,Contraentrega,28.0,4,1890100.0,5.0,3.0
+11037,2026-11-01,Cali,Ropa,PSE,45.0,4,,8.0,3.0
+10860,2026-10-22,Medellín,Ropa,Tarjeta de crédito,53.0,3,223200.0,6.0,
+10637,2026-07-03,Bogotá,Libros,Nequi,21.0,2,82900.0,10.0,3.0
+10617,2026-10-28,Medellín,Hogar,Tarjeta de crédito,33.0,1,472200.0,5.0,3.0
+10564,2026-02-27,MEDELLÍN,Libros,PSE,36.0,1,75300.0,3.0,5.0
+10136,2026-04-30,Rionegro,Hogar,Tarjeta de crédito,30.0,2,186600.0,1.0,5.0
+10308,2026-03-21,Barranquilla,Hogar,Tarjeta de crédito,32.0,1,235600.0,2.0,5.0
+10561,2026-05-22,Medellín,Tecnología,Tarjeta de crédito,27.0,4,2106800.0,2.0,5.0
+11114,2026-07-19,Medellín,Tecnología,Tarjeta de crédito,18.0,2,957500.0,2.0,5.0
+10721,2026-07-05,Rionegro,Tecnología,Nequi,65.0,5,3987500.0,1.0,5.0
+10567,2026-08-22,Rionegro,Tecnología,Tarjeta de crédito,32.0,2,1560800.0,2.0,5.0
+10502,2026-11-28,Cali,Libros,Tarjeta de crédito,32.0,1,83900.0,5.0,4.0
+10987,2026-11-02,Bogota,Libros,Tarjeta de crédito,39.0,5,252000.0,1.0,4.0
+10235,2026-11-06,MEDELLÍN,Tecnología,Tarjeta de crédito,41.0,5,2209100.0,3.0,4.0
+10627,2026-06-13,Bogota,Ropa,PSE,34.0,4,602700.0,3.0,5.0
+11026,2026-11-30,Bogotá,Deportes,Contraentrega,18.0,5,433700.0,5.0,
+10431,2026-02-02,Medellín,Ropa,Contraentrega,45.0,1,210600.0,3.0,4.0
+11171,2026-01-12,Rionegro,Libros,PSE,36.0,1,107400.0,1.0,5.0
+10890,2026-04-08,Rionegro,Hogar,Tarjeta de crédito,31.0,1,239500.0,1.0,3.0
+10192,2026-08-09,Rionegro,Tecnología,PSE,33.0,3,,1.0,5.0
+10871,2026-04-16,Bogotá,Hogar,PSE,60.0,3,459200.0,2.0,
+10152,2026-07-27,Medellín,Libros,Nequi,32.0,3,166800.0,5.0,4.0
+10692,2026-06-26,Medellín,Tecnología,Contraentrega,28.0,4,1896300.0,5.0,4.0
+10436,2026-11-03,Cali,Tecnología,Nequi,46.0,4,2394700.0,5.0,
+10837,2026-11-17,Rionegro,Libros,Contraentrega,30.0,1,81000.0,3.0,
+10667,2026-07-04,Cali,Hogar,PSE,51.0,2,204900.0,2.0,5.0
+10257,2026-03-27,Cali,Deportes,PSE,37.0,1,93600.0,3.0,4.0
+10279,2026-08-21,Medellín,Libros,Nequi,27.0,2,160100.0,8.0,4.0
+10949,2026-10-25,Medellín,Ropa,PSE,42.0,3,209500.0,3.0,5.0
+10185,2026-03-27,Medellín,Libros,Nequi,,2,62000.0,3.0,5.0
+10688,2026-08-05,Medellín,Tecnología,Nequi,46.0,3,1947300.0,2.0,4.0
+10542,2026-01-16,Cali,Ropa,PSE,23.0,3,156500.0,2.0,5.0
+10639,2026-02-12,Rionegro,Tecnología,Contraentrega,32.0,5,3238700.0,8.0,3.0
+10570,2026-10-24,BOGOTÁ,Hogar,Tarjeta de crédito,31.0,5,617500.0,2.0,5.0
+10583,2026-06-08,Rionegro,Ropa,Tarjeta de crédito,37.0,5,308800.0,3.0,5.0
+10384,2026-07-03,MEDELLÍN,Tecnología,Nequi,39.0,2,2400300.0,5.0,
+10146,2026-09-16,Bogotá,Ropa,Tarjeta de crédito,,2,192800.0,1.0,4.0
+10337,2026-07-11,Rionegro,Ropa,Contraentrega,30.0,5,482400.0,3.0,5.0
+11147,2026-06-23,Cali,Tecnología,Nequi,18.0,1,566600.0,9.0,2.0
+10534,2026-06-21,Cali,Libros,Nequi,,5,178200.0,5.0,4.0
+10216,2026-10-14,Medellín,Tecnología,Nequi,49.0,3,1843600.0,3.0,5.0
+11060,2026-11-09,Medellín,Libros,Tarjeta de crédito,39.0,3,125400.0,1.0,5.0
+10190,2026-08-02,Bogota,Tecnología,Tarjeta de crédito,22.0,3,1397600.0,4.0,4.0
+10799,2026-08-24,Bogotá,Tecnología,PSE,38.0,5,1662200.0,4.0,5.0
+10944,2026-08-13,Bogotá,Hogar,Tarjeta de crédito,,4,439800.0,4.0,4.0
+10743,2026-04-17,Rionegro,Ropa,PSE,30.0,5,963700.0,6.0,2.0
+10197,2026-11-27,Rionegro,Ropa,Tarjeta de crédito,31.0,5,601300.0,1.0,
+10665,2026-04-15,Medellín,Hogar,Nequi,36.0,3,265900.0,1.0,4.0
+10779,2026-07-11,Medellín,Tecnología,PSE,150.0,2,421700.0,2.0,5.0
+10496,2026-01-26,Medellín,Hogar,Tarjeta de crédito,45.0,4,613100.0,2.0,4.0
+10592,2026-06-16,Rionegro,Ropa,Tarjeta de crédito,29.0,3,,1.0,5.0
+10018,2026-08-07,Cali,Libros,Tarjeta de crédito,35.0,1,53800.0,4.0,5.0
+10714,2026-04-08,Medellín,Ropa,Nequi,30.0,5,392500.0,2.0,5.0
+10381,2026-07-02,Barranquilla,Ropa,Tarjeta de crédito,37.0,5,311500.0,5.0,4.0
+10028,2026-09-09,Cali,Hogar,PSE,30.0,1,136500.0,3.0,3.0
+10278,2026-04-25,Cali,Ropa,PSE,19.0,2,189700.0,5.0,4.0
+10790,2026-08-02,Bogotá,Tecnología,Contraentrega,29.0,5,946500.0,3.0,4.0
+10632,2026-03-06,Barranquilla,Tecnología,Contraentrega,34.0,5,2710700.0,5.0,4.0
+10396,2026-03-01,BOGOTÁ,Deportes,Tarjeta de crédito,24.0,2,327100.0,1.0,5.0
+10867,2026-01-07,Medellín,Tecnología,Nequi,33.0,3,1666800.0,4.0,4.0
+10229,2026-06-07,cali ,Deportes,PSE,38.0,3,113300.0,3.0,4.0
+10863,2026-08-31,Bogotá,Hogar,Tarjeta de crédito,23.0,1,208300.0,3.0,5.0
+10321,2026-10-17,Rionegro,Hogar,Tarjeta de crédito,47.0,4,,2.0,5.0
+10682,2026-10-28,Bogotá,Tecnología,Nequi,40.0,1,702400.0,1.0,4.0
+10148,2026-11-17,Medellín,Tecnología,Tarjeta de crédito,35.0,1,789400.0,2.0,5.0
+10798,2026-07-26,Bogotá,Ropa,Tarjeta de crédito,32.0,3,159500.0,1.0,5.0
+10727,2026-10-07,Medellín,Ropa,PSE,21.0,5,567700.0,7.0,3.0
+10624,2026-10-09,rionegro ,Deportes,Tarjeta de crédito,27.0,2,288300.0,3.0,5.0
+10239,2026-11-10,Bogotá,Tecnología,Tarjeta de crédito,47.0,1,1008100.0,3.0,5.0
+10495,2026-04-16,Medellín,Hogar,Contraentrega,18.0,4,455300.0,3.0,5.0
+10599,2026-07-15,Medellín,Libros,Nequi,32.0,1,150900.0,6.0,4.0
+10896,2026-03-15,Rionegro,Ropa,Tarjeta de crédito,35.0,4,842500.0,9.0,2.0
+10450,2026-05-21,Cali,Deportes,Tarjeta de crédito,,4,288500.0,8.0,3.0
+11064,2026-10-19,Medellín,Deportes,Tarjeta de crédito,53.0,1,228700.0,10.0,4.0
+11019,2026-04-20,BARRANQUILLA,Hogar,Tarjeta de crédito,24.0,3,,2.0,5.0
+10107,2026-09-06,Rionegro,Hogar,Tarjeta de crédito,35.0,5,1239200.0,3.0,4.0
+10351,2026-07-07,Rionegro,Ropa,Tarjeta de crédito,48.0,5,196300.0,4.0,3.0
+10524,2026-06-18,medellín ,Tecnología,Tarjeta de crédito,21.0,4,2517600.0,2.0,5.0
+10651,2026-02-05,Bogotá,Deportes,Tarjeta de crédito,,3,459800.0,6.0,4.0
+10390,2026-08-03,Bogotá,Deportes,PSE,18.0,5,984300.0,3.0,
+10449,2026-10-28,Barranquilla,Tecnología,Tarjeta de crédito,21.0,5,1203300.0,5.0,
+10094,2026-07-13,Rionegro,Hogar,PSE,38.0,3,365600.0,2.0,5.0
+10260,2026-07-06,Rionegro,Libros,PSE,45.0,2,78600.0,4.0,4.0
+10555,2026-07-24,Bogotá,Deportes,PSE,24.0,1,177200.0,1.0,
+10676,2026-06-05,Bogotá,Deportes,Tarjeta de crédito,33.0,2,269600.0,3.0,4.0
+11149,2026-07-24,Barranquilla,Ropa,Nequi,44.0,3,326700.0,7.0,4.0
+10171,2026-10-12,Barranquilla,Ropa,Nequi,26.0,1,49100.0,6.0,
+10255,2026-04-07,rionegro ,Hogar,Tarjeta de crédito,39.0,2,,3.0,5.0
+10732,2026-05-08,Cali,Tecnología,Nequi,52.0,2,928400.0,5.0,5.0
+10966,2026-03-01,Bogotá,Libros,Tarjeta de crédito,,4,103000.0,3.0,4.0
+10603,2026-06-08,Barranquilla,Tecnología,Tarjeta de crédito,27.0,4,4150900.0,4.0,4.0
+10253,2026-06-01,Rionegro,Ropa,Tarjeta de crédito,36.0,3,383700.0,2.0,5.0
+10307,2026-04-04,Medellín,Ropa,Tarjeta de crédito,27.0,5,,1.0,5.0
+10548,2026-09-04,Rionegro,Tecnología,Tarjeta de crédito,,1,826900.0,2.0,4.0
+10416,2026-03-12,Bogotá,Tecnología,Nequi,19.0,1,601900.0,3.0,4.0
+11188,2026-03-11,Bogotá,Hogar,PSE,35.0,1,257300.0,3.0,4.0
+11030,2026-07-01,Barranquilla,Hogar,Tarjeta de crédito,29.0,4,647100.0,3.0,5.0
+10429,2026-08-21,Barranquilla,Hogar,Contraentrega,41.0,5,414000.0,3.0,
+10187,2026-03-23,Cali,Libros,PSE,29.0,2,60100.0,5.0,4.0
+10852,2026-03-19,Bogotá,Tecnología,Tarjeta de crédito,36.0,4,2238400.0,6.0,3.0
+10816,2026-08-29,Medellín,Tecnología,Tarjeta de crédito,31.0,2,1284200.0,1.0,5.0
+10909,2026-04-20,Bogotá,Tecnología,Tarjeta de crédito,19.0,2,1089200.0,2.0,5.0
+10995,2026-03-09,Cali,Tecnología,Tarjeta de crédito,21.0,4,2223100.0,4.0,4.0
+10270,2026-03-14,Bogotá,Hogar,Tarjeta de crédito,50.0,2,349700.0,10.0,
+10868,2026-11-08,Medellín,Libros,Contraentrega,39.0,1,30200.0,8.0,4.0
+10975,2026-03-23,Bogota,Hogar,Tarjeta de crédito,34.0,2,462900.0,6.0,
+10700,2026-09-19,Barranquilla,Ropa,PSE,18.0,2,293700.0,13.0,2.0
+10631,2026-03-07,Bogotá,Hogar,Contraentrega,42.0,1,162700.0,4.0,3.0
+10163,2026-02-04,Bogotá,Tecnología,Tarjeta de crédito,44.0,1,,2.0,4.0
+10414,2026-01-27,Cali,Tecnología,Tarjeta de crédito,29.0,2,458100.0,7.0,4.0
+11112,2026-10-13,Rionegro,Deportes,Tarjeta de crédito,31.0,4,778400.0,6.0,3.0
+10096,2026-03-05,cali ,Deportes,PSE,26.0,1,351300.0,4.0,4.0
+10099,2026-11-21,Bogota,Deportes,Nequi,21.0,4,214600.0,4.0,4.0
+10007,2026-01-27,Barranquilla,Hogar,PSE,32.0,1,192900.0,4.0,4.0
+10877,2026-08-08,barranquilla ,Hogar,Tarjeta de crédito,31.0,1,246300.0,3.0,4.0
+10818,2026-01-25,Rionegro,Ropa,Tarjeta de crédito,,4,301700.0,3.0,5.0
+10823,2026-05-12,Bogotá,Hogar,Nequi,44.0,4,832500.0,5.0,4.0
+10208,2026-05-15,Cali,Deportes,Contraentrega,40.0,2,374000.0,3.0,4.0
+10804,2026-03-26,Medellín,Deportes,PSE,28.0,2,233600.0,3.0,5.0
+10687,2026-02-12,Bogotá,Tecnología,Tarjeta de crédito,23.0,3,1473000.0,2.0,5.0
+10873,2026-10-30,Medellín,Ropa,Contraentrega,,2,329200.0,1.0,5.0
+10246,2026-04-29,Cali,Ropa,Tarjeta de crédito,40.0,3,292300.0,4.0,4.0
+10612,2026-04-17,Barranquilla,Deportes,PSE,23.0,3,396500.0,3.0,4.0
+10230,2026-04-04,Rionegro,Hogar,Tarjeta de crédito,33.0,5,1485700.0,8.0,3.0
+10265,2026-06-27,Bogotá,Deportes,Tarjeta de crédito,28.0,4,817200.0,2.0,4.0
+10907,2026-04-20,Cali,Deportes,Tarjeta de crédito,28.0,2,450700.0,4.0,4.0
+10369,2026-08-29,Barranquilla,Hogar,Contraentrega,31.0,2,420300.0,2.0,5.0
+10994,2026-07-14,Bogota,Deportes,Tarjeta de crédito,26.0,5,228100.0,1.0,5.0
+10897,2026-11-28,Medellín,Ropa,PSE,,5,320300.0,2.0,4.0
+11130,2026-05-21,Bogotá,Tecnología,Nequi,33.0,3,1148300.0,5.0,5.0
+10202,2026-09-29,Bogotá,Libros,PSE,38.0,3,72300.0,4.0,4.0
+10730,2026-11-11,Medellín,Tecnología,PSE,35.0,3,1825700.0,6.0,4.0
+11157,2026-11-24,Cali,Hogar,Contraentrega,48.0,4,409300.0,6.0,5.0
+10800,2026-07-22,Cali,Tecnología,Tarjeta de crédito,,5,2459400.0,2.0,5.0
+10866,2026-01-28,Medellín,Hogar,Nequi,28.0,2,332900.0,2.0,4.0
+10404,2026-08-06,Bogotá,Tecnología,Tarjeta de crédito,32.0,5,1677700.0,1.0,5.0
+11035,2026-04-18,Medellín,Ropa,PSE,27.0,2,181200.0,1.0,5.0
+11022,2026-05-19,Barranquilla,Hogar,Nequi,22.0,3,,3.0,4.0
+10611,2026-04-05,Barranquilla,Hogar,Contraentrega,,1,582600.0,5.0,5.0
+10190,2026-08-02,Bogota,Tecnología,Tarjeta de crédito,22.0,3,1397600.0,4.0,4.0
+10887,2026-01-31,Medellín,Libros,Contraentrega,24.0,1,54200.0,2.0,5.0
+10333,2026-07-02,Medellín,Ropa,Tarjeta de crédito,,3,281400.0,6.0,4.0
+10304,2026-04-17,Rionegro,Libros,Tarjeta de crédito,35.0,2,83400.0,2.0,4.0
+10261,2026-03-05,Bogotá,Deportes,Nequi,55.0,1,331200.0,7.0,4.0
+10145,2026-03-05,Bogota,Hogar,Tarjeta de crédito,37.0,5,1138600.0,7.0,
+10829,2026-05-27,Cali,Tecnología,Tarjeta de crédito,40.0,5,2650400.0,4.0,5.0
+10628,2026-10-23,Medellín,Deportes,Tarjeta de crédito,25.0,3,535300.0,3.0,4.0
+10699,2026-07-27,Bogotá,Hogar,PSE,39.0,2,144500.0,8.0,3.0
+10284,2026-05-17,Cali,Tecnología,PSE,47.0,2,1499400.0,3.0,3.0
+10920,2026-02-01,Rionegro,Tecnología,Tarjeta de crédito,33.0,2,834600.0,2.0,5.0
+11122,2026-10-26,Bogotá,Tecnología,Nequi,44.0,2,1396300.0,3.0,4.0
+10938,2026-01-02,Rionegro,Tecnología,Tarjeta de crédito,42.0,2,5039200.0,6.0,4.0
+10012,2026-09-22,Medellín,Ropa,Contraentrega,44.0,1,157100.0,2.0,
+10009,2026-08-03,Bogotá,Hogar,PSE,26.0,4,543600.0,6.0,3.0
+10891,2026-10-17,Cali,Tecnología,PSE,,4,898000.0,8.0,2.0
+10595,2026-03-26,Medellín,Ropa,Tarjeta de crédito,18.0,3,311200.0,4.0,4.0
+10694,2026-06-26,Medellín,Libros,Nequi,46.0,3,194700.0,3.0,4.0
+10532,2026-03-08,Barranquilla,Ropa,Tarjeta de crédito,33.0,1,113400.0,5.0,3.0
+10895,2026-09-13,Medellín,Deportes,PSE,,4,1031600.0,1.0,5.0
+11187,2026-01-30,Bogotá,Hogar,Tarjeta de crédito,47.0,3,1146200.0,2.0,5.0
+10470,2026-06-12,Bogotá,Deportes,Tarjeta de crédito,31.0,5,329500.0,6.0,4.0
+10128,2026-02-01,Bogotá,Tecnología,Nequi,50.0,2,1020100.0,3.0,5.0
+10737,2026-04-13,Bogota,Hogar,Tarjeta de crédito,43.0,5,1207400.0,4.0,
+11039,2026-07-04,Medellín,Hogar,Tarjeta de crédito,23.0,4,306500.0,4.0,5.0
+10058,2026-05-26,Barranquilla,Deportes,Contraentrega,42.0,5,554500.0,3.0,5.0
+10956,2026-10-23,Medellín,Hogar,Nequi,35.0,3,435200.0,6.0,3.0
+11066,2026-02-25,Bogotá,Hogar,Nequi,18.0,4,170800.0,1.0,5.0
+10034,2026-05-30,Bogotá,Tecnología,PSE,34.0,2,1162800.0,4.0,
+10238,2026-03-19,Medellín,Ropa,PSE,24.0,5,493600.0,9.0,
+11172,2026-07-16,Medellín,Hogar,Nequi,30.0,3,,2.0,5.0
+10283,2026-06-25,Cali,Tecnología,PSE,32.0,3,,5.0,4.0
+10587,2026-03-22,Barranquilla,Tecnología,Tarjeta de crédito,,1,722000.0,5.0,4.0
+10935,2026-03-17,Bogotá,Deportes,Nequi,35.0,1,71500.0,4.0,4.0
+10363,2026-03-02,Medellín,Ropa,Tarjeta de crédito,38.0,4,409700.0,6.0,
+10244,2026-10-22,Medellín,Tecnología,Contraentrega,33.0,4,3002700.0,4.0,
+10604,2026-04-23,Bogotá,Deportes,Nequi,19.0,2,285500.0,1.0,5.0
+10093,2026-06-07,Cali,Deportes,Nequi,35.0,3,154500.0,2.0,5.0
+10211,2026-04-22,Medellín,Hogar,PSE,,1,385700.0,1.0,5.0
+10338,2026-02-10,Bogotá,Tecnología,Contraentrega,36.0,3,1598600.0,3.0,4.0
+11014,2026-05-09,Barranquilla,Tecnología,Tarjeta de crédito,30.0,4,1936000.0,5.0,3.0
+11034,2026-06-15,Medellín,Ropa,PSE,30.0,4,630100.0,4.0,4.0
+10792,2026-08-16,Bogotá,Tecnología,Tarjeta de crédito,36.0,4,2154900.0,5.0,4.0
+10669,2026-06-17,Cali,Hogar,Tarjeta de crédito,21.0,4,1456900.0,5.0,4.0
+10302,2026-11-02,BARRANQUILLA,Ropa,Contraentrega,29.0,5,753200.0,4.0,4.0
+10948,2026-10-20,Barranquilla,Ropa,Tarjeta de crédito,32.0,2,415700.0,3.0,3.0
+10191,2026-01-26,Medellín,Ropa,PSE,32.0,2,,4.0,5.0
+10040,2026-03-17,Rionegro,Hogar,Contraentrega,47.0,3,388900.0,2.0,3.0
+10976,2026-06-15,Medellín,Ropa,Tarjeta de crédito,,4,317200.0,7.0,4.0
+10635,2026-09-21,Rionegro,Ropa,Contraentrega,26.0,3,801200.0,3.0,5.0
+10765,2026-11-17,Bogotá,Hogar,Tarjeta de crédito,33.0,5,1418800.0,2.0,
+10724,2026-02-25,Bogotá,Ropa,Contraentrega,38.0,1,178200.0,14.0,
+10064,2026-10-20,Medellín,Tecnología,Nequi,24.0,5,3720600.0,2.0,5.0
+10234,2026-01-29,Medellín,Deportes,PSE,18.0,3,272000.0,6.0,4.0
+10677,2026-10-10,Medellín,Hogar,PSE,32.0,3,395400.0,9.0,3.0
+10106,2026-05-21,Medellín,Ropa,Contraentrega,37.0,3,272700.0,6.0,3.0
+10754,2026-10-25,Medellín,Hogar,Tarjeta de crédito,22.0,1,450700.0,2.0,5.0
+10903,2026-04-02,Rionegro,Tecnología,Tarjeta de crédito,37.0,4,2847000.0,3.0,5.0
+10254,2026-08-10,Medellín,Hogar,Nequi,25.0,2,684900.0,2.0,4.0
+10423,2026-04-01,Medellín,Libros,Tarjeta de crédito,48.0,2,180700.0,3.0,5.0
+10775,2026-03-27,Rionegro,Ropa,Nequi,48.0,1,314000.0,1.0,4.0
+10859,2026-03-01,Rionegro,Libros,Contraentrega,48.0,2,73800.0,3.0,5.0
+10925,2026-09-29,Cali,Hogar,Tarjeta de crédito,40.0,4,893400.0,6.0,4.0
+10080,2026-04-17,Medellín,Deportes,Nequi,44.0,4,,3.0,
+10990,2026-10-03,Cali,Hogar,Nequi,46.0,3,,3.0,5.0
+10498,2026-02-09,Medellín,Deportes,Contraentrega,44.0,2,603800.0,2.0,5.0
+11170,2026-05-17,Barranquilla,Hogar,Nequi,41.0,1,401300.0,6.0,
+10088,2026-08-23,Rionegro,Tecnología,Contraentrega,28.0,5,897300.0,5.0,4.0
+10065,2026-11-16,Barranquilla,Libros,Nequi,27.0,5,312500.0,3.0,4.0
+10606,2026-01-04,BOGOTÁ,Ropa,Tarjeta de crédito,22.0,1,123500.0,3.0,5.0
+10275,2026-11-11,Bogotá,Deportes,PSE,43.0,4,744900.0,1.0,5.0
+10818,2026-01-25,Rionegro,Ropa,Tarjeta de crédito,,4,301700.0,3.0,5.0
+11139,2026-03-21,Medellín,Tecnología,Nequi,38.0,5,2410000.0,3.0,5.0
+10154,2026-02-23,Medellín,Ropa,Tarjeta de crédito,30.0,3,292900.0,1.0,5.0
+10614,2026-07-09,Medellín,Tecnología,Contraentrega,44.0,2,1081700.0,3.0,5.0
+10411,2026-08-08,Bogota,Deportes,PSE,52.0,1,115500.0,3.0,5.0
+10831,2026-05-06,medellín ,Ropa,Tarjeta de crédito,36.0,5,566700.0,5.0,3.0
+10913,2026-07-01,Cali,Libros,Tarjeta de crédito,2.0,3,182500.0,4.0,5.0
+10518,2026-11-23,Rionegro,Ropa,Tarjeta de crédito,33.0,5,677800.0,6.0,3.0
+10045,2026-04-01,Medellín,Ropa,PSE,18.0,3,351800.0,2.0,5.0
+10391,2026-01-09,Medellín,Ropa,Nequi,29.0,1,502200.0,3.0,4.0
+10221,2026-01-11,Medellín,Libros,Tarjeta de crédito,52.0,5,278200.0,4.0,
+10141,2026-05-07,Cali,Hogar,Contraentrega,21.0,1,626000.0,3.0,4.0
+10358,2026-09-29,Barranquilla,Libros,PSE,18.0,2,105800.0,6.0,4.0
+10723,2026-03-25,Medellín,Tecnología,Tarjeta de crédito,,5,2403200.0,2.0,5.0
+10262,2026-11-17,Bogotá,Tecnología,PSE,39.0,4,1579900.0,3.0,5.0
+10899,2026-01-13,Rionegro,Hogar,PSE,21.0,5,537200.0,4.0,
+10196,2026-11-03,Bogotá,Deportes,Tarjeta de crédito,47.0,2,236300.0,6.0,4.0
+10116,2026-05-20,Bogotá,Libros,PSE,41.0,4,89700.0,2.0,5.0
+10719,2026-04-15,Bogota,Hogar,PSE,61.0,4,265500.0,6.0,3.0
+11179,2026-06-03,Bogotá,Deportes,PSE,37.0,2,183400.0,2.0,5.0
+11082,2026-07-13,Rionegro,Deportes,Tarjeta de crédito,39.0,3,440000.0,4.0,5.0
+10359,2026-11-03,Medellín,Hogar,Contraentrega,31.0,3,239000.0,1.0,5.0
+11061,2026-01-27,Bogota,Tecnología,Contraentrega,18.0,4,2059600.0,3.0,5.0
+11020,2026-09-24,Bogotá,Ropa,PSE,29.0,3,230900.0,2.0,5.0
+11001,2026-06-02,Cali,Deportes,Tarjeta de crédito,44.0,5,495200.0,8.0,3.0
+10936,2026-08-17,Medellín,Tecnología,Tarjeta de crédito,22.0,4,,2.0,4.0
+10755,2026-03-14,Medellín,Deportes,PSE,43.0,4,459500.0,2.0,4.0
+10421,2026-04-21,Rionegro,Tecnología,Tarjeta de crédito,28.0,1,472400.0,2.0,5.0
+10150,2026-10-24,Cali,Ropa,Tarjeta de crédito,26.0,5,1133200.0,4.0,5.0
+10010,2026-04-29,Bogotá,Tecnología,Contraentrega,30.0,3,1030900.0,3.0,5.0
+11070,2026-09-09,Rionegro,Hogar,Tarjeta de crédito,27.0,3,705900.0,1.0,5.0
+11160,2026-08-25,Rionegro,Libros,Tarjeta de crédito,40.0,3,53900.0,3.0,3.0
+10535,2026-03-10,barranquilla ,Libros,Tarjeta de crédito,21.0,2,124900.0,2.0,5.0
+10549,2026-02-05,Rionegro,Hogar,Tarjeta de crédito,22.0,1,158100.0,6.0,3.0
+10299,2026-09-12,Bogotá,Ropa,Tarjeta de crédito,,2,194500.0,2.0,5.0
+10977,2026-08-03,Bogotá,Libros,PSE,31.0,4,174900.0,1.0,5.0
+10123,2026-09-09,Barranquilla,Tecnología,PSE,30.0,3,1218200.0,9.0,3.0
+11119,2026-06-08,Medellín,Hogar,Contraentrega,57.0,3,306800.0,1.0,5.0
+10710,2026-01-09,Medellín,Ropa,Tarjeta de crédito,39.0,5,748600.0,3.0,4.0
+11102,2026-10-22,Rionegro,Tecnología,Nequi,18.0,1,853500.0,4.0,4.0
+10770,2026-05-26,Medellín,Libros,Tarjeta de crédito,25.0,1,18800.0,7.0,3.0
+10089,2026-05-23,Bogotá,Tecnología,PSE,47.0,3,1771800.0,5.0,3.0
+11033,2026-08-21,Medellín,Libros,Tarjeta de crédito,34.0,3,,3.0,5.0
+10098,2026-09-02,Bogotá,Hogar,Nequi,41.0,4,444100.0,1.0,5.0
+11195,2026-08-07,Barranquilla,Ropa,Nequi,23.0,4,311200.0,3.0,3.0
+10349,2026-01-11,Barranquilla,Deportes,PSE,51.0,1,405800.0,4.0,5.0
+10510,2026-07-27,Medellín,Hogar,PSE,42.0,3,,5.0,
+10212,2026-01-23,Cali,Deportes,PSE,56.0,3,170900.0,6.0,4.0
+10704,2026-09-01,Barranquilla,Tecnología,Tarjeta de crédito,48.0,3,1937000.0,4.0,3.0
+10747,2026-05-10,Rionegro,Tecnología,Tarjeta de crédito,30.0,4,3225600.0,2.0,5.0
+11046,2026-11-06,Cali,Hogar,Tarjeta de crédito,21.0,5,1312100.0,3.0,4.0
+10940,2026-05-13,Medellín,Ropa,Nequi,32.0,1,244700.0,2.0,4.0
+11169,2026-03-05,Medellín,Deportes,Tarjeta de crédito,26.0,1,240900.0,4.0,
+10538,2026-10-20,Bogotá,Tecnología,PSE,50.0,3,1709500.0,6.0,4.0
+11117,2026-10-22,Cali,Libros,Nequi,18.0,3,152000.0,4.0,5.0
+10479,2026-05-13,Medellín,Libros,Tarjeta de crédito,37.0,5,290700.0,1.0,5.0
+10492,2026-01-09,Rionegro,Hogar,Tarjeta de crédito,44.0,1,368100.0,2.0,4.0
+10842,2026-01-03,Medellín,Ropa,Contraentrega,18.0,2,225800.0,2.0,5.0
+11071,2026-02-06,Medellín,Hogar,Tarjeta de crédito,27.0,3,531300.0,2.0,5.0
+10365,2026-03-17,Barranquilla,Ropa,PSE,48.0,5,676600.0,5.0,3.0
+10297,2026-07-26,Barranquilla,Hogar,Tarjeta de crédito,34.0,3,830700.0,6.0,5.0
+10050,2026-05-30,Medellín,Ropa,Tarjeta de crédito,30.0,1,128300.0,5.0,4.0
+10225,2026-07-07,medellín ,Ropa,Contraentrega,25.0,3,243500.0,4.0,4.0
+10851,2026-11-03,rionegro ,Ropa,PSE,39.0,4,881100.0,3.0,4.0
+10648,2026-08-24,Medellín,Tecnología,Tarjeta de crédito,34.0,3,880700.0,1.0,5.0
+10563,2026-10-28,Medellín,Ropa,Tarjeta de crédito,59.0,3,,2.0,5.0
+10623,2026-10-15,Cali,Hogar,Tarjeta de crédito,43.0,5,866000.0,4.0,4.0
+10336,2026-01-11,Bogotá,Hogar,Tarjeta de crédito,44.0,1,437000.0,4.0,4.0
+11088,2026-01-31,Cali,Libros,Nequi,22.0,3,149800.0,5.0,5.0
+10805,2026-07-06,Rionegro,Deportes,Nequi,34.0,1,244600.0,4.0,4.0
+10605,2026-10-18,Medellín,Deportes,Nequi,41.0,4,951200.0,5.0,4.0
+10443,2026-07-27,Bogotá,Hogar,PSE,33.0,3,231700.0,6.0,5.0
+11141,2026-01-30,Barranquilla,Ropa,Nequi,22.0,5,355200.0,4.0,4.0
+11025,2026-02-14,Barranquilla,Hogar,Contraentrega,24.0,3,504100.0,4.0,4.0
+10540,2026-07-01,Medellín,Hogar,Nequi,45.0,4,706800.0,7.0,4.0
+10768,2026-01-17,Medellín,Tecnología,Contraentrega,32.0,3,,3.0,
+10763,2026-02-27,Medellín,Ropa,Tarjeta de crédito,37.0,4,336200.0,4.0,4.0
+10869,2026-05-30,Barranquilla,Hogar,PSE,51.0,2,290300.0,2.0,5.0
+10690,2026-09-05,Medellín,Tecnología,Nequi,44.0,4,2046100.0,2.0,5.0
+10188,2026-09-21,Barranquilla,Tecnología,PSE,33.0,1,706100.0,7.0,4.0
+10407,2026-10-19,BARRANQUILLA,Ropa,Nequi,50.0,5,437500.0,5.0,
+11012,2026-04-07,Bogotá,Deportes,Tarjeta de crédito,46.0,1,266600.0,3.0,5.0
+10752,2026-02-18,Medellín,Ropa,Tarjeta de crédito,28.0,1,160300.0,6.0,3.0
+11051,2026-11-12,Medellín,Hogar,Nequi,27.0,5,1712800.0,1.0,5.0
+10462,2026-01-06,Cali,Tecnología,Nequi,25.0,3,584200.0,5.0,3.0
+10671,2026-10-04,Bogotá,Hogar,PSE,23.0,2,328100.0,3.0,5.0
+10656,2026-06-08,Cali,Deportes,Nequi,29.0,2,156700.0,2.0,3.0
+10786,2026-07-20,Cali,Hogar,PSE,,3,899800.0,2.0,5.0
+11084,2026-10-10,Medellín,Ropa,Tarjeta de crédito,27.0,5,546300.0,2.0,5.0
+10715,2026-04-25,BOGOTÁ,Tecnología,Contraentrega,34.0,3,2007100.0,1.0,
+10425,2026-03-21,Medellín,Tecnología,Tarjeta de crédito,43.0,4,1991200.0,2.0,4.0
+10044,2026-05-24,Medellín,Tecnología,Tarjeta de crédito,39.0,3,2905300.0,7.0,3.0
+10662,2026-04-14,Bogota,Tecnología,Nequi,39.0,5,4505600.0,3.0,4.0
+10636,2026-06-25,Medellín,Ropa,Tarjeta de crédito,46.0,1,104600.0,8.0,4.0
+10529,2026-04-10,Bogotá,Tecnología,PSE,29.0,4,1606200.0,2.0,5.0
+10988,2026-08-22,Rionegro,Hogar,Tarjeta de crédito,20.0,1,375800.0,6.0,3.0
+10219,2026-11-12,Medellín,Ropa,Tarjeta de crédito,46.0,2,302800.0,4.0,4.0
+10821,2026-10-16,MEDELLÍN,Hogar,Tarjeta de crédito,46.0,4,937500.0,5.0,4.0
+10839,2026-04-30,Rionegro,Hogar,PSE,29.0,5,913400.0,4.0,3.0
+11177,2026-03-13,Bogotá,Ropa,Nequi,24.0,2,156300.0,7.0,
+10856,2026-01-20,Barranquilla,Ropa,Nequi,18.0,4,473100.0,4.0,4.0
+10610,2026-03-05,Bogotá,Hogar,Tarjeta de crédito,,3,389400.0,2.0,4.0
+10486,2026-11-28,Bogotá,Deportes,Tarjeta de crédito,46.0,2,597100.0,1.0,5.0
+11150,2026-04-05,Medellín,Libros,PSE,39.0,2,148300.0,3.0,4.0
+11018,2026-05-24,Cali,Hogar,Tarjeta de crédito,23.0,1,321500.0,4.0,4.0
+11086,2026-09-15,Bogotá,Hogar,Nequi,,5,913800.0,1.0,5.0
+10082,2026-08-21,Rionegro,Tecnología,Contraentrega,41.0,4,1879400.0,2.0,5.0
+10325,2026-02-22,Bogotá,Hogar,Tarjeta de crédito,25.0,4,385100.0,8.0,3.0
+11081,2026-05-22,CALI,Tecnología,Contraentrega,18.0,4,1325900.0,3.0,4.0
+10020,2026-04-10,Medellín,Hogar,Nequi,44.0,2,295700.0,2.0,4.0
+10455,2026-02-05,Medellín,Tecnología,Tarjeta de crédito,24.0,1,1174100.0,2.0,4.0
+11111,2026-11-10,Medellín,Tecnología,Contraentrega,32.0,1,494400.0,3.0,3.0
+10839,2026-04-30,Rionegro,Hogar,PSE,29.0,5,913400.0,4.0,3.0
+10759,2026-10-10,Cali,Ropa,Tarjeta de crédito,22.0,5,703700.0,6.0,4.0
+10035,2026-06-03,Barranquilla,Tecnología,Tarjeta de crédito,36.0,3,871800.0,7.0,4.0
+10809,2026-07-03,Rionegro,Hogar,Nequi,40.0,4,367100.0,2.0,4.0
+11163,2026-06-19,cali ,Tecnología,Tarjeta de crédito,38.0,4,1340200.0,7.0,3.0
+10905,2026-10-20,Cali,Tecnología,Tarjeta de crédito,29.0,2,1183100.0,7.0,2.0
+10801,2026-10-22,Bogotá,Hogar,PSE,49.0,2,195400.0,1.0,5.0
+10097,2026-02-21,Cali,Tecnología,Tarjeta de crédito,32.0,5,1889900.0,4.0,3.0
+11108,2026-10-09,Medellín,Tecnología,Tarjeta de crédito,36.0,1,1612200.0,5.0,3.0
+10447,2026-11-05,Bogotá,Ropa,Tarjeta de crédito,999.0,2,378200.0,4.0,3.0
+10475,2026-09-07,Rionegro,Libros,PSE,38.0,5,127000.0,8.0,3.0
+10367,2026-02-14,Bogotá,Tecnología,Tarjeta de crédito,47.0,5,1759900.0,4.0,5.0
+11180,2026-05-06,Medellín,Ropa,Contraentrega,51.0,2,344100.0,4.0,5.0
+10761,2026-03-04,Bogotá,Deportes,Tarjeta de crédito,28.0,2,402000.0,2.0,5.0
+10919,2026-10-19,Medellín,Tecnología,PSE,41.0,4,2339200.0,2.0,5.0
+10760,2026-08-08,Cali,Ropa,PSE,18.0,3,336500.0,4.0,4.0
+10393,2026-05-15,Cali,Libros,Tarjeta de crédito,47.0,5,550800.0,4.0,4.0
+10507,2026-01-03,Rionegro,Ropa,Nequi,,5,541500.0,5.0,5.0
+10435,2026-05-13,CALI,Tecnología,Nequi,33.0,5,5247000.0,3.0,
+10649,2026-08-19,Rionegro,Ropa,PSE,33.0,2,177600.0,4.0,4.0
+10943,2026-05-23,Medellín,Ropa,Tarjeta de crédito,35.0,5,292600.0,2.0,3.0
+10191,2026-01-26,Medellín,Ropa,PSE,32.0,2,,4.0,5.0
+10133,2026-04-28,Bogotá,Ropa,PSE,43.0,5,1036400.0,1.0,5.0
+11075,2026-09-20,Cali,Tecnología,Tarjeta de crédito,40.0,2,2785900.0,7.0,4.0
+10973,2026-11-18,Medellín,Tecnología,Tarjeta de crédito,18.0,5,1585000.0,6.0,4.0
+10451,2026-05-14,Medellín,Ropa,Contraentrega,34.0,1,252200.0,2.0,4.0
+10032,2026-10-03,Bogotá,Deportes,PSE,20.0,2,241700.0,1.0,5.0
+10122,2026-06-23,Bogotá,Ropa,Tarjeta de crédito,34.0,5,457600.0,2.0,5.0
+11113,2026-04-05,Bogotá,Ropa,Nequi,24.0,1,,3.0,4.0
+10256,2026-10-01,Bogotá,Tecnología,Contraentrega,34.0,4,1798600.0,2.0,4.0
+10893,2026-01-12,Cali,Tecnología,Tarjeta de crédito,44.0,4,1464500.0,9.0,
+10360,2026-04-09,Medellín,Deportes,PSE,40.0,3,652400.0,3.0,5.0
+10052,2026-05-02,Barranquilla,Tecnología,Contraentrega,46.0,5,1416400.0,5.0,5.0
+10876,2026-04-11,Rionegro,Libros,PSE,39.0,3,,2.0,
+10939,2026-02-22,Bogotá,Hogar,Nequi,51.0,2,862000.0,2.0,4.0
+10773,2026-07-27,Medellín,Tecnología,Tarjeta de crédito,24.0,2,638000.0,1.0,5.0
+11127,2026-06-12,Bogotá,Libros,Nequi,49.0,4,101500.0,2.0,5.0
+10680,2026-11-09,Bogotá,Hogar,Nequi,39.0,4,531600.0,2.0,5.0
+10806,2026-05-13,Medellín,Ropa,Contraentrega,46.0,3,569500.0,3.0,4.0
+10125,2026-08-31,Cali,Deportes,Tarjeta de crédito,23.0,2,168200.0,4.0,5.0
+10405,2026-01-08,Bogotá,Deportes,PSE,20.0,5,540700.0,3.0,3.0
+10731,2026-07-10,Barranquilla,Tecnología,Tarjeta de crédito,28.0,1,1114500.0,3.0,4.0
+10832,2026-01-09,Cali,Libros,PSE,29.0,2,91100.0,4.0,5.0
+11072,2026-02-25,Bogotá,Hogar,Nequi,44.0,1,276200.0,1.0,3.0
+10726,2026-09-17,Bogotá,Hogar,Tarjeta de crédito,22.0,5,,5.0,4.0
+10588,2026-05-24,Cali,Hogar,Tarjeta de crédito,38.0,5,418500.0,4.0,5.0
+10608,2026-06-28,Bogotá,Deportes,PSE,24.0,1,356800.0,1.0,5.0
+10434,2026-04-01,Bogotá,Libros,Contraentrega,42.0,1,50600.0,2.0,4.0
+10675,2026-11-23,Barranquilla,Libros,PSE,36.0,5,231700.0,6.0,5.0
+10361,2026-06-08,Cali,Ropa,Contraentrega,38.0,1,566900.0,3.0,4.0
+11100,2026-10-14,Bogotá,Hogar,Tarjeta de crédito,50.0,1,509100.0,4.0,3.0
+10467,2026-07-04,Rionegro,Libros,Nequi,38.0,1,51000.0,2.0,5.0
+10300,2026-03-31,Cali,Tecnología,PSE,34.0,5,1585900.0,4.0,
+10494,2026-06-15,Medellín,Tecnología,Tarjeta de crédito,55.0,4,3459600.0,6.0,4.0
+10528,2026-09-20,Barranquilla,Libros,Tarjeta de crédito,27.0,3,80500.0,3.0,5.0
+11193,2026-03-16,Medellín,Ropa,Nequi,46.0,5,968200.0,4.0,4.0

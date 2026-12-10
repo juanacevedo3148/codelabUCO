@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e1-correlacion-regresion-excel",
+  "duration": 90,
+  "title": "Correlación y regresión lineal en Excel: ¿qué tanto explica el estudio la nota?",
+  "summary": "Covarianza, correlación y regresión lineal simple y múltiple en Excel",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "estadistica",
+    "regresion"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e1-correlacion-regresion-excel"
+}

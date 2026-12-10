@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e3-pca-python",
+  "duration": 85,
+  "title": "Análisis de componentes principales (PCA) con Python: resumir 13 variables en 2",
+  "summary": "Análisis de componentes principales (PCA) con NumPy y scikit-learn: teoría, interpretación y uso antes de un modelo",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "python",
+    "data-science",
+    "machine-learning"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e3-pca-python"
+}

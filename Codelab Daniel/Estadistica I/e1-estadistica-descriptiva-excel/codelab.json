@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e1-estadistica-descriptiva-excel",
+  "duration": 95,
+  "title": "Estadística descriptiva en Excel: de los datos crudos a las conclusiones",
+  "summary": "Estadística descriptiva en Excel: tablas de frecuencias, medidas de resumen, tablas dinámicas y diagramas",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "estadistica",
+    "estadistica-descriptiva"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e1-estadistica-descriptiva-excel"
+}

@@ -1,0 +1,303 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Modelos de redes con Solver de Excel: ruta más corta y flujo de costo mínimo</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="io2-modelos-redes-solver"
+                  title="Modelos de redes con Solver de Excel: ruta más corta y flujo de costo mínimo"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Modelos de redes con Solver de Excel: ruta más corta y flujo de costo mínimo.</li>
+<li>⏱️ <strong>Duración:</strong> 85 minutos.</li>
+<li>📚 <strong>Curso:</strong> Investigación de Operaciones II.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Programación lineal (variables, función objetivo y restricciones) e interpretación del informe de sensibilidad. Excel con el complemento <strong>Solver</strong> activado. Descargar <a href="recursos/Redes%20-%20plantilla.xlsx">Redes - plantilla.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de modelos de optimización en redes!</strong></p>
+<p>Una empresa de alimentos del Oriente antioqueño tiene dos plantas (Rionegro y Marinilla), un centro de distribución en Guarne y clientes en Medellín, La Ceja, El Santuario y El Retiro. Vamos a resolver dos problemas: cuál es la ruta más rápida para un camión, y cómo distribuir la producción al menor costo.</p>
+<aside class="special"><p><strong>Nota:</strong> Muchos problemas de logística (transporte, asignación, rutas, flujo máximo) son casos particulares del <strong>problema de flujo de costo mínimo</strong>. Si aprendes a modelar ese, puedes resolver todos los demás con la misma plantilla de Excel.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Los tiempos, costos y capacidades de este codelab son ilustrativos: sirven para practicar el modelado, no describen la red vial real.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Redes%20-%20plantilla.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Plantilla (Excel): Redes - plantilla.xlsx</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Representar un problema logístico como una red de nodos y arcos.</li>
+<li>Formular los modelos de ruta más corta y de flujo de costo mínimo como programas lineales.</li>
+<li>Construir una plantilla general de redes en Excel con <code>SUMAR.SI</code> y <code>SUMAPRODUCTO</code>.</li>
+<li>Resolver con Solver e interpretar los costos reducidos del informe de sensibilidad.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="10">
+        <h2 is-upgraded>Elementos de una red</h2>
+<ul>
+<li><strong>Nodos:</strong> lugares (plantas, centros de distribución, clientes). Cada nodo $i$ tiene un valor $b_i$: positivo si <strong>ofrece</strong> producto, negativo si lo <strong>demanda</strong> y cero si es de <strong>transbordo</strong>.</li>
+<li><strong>Arcos:</strong> conexiones dirigidas $(i, j)$, con un costo unitario $c_{ij}$ y, a veces, una capacidad $u_{ij}$.</li>
+<li><strong>Variables:</strong> $x_{ij}$ = flujo que pasa por el arco $(i, j)$.</li>
+</ul>
+<h2 is-upgraded>Modelo de flujo de costo mínimo</h2>
+<p>$$\min \sum_{(i,j)} c_{ij}\,x_{ij}$$</p>
+<p>$$\text{sujeto a} \quad \sum_{j} x_{ij} - \sum_{k} x_{ki} = b_i \quad \text{para cada nodo } i$$</p>
+<p>$$0 \le x_{ij} \le u_{ij}$$</p>
+<p>La restricción de cada nodo es la <strong>conservación de flujo</strong>: lo que sale menos lo que entra es igual a lo que el nodo ofrece (o menos lo que demanda).</p>
+<h2 is-upgraded>La ruta más corta es un caso particular</h2>
+<p>Si el origen ofrece 1 unidad ($b = +1$), el destino demanda 1 unidad ($b = -1$) y los demás nodos son de transbordo ($b = 0$), la solución óptima envía esa unidad por el camino de menor costo. Cada $x_{ij}$ vale 1 si el arco está en la ruta y 0 si no.</p>
+<aside class="special"><p><strong>Propiedad de integralidad:</strong> en los problemas de redes, si las ofertas, demandas y capacidades son enteras, el método simplex encuentra soluciones enteras sin necesidad de declarar las variables como enteras. Por eso basta con un modelo lineal.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Escribe la restricción de conservación de flujo del nodo CEDI Guarne en el problema de distribución, usando los arcos de la tabla del paso 5.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Ruta más corta: el modelo en Excel" duration="15">
+        <p>La hoja <strong>Ruta más corta</strong> tiene 13 arcos con su tiempo de viaje en minutos. Queremos ir de Medellín a El Carmen de Viboral.</p>
+<p><img alt="Red vial con la ruta más corta resaltada" src="img/0c341875bfff93da.png" /></p>
+<ol>
+<li><strong>Variables (columna D):</strong> "Usar arco", en amarillo. Empiezan en 0.</li>
+<li><strong>Balance de cada nodo (columnas F a J):</strong>
+   * Salidas: <code>=SUMAR.SI($A$4:$A$16;F4;$D$4:$D$16)</code>
+   * Entradas: <code>=SUMAR.SI($B$4:$B$16;F4;$D$4:$D$16)</code>
+   * Flujo neto: <code>=G4-H4</code>
+   * Requerido: 1 en Medellín, −1 en El Carmen de Viboral y 0 en los demás.</li>
+<li><strong>Objetivo (I14):</strong> <code>=SUMAPRODUCTO(C4:C16;D4:D16)</code>.</li>
+</ol>
+<aside class="special"><p><strong>Nota:</strong> Con <code>SUMAR.SI</code> no hay que escribir una restricción distinta para cada nodo: la misma fórmula sirve para cualquier red. Si agregas un arco, solo añades una fila a la tabla.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Ruta más corta: resolver con Solver" duration="10">
+        <ol>
+<li>Ve a <strong>Datos &gt; Solver</strong>.</li>
+<li><strong>Establecer objetivo:</strong> <code>$I$14</code>. <strong>Para:</strong> Mín.</li>
+<li><strong>Cambiando las celdas de variables:</strong> <code>$D$4:$D$16</code>.</li>
+<li><strong>Sujeto a las restricciones:</strong> <code>$I$4:$I$11 = $J$4:$J$11</code>.</li>
+<li>Marca <strong>Convertir variables sin restricciones en no negativas</strong> y elige el método <strong>Simplex LP</strong>.</li>
+<li>Haz clic en <strong>Resolver</strong>.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> El tiempo mínimo es <strong>80 minutos</strong>, por la ruta Medellín → Rionegro → El Carmen de Viboral. Solo esos dos arcos quedan con valor 1.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Si Solver no aparece en la pestaña <strong>Datos</strong>, actívalo en <strong>Archivo > Opciones > Complementos > Administrar: Complementos de Excel > Ir</strong> y marca <strong>Complemento Solver</strong>.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Por obras, el tramo Medellín → Rionegro pasa a tardar 70 minutos. Cambia el dato y vuelve a resolver. ¿Cuál es la nueva ruta y cuánto tarda? (Respuesta: Medellín → Guarne → Rionegro → El Carmen de Viboral, 90 minutos.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Flujo de costo mínimo: el modelo" duration="15">
+        <p>Pasamos a la hoja <strong>Flujo de costo mínimo</strong>. Los costos están en miles de pesos por unidad.</p>
+<table>
+<thead>
+<tr>
+<th>Desde</th>
+<th>Hasta</th>
+<th>Costo</th>
+<th>Capacidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planta Rionegro</td>
+<td>CEDI Guarne</td>
+<td>4</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Planta Marinilla</td>
+<td>CEDI Guarne</td>
+<td>5</td>
+<td>250</td>
+</tr>
+<tr>
+<td>CEDI Guarne</td>
+<td>Medellín</td>
+<td>3</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Planta Rionegro</td>
+<td>Medellín</td>
+<td>8</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Planta Rionegro</td>
+<td>La Ceja</td>
+<td>3</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Planta Rionegro</td>
+<td>El Retiro</td>
+<td>5</td>
+<td>Sin límite</td>
+</tr>
+<tr>
+<td>Planta Marinilla</td>
+<td>El Santuario</td>
+<td>2</td>
+<td>Sin límite</td>
+</tr>
+<tr>
+<td>Planta Marinilla</td>
+<td>Medellín</td>
+<td>9</td>
+<td>Sin límite</td>
+</tr>
+<tr>
+<td>CEDI Guarne</td>
+<td>El Retiro</td>
+<td>6</td>
+<td>Sin límite</td>
+</tr>
+<tr>
+<td>La Ceja</td>
+<td>El Retiro</td>
+<td>2</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Planta Marinilla</td>
+<td>La Ceja</td>
+<td>6</td>
+<td>Sin límite</td>
+</tr>
+</tbody>
+</table>
+<p>Ofertas y demandas: Planta Rionegro +400, Planta Marinilla +300, CEDI Guarne 0, Medellín −350, La Ceja −150, El Santuario −100 y El Retiro −100. La oferta total (700) es igual a la demanda total.</p>
+<ol>
+<li><strong>Variables:</strong> columna E (Flujo), en amarillo.</li>
+<li><strong>Balance de nodos:</strong> igual que en la hoja anterior, con <code>SUMAR.SI</code> sobre las columnas A, B y E.</li>
+<li><strong>Objetivo (J13):</strong> <code>=SUMAPRODUCTO(C4:C14;E4:E14)</code>.</li>
+</ol>
+<aside class="warning"><p><strong>Advertencia:</strong> En la plantilla los arcos sin límite tienen capacidad 9999. Así la restricción $x_{ij} \le u_{ij}$ se puede escribir para todos los arcos de una vez, sin que Solver encuentre texto en las celdas.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Flujo de costo mínimo: resolver e interpretar" duration="15">
+        <ol>
+<li>Abre <strong>Solver</strong>. Objetivo: <code>$J$13</code>, Mín.</li>
+<li>Variables: <code>$E$4:$E$14</code>.</li>
+<li>Restricciones: <code>$E$4:$E$14 &lt;= $D$4:$D$14</code> y <code>$J$4:$J$10 = $K$4:$K$10</code>.</li>
+<li>Método <strong>Simplex LP</strong>, variables no negativas.</li>
+<li>Al resolver, en el cuadro <strong>Resultados de Solver</strong> selecciona el informe de <strong>Confidencialidad</strong> (sensibilidad).</li>
+</ol>
+<p><img alt="Solución óptima del flujo de costo mínimo" src="img/89b622f87e0a3022.png" /></p>
+<aside class="special"><p><strong>Punto de control:</strong> El costo mínimo es de <strong>3800 miles de pesos</strong>. Toda la demanda de Medellín (350) pasa por el CEDI Guarne, que recibe 150 unidades de Rionegro y 200 de Marinilla. La Ceja se abastece directamente desde Rionegro, El Santuario desde Marinilla y El Retiro recibe 100 unidades desde Rionegro (directo o pasando por La Ceja).</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Este problema tiene <strong>soluciones óptimas alternativas</strong>. Enviar una unidad de Rionegro a El Retiro cuesta 5 por el arco directo, y también $3 + 2 = 5$ pasando por La Ceja. Tu Solver puede repartir esas 100 unidades de otra forma, pero el costo total siempre será 3800.</p></aside>
+<h2 is-upgraded>Costos reducidos</h2>
+<p>En el informe de sensibilidad, la columna <strong>Costo reducido</strong> de un arco sin flujo indica cuánto aumentaría el costo total por cada unidad que se obligue a pasar por ese arco. Equivale a cuánto tendría que bajar su costo para que valiera la pena usarlo.</p>
+<table>
+<thead>
+<tr>
+<th>Arco sin flujo</th>
+<th>Costo reducido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planta Rionegro → Medellín</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Planta Marinilla → Medellín</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Planta Marinilla → La Ceja</td>
+<td>2</td>
+</tr>
+<tr>
+<td>CEDI Guarne → El Retiro</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Interpretación:</strong> El envío directo de Rionegro a Medellín (costo 8) solo conviene si su costo baja de 7. Si se negocia una tarifa de 6, el costo total baja a 3650: Rionegro envía 150 unidades directo a Medellín y deja de usar el CEDI para ese tramo.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> El CEDI Guarne solo puede despachar 300 unidades a Medellín por una restricción de muelles. Cambia la capacidad y resuelve. ¿Cuánto sube el costo y por dónde llegan las 50 unidades que faltan? (Respuesta: 3850; llegan directo desde Marinilla, que tenía costo reducido 1.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="10">
+        <ol>
+<li><strong>Flujo máximo:</strong> con la red de la ruta más corta, interpreta cada tiempo como la capacidad del arco en camiones por hora. ¿Cuántos camiones por hora pueden ir como máximo de Medellín a El Carmen de Viboral? (Pista: agrega un arco ficticio del destino al origen y maximiza su flujo.)</li>
+<li><strong>Problema de transporte:</strong> elimina el CEDI Guarne y los arcos que pasan por él. ¿Cuánto aumenta el costo? ¿Qué te dice eso sobre el valor del CEDI?</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya tienes una plantilla general para modelar y resolver problemas de redes en Excel.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Representar un problema logístico como una red con nodos de oferta, demanda y transbordo.</li>
+<li>Formular la conservación de flujo y el modelo de flujo de costo mínimo.</li>
+<li>Modelar la ruta más corta como un caso particular del flujo de costo mínimo.</li>
+<li>Construir el modelo en Excel con <code>SUMAR.SI</code> y <code>SUMAPRODUCTO</code> y resolverlo con Solver.</li>
+<li>Interpretar los costos reducidos y reconocer soluciones óptimas alternativas.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Algoritmos especializados: Dijkstra (ruta más corta) y Ford-Fulkerson (flujo máximo).</li>
+<li>Árbol de expansión mínima.</li>
+<li>Problemas de transporte y de asignación.</li>
+<li>Modelos de redes en Python con NetworkX y PuLP.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Hillier, F. S. y Lieberman, G. J. (2021). <em>Introduction to Operations Research</em> (11.ª ed.). McGraw-Hill.</p>
+<p>Taha, H. A. (2017). <em>Investigación de operaciones</em> (10.ª ed.). Pearson.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Solver: <a target="_blank" href="https://support.microsoft.com/es-ES/Excel/define-and-solve-a-problem-by-using-solver">Soporte de Microsoft – Definir y resolver un problema con Solver</a></li>
+<li>Plantilla del codelab: <a href="recursos/Redes%20-%20plantilla.xlsx">Redes - plantilla.xlsx</a>.</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

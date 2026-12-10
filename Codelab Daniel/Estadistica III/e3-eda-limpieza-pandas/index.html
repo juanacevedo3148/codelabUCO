@@ -1,0 +1,282 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>EDA y limpieza de datos con pandas: del archivo sucio al dataset confiable</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e3-eda-limpieza-pandas"
+                  title="EDA y limpieza de datos con pandas: del archivo sucio al dataset confiable"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> EDA y limpieza de datos con pandas: del archivo sucio al dataset confiable.</li>
+<li>⏱️ <strong>Duración:</strong> 90 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística III.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Conocimientos básicos de Python y de las librerías NumPy, pandas y Matplotlib. Tener una cuenta en Google Colab o Python instalado con pandas, matplotlib y seaborn. Descargar <a href="recursos/pedidos_tienda.csv">pedidos_tienda.csv</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de análisis exploratorio y limpieza de datos!</strong></p>
+<p>Una tienda en línea nos entregó un archivo con 1218 pedidos de 2026. Como pasa casi siempre con datos reales, el archivo tiene problemas: filas repetidas, ciudades escritas de varias formas, valores faltantes, edades imposibles y un monto de 98 millones que parece un error de digitación. Antes de cualquier modelo hay que encontrar y resolver esos problemas, y documentar cada decisión.</p>
+<aside class="special"><p><strong>Nota:</strong> Se suele decir que la mayor parte del tiempo de un proyecto de ciencia de datos se va en preparar los datos. Un modelo entrenado con datos sucios produce conclusiones sucias, por sofisticado que sea.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Limpiar no es "borrar lo que estorba". Cada decisión (eliminar, corregir o imputar) cambia los resultados y debe estar justificada y documentada, para que otra persona pueda reproducir el análisis.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/pedidos_tienda.csv" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (CSV): pedidos_tienda.csv</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Diagnosticar la calidad de un dataset: tipos, duplicados, faltantes y valores imposibles.</li>
+<li>Estandarizar variables de texto y convertir tipos de datos.</li>
+<li>Elegir una estrategia de imputación según el tipo de variable y el porcentaje de faltantes.</li>
+<li>Detectar valores atípicos y decidir qué hacer con ellos.</li>
+<li>Explorar los datos limpios con gráficos y tablas.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="10">
+        <h2 is-upgraded>El análisis exploratorio de datos (EDA)</h2>
+<p>El EDA es el proceso de conocer los datos antes de modelarlos: su estructura, su calidad, sus distribuciones y las relaciones entre variables. Lo propuso John Tukey en 1977 como contrapeso al análisis puramente confirmatorio.</p>
+<h2 is-upgraded>Tipos de valores faltantes</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCAR (completamente al azar)</td>
+<td>La falta no depende de ninguna variable</td>
+<td>Un error del sistema borró registros al azar</td>
+</tr>
+<tr>
+<td>MAR (al azar)</td>
+<td>La falta depende de otras variables observadas</td>
+<td>Los clientes jóvenes califican menos los pedidos</td>
+</tr>
+<tr>
+<td>MNAR (no al azar)</td>
+<td>La falta depende del propio valor faltante</td>
+<td>Los clientes insatisfechos no califican</td>
+</tr>
+</tbody>
+</table>
+<h2 is-upgraded>Estrategias de imputación</h2>
+<ul>
+<li><strong>Eliminar filas:</strong> válido si los faltantes son pocos (por ejemplo, menos del 5 %) y MCAR.</li>
+<li><strong>Media o mediana:</strong> para variables numéricas. La mediana es más robusta ante atípicos.</li>
+<li><strong>Moda:</strong> para variables categóricas.</li>
+<li><strong>Por grupo:</strong> imputar con la mediana del grupo (por ejemplo, de la categoría) conserva diferencias entre grupos.</li>
+<li><strong>Indicador de faltante:</strong> agregar una columna que marque qué valores se imputaron, para no perder esa información.</li>
+</ul>
+<h2 is-upgraded>Atípicos con el rango intercuartílico</h2>
+<p>Un dato es atípico si cae fuera de $[Q_1 - 1{,}5\,RIC,\ Q_3 + 1{,}5\,RIC]$, con $RIC = Q_3 - Q_1$.</p>
+<aside class="warning"><p><strong>Advertencia:</strong> Un atípico no es necesariamente un error. Un computador portátil cuesta mucho más que un libro, y ese pedido es real. Antes de eliminar un atípico pregunta: ¿es imposible, o solo es poco frecuente?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Cargar y diagnosticar" duration="10">
+        <p>Abre un notebook en Google Colab, sube el archivo <a href="recursos/pedidos_tienda.csv">pedidos_tienda.csv</a> y ejecuta:</p>
+<pre><code class="language-Python">import pandas as pd, numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv(&quot;pedidos_tienda.csv&quot;)
+print(df.shape)
+df.info()
+df.describe().round(1)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> El archivo tiene 1218 filas y 10 columnas. En la salida de <code>describe()</code> fíjate en <code>edad_cliente</code>: el mínimo es −5 y el máximo 999. En la salida de <code>info()</code> verás que <code>edad_cliente</code>, <code>monto</code> y <code>calificacion</code> tienen menos de 1218 valores no nulos.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Antes de seguir, escribe en una celda de texto la lista de problemas que crees que tiene el archivo, solo mirando <code>info()</code>, <code>describe()</code> y <code>df.head(20)</code>. Al final del codelab compara tu lista con lo que encontraste.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Duplicados y texto inconsistente" duration="10">
+        <h2 is-upgraded>Filas duplicadas</h2>
+<pre><code class="language-Python">print(&quot;Filas duplicadas:&quot;, df.duplicated().sum())
+df = df.drop_duplicates().reset_index(drop=True)
+print(&quot;Después de eliminarlas:&quot;, df.shape)
+</code></pre>
+<p>Debes encontrar 18 duplicados y quedar con 1200 filas.</p>
+<h2 is-upgraded>Estandarizar la ciudad</h2>
+<pre><code class="language-Python">print(df[&quot;ciudad&quot;].value_counts())
+</code></pre>
+<p>Aparecen 16 "ciudades" distintas: <code>Medellín</code>, <code>MEDELLÍN</code>, <code>medellín</code>, <code>Bogota</code>... Para Python son valores diferentes, aunque para nosotros sean la misma ciudad.</p>
+<pre><code class="language-Python">df[&quot;ciudad&quot;] = (df[&quot;ciudad&quot;].str.strip()      # quita espacios al inicio y al final
+                .str.title()                  # &quot;MEDELLÍN&quot; -&gt; &quot;Medellín&quot;
+                .replace({&quot;Bogota&quot;: &quot;Bogotá&quot;}))
+print(df[&quot;ciudad&quot;].value_counts())
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> Después de limpiar quedan 5 ciudades: Medellín (383), Bogotá (297), Rionegro (197), Cali (190) y Barranquilla (133).</p></aside>
+<h2 is-upgraded>Tipos de datos</h2>
+<pre><code class="language-Python">df[&quot;fecha&quot;] = pd.to_datetime(df[&quot;fecha&quot;])
+df[&quot;mes&quot;] = df[&quot;fecha&quot;].dt.month
+for c in [&quot;ciudad&quot;, &quot;categoria&quot;, &quot;metodo_pago&quot;]:
+    df[c] = df[c].astype(&quot;category&quot;)
+</code></pre>
+<aside class="warning"><p><strong>Advertencia:</strong> Una fecha guardada como texto no se puede ordenar bien ni agrupar por mes. Convertirla con <code>pd.to_datetime</code> es uno de los primeros pasos de cualquier limpieza.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Valores imposibles y faltantes" duration="15">
+        <h2 is-upgraded>Reglas del negocio</h2>
+<p>Una edad de 999 años o un monto negativo no son atípicos: son <strong>imposibles</strong>. Los marcamos como faltantes para tratarlos junto con los demás.</p>
+<pre><code class="language-Python">edad_mala = (df[&quot;edad_cliente&quot;] &lt; 18) | (df[&quot;edad_cliente&quot;] &gt; 90)
+print(&quot;Edades fuera de 18-90:&quot;, edad_mala.sum())
+df.loc[edad_mala, &quot;edad_cliente&quot;] = np.nan
+df.loc[df[&quot;monto&quot;] &lt;= 0, &quot;monto&quot;] = np.nan
+</code></pre>
+<h2 is-upgraded>Diagnóstico de faltantes</h2>
+<pre><code class="language-Python">(df.isna().mean() * 100).round(1).sort_values(ascending=False)
+</code></pre>
+<p><img alt="Porcentaje de valores faltantes por columna" src="img/d606ad81df6772a3.png" /></p>
+<h2 is-upgraded>Imputación</h2>
+<pre><code class="language-Python"># Edad: mediana general
+df[&quot;edad_cliente&quot;] = df[&quot;edad_cliente&quot;].fillna(df[&quot;edad_cliente&quot;].median())
+
+# Monto: mediana de su categoría (un libro y un portátil no cuestan lo mismo)
+df[&quot;monto&quot;] = df[&quot;monto&quot;].fillna(
+    df.groupby(&quot;categoria&quot;, observed=True)[&quot;monto&quot;].transform(&quot;median&quot;))
+
+# Calificación: guardamos un indicador antes de imputar
+df[&quot;calificacion_faltante&quot;] = df[&quot;calificacion&quot;].isna()
+df[&quot;calificacion&quot;] = df[&quot;calificacion&quot;].fillna(df[&quot;calificacion&quot;].median())
+
+print(&quot;Faltantes restantes:&quot;, df.isna().sum().sum())
+</code></pre>
+<aside class="special"><p><strong>¿Por qué un indicador?</strong> Cerca del 11 % de los pedidos no tiene calificación. Si los clientes insatisfechos son los que no califican (caso MNAR), imputar con la mediana (4) esconde un problema. La columna <code>calificacion_faltante</code> permite analizarlo después.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Compara la mediana de <code>tiempo_entrega_dias</code> entre los pedidos con y sin calificación. ¿Los pedidos sin calificación tuvieron entregas más largas? ¿Qué dice eso sobre el tipo de faltante?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Valores atípicos" duration="10">
+        <pre><code class="language-Python">q1, q3 = df[&quot;monto&quot;].quantile([0.25, 0.75])
+iqr = q3 - q1
+lim_inf, lim_sup = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+atipicos = df[(df[&quot;monto&quot;] &lt; lim_inf) | (df[&quot;monto&quot;] &gt; lim_sup)]
+print(f&quot;Límites: [{lim_inf:,.0f}; {lim_sup:,.0f}]  Atípicos: {len(atipicos)}&quot;)
+print(atipicos[&quot;categoria&quot;].value_counts())
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> La regla marca 104 pedidos como atípicos, y 102 de ellos son de <strong>Tecnología</strong>. No son errores: los productos de tecnología son más caros. Aplicar la regla a todos los datos juntos mezcla grupos muy distintos.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Aplica la regla del rango intercuartílico <strong>dentro de cada categoría</strong> con <code>groupby("categoria")</code>. ¿Cuántos atípicos quedan ahora?</p></aside>
+<p>Revisa los montos más altos:</p>
+<pre><code class="language-Python">df[&quot;monto&quot;].sort_values(ascending=False).head(3)
+</code></pre>
+<p>Hay un pedido de 98 000 000 de pesos, unas 11 veces el siguiente (8 563 900). Es casi seguro un error de digitación (ceros de más), así que lo eliminamos y lo dejamos documentado:</p>
+<pre><code class="language-Python">df = df[df[&quot;monto&quot;] &lt; 20_000_000]
+</code></pre>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Explorar los datos limpios" duration="15">
+        <h2 is-upgraded>Distribuciones</h2>
+<pre><code class="language-Python">fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+sns.histplot(df[&quot;monto&quot;], bins=40, ax=ax[0])
+sns.boxplot(data=df, x=&quot;categoria&quot;, y=&quot;monto&quot;, ax=ax[1])
+plt.tight_layout(); plt.show()
+</code></pre>
+<p><img alt="Distribución del monto y monto por categoría" src="img/0b60585e13b6989a.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> El monto tiene una fuerte asimetría positiva: la mayoría de pedidos son pequeños y unos pocos son muy grandes. El diagrama de cajas muestra por qué: Tecnología tiene una mediana de 1,57 millones, frente a 0,13 millones de Libros.</p></aside>
+<h2 is-upgraded>Relaciones entre variables</h2>
+<pre><code class="language-Python">num = [&quot;edad_cliente&quot;, &quot;unidades&quot;, &quot;monto&quot;, &quot;tiempo_entrega_dias&quot;, &quot;calificacion&quot;]
+sns.heatmap(df[num].corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;RdBu_r&quot;, vmin=-1, vmax=1)
+plt.show()
+</code></pre>
+<p><img alt="Matriz de correlación de las variables numéricas" src="img/159bff6024c74131.png" /></p>
+<aside class="special"><p><strong>Hallazgo:</strong> La correlación más fuerte es entre el tiempo de entrega y la calificación (r = −0,53): las entregas más lentas reciben peores calificaciones. Este es el tipo de hallazgo que el EDA debe entregar al negocio.</p></aside>
+<h2 is-upgraded>Variables categóricas</h2>
+<pre><code class="language-Python">pd.crosstab(df[&quot;ciudad&quot;], df[&quot;metodo_pago&quot;], normalize=&quot;index&quot;).round(2)
+</code></pre>
+<h2 is-upgraded>Guardar el resultado</h2>
+<pre><code class="language-Python">df.to_csv(&quot;pedidos_limpios.csv&quot;, index=False)
+print(&quot;Filas finales:&quot;, len(df))   # 1199
+</code></pre>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="10">
+        <ol>
+<li>Escribe una función <code>limpiar(df)</code> que haga todos los pasos del codelab y devuelva el dataset limpio. Pruébala con el archivo original.</li>
+<li>Construye una tabla de "bitácora de limpieza" con una fila por decisión: problema, número de filas afectadas, acción y justificación.</li>
+<li>Analiza el tiempo de entrega por ciudad. ¿Qué ciudades tienen entregas más lentas? ¿Coincide con las calificaciones?</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Pasaste de un archivo con duplicados, inconsistencias, faltantes y errores a un dataset limpio y documentado, listo para modelar.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Diagnosticar la calidad de un dataset con <code>info()</code>, <code>describe()</code>, <code>duplicated()</code> e <code>isna()</code>.</li>
+<li>Estandarizar texto y convertir tipos de datos en pandas.</li>
+<li>Distinguir entre valores imposibles, faltantes y atípicos, y tratar cada uno de forma distinta.</li>
+<li>Imputar con la mediana general, por grupo y con un indicador de faltante.</li>
+<li>Explorar distribuciones y relaciones con gráficos y tablas.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Imputación por k vecinos más cercanos (<code>KNNImputer</code>) e imputación múltiple.</li>
+<li>Detección de atípicos multivariados (distancia de Mahalanobis, Isolation Forest).</li>
+<li>Reportes automáticos de EDA (ydata-profiling).</li>
+<li>Validación de datos con esquemas (pandera, Great Expectations).</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Tukey, J. W. (1977). <em>Exploratory Data Analysis</em>. Addison-Wesley.</p>
+<p>Little, R. J. A. y Rubin, D. B. (2019). <em>Statistical Analysis with Missing Data</em> (3.ª ed.). Wiley.</p>
+<p>McKinney, W. (2022). <em>Python for Data Analysis</em> (3.ª ed.). O'Reilly.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Datos faltantes en pandas: <a target="_blank" href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas – Working with missing data</a></li>
+<li>Visualización estadística: <a target="_blank" href="https://seaborn.pydata.org/tutorial.html">seaborn – User guide</a></li>
+<li>Datos del codelab: <a href="recursos/pedidos_tienda.csv">pedidos_tienda.csv</a> (datos simulados con fines didácticos).</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

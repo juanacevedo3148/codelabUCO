@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e1-probabilidad-condicional-bayes-excel",
+  "duration": 80,
+  "title": "Probabilidad condicional y teorema de Bayes en Excel: ¿de qué línea salió la pieza defectuosa?",
+  "summary": "Probabilidad condicional, independencia, probabilidad total y teorema de Bayes con tablas de contingencia y simulación en Excel",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "estadistica",
+    "probabilidad"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e1-probabilidad-condicional-bayes-excel"
+}

@@ -1,0 +1,352 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Probabilidad condicional y teorema de Bayes en Excel: ¿de qué línea salió la pieza defectuosa?</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e1-probabilidad-condicional-bayes-excel"
+                  title="Probabilidad condicional y teorema de Bayes en Excel: ¿de qué línea salió la pieza defectuosa?"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Probabilidad condicional y teorema de Bayes en Excel.</li>
+<li>⏱️ <strong>Duración:</strong> 80 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística I.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Conceptos básicos de probabilidad (experimento, espacio muestral, eventos). Saber crear una tabla dinámica en Excel. Descargar <a href="recursos/Control%20de%20calidad%20-%20datos.xlsx">Control de calidad - datos.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de probabilidad condicional y teorema de Bayes!</strong></p>
+<p>Una planta produce piezas en tres líneas (A, B y C) y en dos turnos (día y noche). Inspeccionamos 1000 piezas y registramos si estaban defectuosas. Con esos datos vamos a responder preguntas como: si una pieza salió defectuosa, ¿cuál es la probabilidad de que venga de la línea C?</p>
+<aside class="special"><p><strong>Nota:</strong> El teorema de Bayes permite "invertir" una probabilidad condicional: pasar de $P(\text{defecto} \mid \text{línea})$, que conoce el ingeniero de la línea, a $P(\text{línea} \mid \text{defecto})$, que es lo que necesita quien recibe una queja de un cliente.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> $P(A \mid B)$ y $P(B \mid A)$ casi nunca son iguales. Confundirlas es uno de los errores más comunes en probabilidad, y tiene un nombre: la <strong>falacia del fiscal</strong>.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Control%20de%20calidad%20-%20datos.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (Excel): Control de calidad - datos.xlsx</paper-button></a></p>
+
+<p><a href="recursos/Control%20de%20calidad%20-%20datos.csv" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (CSV): Control de calidad - datos.csv</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Calcular probabilidades marginales, conjuntas y condicionales a partir de una tabla de contingencia.</li>
+<li>Verificar si dos eventos son independientes.</li>
+<li>Aplicar la regla de la probabilidad total y el teorema de Bayes.</li>
+<li>Comprobar un resultado de Bayes por simulación en Excel.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="15">
+        <h2 is-upgraded>Probabilidad condicional</h2>
+<p>La probabilidad de $A$ sabiendo que ocurrió $B$ es:</p>
+<p>$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B) &gt; 0$$</p>
+<p>Saber que ocurrió $B$ reduce el espacio muestral: ya solo miramos los casos en que $B$ ocurrió.</p>
+<h2 is-upgraded>Independencia</h2>
+<p>$A$ y $B$ son <strong>independientes</strong> si saber que ocurrió uno no cambia la probabilidad del otro:</p>
+<p>$$P(A \mid B) = P(A) \quad \Longleftrightarrow \quad P(A \cap B) = P(A)\,P(B)$$</p>
+<h2 is-upgraded>Probabilidad total y teorema de Bayes</h2>
+<p>Si los eventos $A_1, A_2, \ldots, A_k$ forman una partición del espacio muestral (no se superponen y cubren todos los casos), entonces:</p>
+<p>$$P(D) = \sum_{i=1}^{k} P(A_i)\,P(D \mid A_i)$$</p>
+<p>$$P(A_j \mid D) = \frac{P(A_j)\,P(D \mid A_j)}{\sum_{i=1}^{k} P(A_i)\,P(D \mid A_i)}$$</p>
+<p>A $P(A_j)$ se le llama probabilidad <strong>a priori</strong> y a $P(A_j \mid D)$ probabilidad <strong>a posteriori</strong>.</p>
+<aside class="special"><p><strong>Ejemplo:</strong> La línea A produce el 50 % de las piezas con un 2 % de defectos; la B el 30 % con un 3 %; y la C el 20 % con un 5 %.</p>
+<p>Por probabilidad total: $P(D) = 0{,}5(0{,}02) + 0{,}3(0{,}03) + 0{,}2(0{,}05) = 0{,}029$.</p>
+<p>Por Bayes: $P(C \mid D) = \frac{0{,}2 \times 0{,}05}{0{,}029} = 0{,}345$.</p>
+<p>La línea C produce solo el 20 % de las piezas, pero es responsable del 34,5 % de los defectos.</p></aside>
+<p><img alt="Diagrama de árbol del ejemplo" src="img/34f124e7758570c3.png" /></p>
+<aside class="warning"><p><strong>Ejercicio:</strong> Con los mismos datos calcula $P(A \mid D)$ y $P(B \mid D)$. Verifica que $P(A \mid D) + P(B \mid D) + P(C \mid D) = 1$.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Tabla de contingencia" duration="10">
+        <ol>
+<li>Abre <a href="recursos/Control%20de%20calidad%20-%20datos.xlsx">Control de calidad - datos.xlsx</a>. Cada fila es una pieza inspeccionada, con su línea, su turno y si salió defectuosa.</li>
+<li>Crea una tabla dinámica con <strong>Línea</strong> en <strong>Filas</strong>, <strong>Defectuosa</strong> en <strong>Columnas</strong> y el recuento de <strong>Pieza</strong> en <strong>Valores</strong>.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> Debes obtener esta tabla.</p>
+
+<table>
+<thead>
+<tr>
+<th>Línea</th>
+<th>No</th>
+<th>Sí</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>490</td>
+<td>10</td>
+<td>500</td>
+</tr>
+<tr>
+<td>B</td>
+<td>291</td>
+<td>9</td>
+<td>300</td>
+</tr>
+<tr>
+<td>C</td>
+<td>190</td>
+<td>10</td>
+<td>200</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>971</strong></td>
+<td><strong>29</strong></td>
+<td><strong>1000</strong></td>
+</tr>
+</tbody>
+</table></aside>
+<ol start="3">
+<li>Haz una copia de la tabla dinámica y en <strong>Mostrar valores como</strong> elige <strong>% del total general</strong>. Así obtienes las probabilidades <strong>conjuntas</strong>: por ejemplo, $P(C \cap D) = 10/1000 = 0{,}01$.</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Probabilidad condicional en la tabla" duration="10">
+        <p>Con la tabla de conteos calcula, en celdas aparte:</p>
+<table>
+<thead>
+<tr>
+<th>Probabilidad</th>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P(D)$ (marginal)</td>
+<td>29 / 1000</td>
+<td>0,029</td>
+</tr>
+<tr>
+<td>$P(D \mid C)$</td>
+<td>10 / 200</td>
+<td>0,050</td>
+</tr>
+<tr>
+<td>$P(C \mid D)$</td>
+<td>10 / 29</td>
+<td>0,345</td>
+</tr>
+<tr>
+<td>$P(C)$</td>
+<td>200 / 1000</td>
+<td>0,200</td>
+</tr>
+</tbody>
+</table>
+<p>Si prefieres fórmulas sobre los datos:</p>
+<pre><code>=CONTAR.SI.CONJUNTO(Datos[Línea];&quot;C&quot;;Datos[Defectuosa];&quot;Sí&quot;)/CONTAR.SI(Datos[Línea];&quot;C&quot;)
+</code></pre>
+<aside class="special"><p><strong>Truco con tablas dinámicas:</strong> en <strong>Mostrar valores como</strong> elige <strong>% del total de filas</strong> para obtener $P(\text{Defectuosa} \mid \text{Línea})$, y <strong>% del total de columnas</strong> para obtener $P(\text{Línea} \mid \text{Defectuosa})$.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> ¿Qué es más probable: que una pieza de la línea C salga defectuosa, o que una pieza defectuosa venga de la línea C? Explica con tus palabras por qué los dos números son tan distintos.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Independencia: ¿influye el turno?" duration="10">
+        <p>Ahora crea una tabla dinámica con <strong>Turno</strong> en filas y <strong>Defectuosa</strong> en columnas.</p>
+<table>
+<thead>
+<tr>
+<th>Turno</th>
+<th>No</th>
+<th>Sí</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Día</td>
+<td>495</td>
+<td>15</td>
+<td>510</td>
+</tr>
+<tr>
+<td>Noche</td>
+<td>476</td>
+<td>14</td>
+<td>490</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>971</td>
+<td>29</td>
+<td>1000</td>
+</tr>
+</tbody>
+</table>
+<p>Compara $P(D \mid \text{Día}) = 15/510 = 0{,}0294$ y $P(D \mid \text{Noche}) = 14/490 = 0{,}0286$ con $P(D) = 0{,}029$.</p>
+<aside class="special"><p><strong>Interpretación:</strong> Las tres probabilidades son prácticamente iguales, así que en los datos el turno y el defecto se comportan como <strong>independientes</strong>. En cambio, $P(D \mid C) = 0{,}05$ es muy distinta de $P(D) = 0{,}029$: la línea sí influye en el defecto.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Con datos reales las probabilidades casi nunca coinciden exactamente, aunque los eventos sean independientes, por la variación aleatoria. Para decidir formalmente si una diferencia es real se usa la prueba chi-cuadrado de independencia, que verás en Estadística II.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Teorema de Bayes en una hoja de cálculo" duration="10">
+        <p>Construye esta tabla en una hoja nueva. Las columnas B y C son datos; el resto son fórmulas.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Línea</td>
+<td>P(línea)</td>
+<td>P(D | línea)</td>
+<td>P(línea y D)</td>
+<td>P(línea | D)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>0,5</td>
+<td>0,02</td>
+<td><code>=B2*C2</code></td>
+<td><code>=D2/$D$5</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+<td>0,3</td>
+<td>0,03</td>
+<td><code>=B3*C3</code></td>
+<td><code>=D3/$D$5</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>C</td>
+<td>0,2</td>
+<td>0,05</td>
+<td><code>=B4*C4</code></td>
+<td><code>=D4/$D$5</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Total</td>
+<td><code>=SUMA(B2:B4)</code></td>
+<td></td>
+<td><code>=SUMA(D2:D4)</code></td>
+<td><code>=SUMA(E2:E4)</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Punto de control:</strong> D5 = 0,029 (probabilidad total). E2 = 0,345, E3 = 0,310 y E4 = 0,345 (probabilidades a posteriori). E5 debe dar exactamente 1.</p></aside>
+<h2 is-upgraded>Una aplicación clásica: pruebas diagnósticas</h2>
+<p>Una prueba detecta una enfermedad con <strong>sensibilidad</strong> $P(+ \mid E) = 0{,}95$ y <strong>especificidad</strong> $P(- \mid \bar{E}) = 0{,}90$. La enfermedad tiene una <strong>prevalencia</strong> de $P(E) = 0{,}02$. Si una persona da positivo, ¿cuál es la probabilidad de que esté enferma?</p>
+<p>$$P(E \mid +) = \frac{0{,}02 \times 0{,}95}{0{,}02 \times 0{,}95 + 0{,}98 \times 0{,}10} = \frac{0{,}019}{0{,}117} = 0{,}162$$</p>
+<p>Arma esta calculadora en Excel, con la prevalencia, la sensibilidad y la especificidad en celdas que puedas cambiar.</p>
+<p><img alt="Valor predictivo positivo según la prevalencia" src="img/4e7e17e00d2c68a8.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Aunque la prueba es "buena", solo el 16 % de los positivos están realmente enfermos. Como la enfermedad es rara, la mayoría de positivos vienen del 10 % de falsos positivos entre las muchas personas sanas. Por eso en medicina una prueba positiva suele confirmarse con una segunda prueba.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Comprobar Bayes por simulación" duration="10">
+        <p>Vamos a simular 10 000 piezas y verificar que la proporción de defectuosas de la línea C se acerca a 0,345.</p>
+<ol>
+<li>En una hoja nueva, en A1 escribe <strong>Línea</strong> y en A2:</li>
+</ol>
+<pre><code>=SI(ALEATORIO()&lt;0,5;&quot;A&quot;;SI(ALEATORIO()&lt;0,6;&quot;B&quot;;&quot;C&quot;))
+</code></pre>
+<ol start="2">
+<li>En B1 escribe <strong>Defectuosa</strong> y en B2:</li>
+</ol>
+<pre><code>=SI(ALEATORIO()&lt;BUSCARV(A2;$E$2:$F$4;2;FALSO);&quot;Sí&quot;;&quot;No&quot;)
+</code></pre>
+<p>donde E2:F4 contiene la tabla de líneas y sus tasas de defecto (A 0,02; B 0,03; C 0,05).
+3. Copia las fórmulas hasta la fila 10 001.
+4. Calcula <code>=CONTAR.SI.CONJUNTO(A:A;"C";B:B;"Sí")/CONTAR.SI(B:B;"Sí")</code>.
+5. Presiona <strong>F9</strong> varias veces: el resultado cambia, pero se mantiene cerca de 0,345.</p>
+<aside class="warning"><p><strong>Advertencia:</strong> En la fórmula de la línea, el segundo <code>ALEATORIO()</code> es un número nuevo. Si el primero no fue menor que 0,5 (probabilidad 0,5), elegimos B con probabilidad 0,6 de lo que queda: $0{,}5 \times 0{,}6 = 0{,}3$, y C con $0{,}5 \times 0{,}4 = 0{,}2$. Verifica por qué funciona.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>La planta mejora la línea C y reduce su tasa de defectos al 2 %. Recalcula $P(D)$ y $P(C \mid D)$ en tu hoja.</li>
+<li>En la calculadora de la prueba diagnóstica, ¿qué especificidad haría falta para que el valor predictivo positivo supere el 50 %, con prevalencia del 2 % y sensibilidad del 95 %? Usa <strong>Datos &gt; Análisis de hipótesis &gt; Buscar objetivo</strong>.</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya puedes razonar con probabilidades condicionales y usar el teorema de Bayes para actualizar una probabilidad cuando llega nueva información.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Leer probabilidades marginales, conjuntas y condicionales en una tabla de contingencia.</li>
+<li>Verificar la independencia entre dos eventos.</li>
+<li>Aplicar la regla de la probabilidad total y el teorema de Bayes.</li>
+<li>Interpretar la sensibilidad, la especificidad y el valor predictivo de una prueba.</li>
+<li>Comprobar un resultado teórico por simulación.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Prueba chi-cuadrado de independencia.</li>
+<li>Clasificador Naive Bayes, que aplica este teorema en aprendizaje automático.</li>
+<li>Estadística bayesiana: distribuciones a priori y a posteriori.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson.</p>
+<p>Montgomery, D. C. y Runger, G. C. (2018). <em>Applied Statistics and Probability for Engineers</em> (7.ª ed.). Wiley.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Tablas dinámicas: <a target="_blank" href="https://support.microsoft.com/es-es/Excel/get-started/create-a-pivottable-to-analyze-worksheet-data">Soporte de Microsoft – Crear una tabla dinámica</a></li>
+<li>Datos del codelab: <a href="recursos/Control%20de%20calidad%20-%20datos.xlsx">Control de calidad - datos.xlsx</a> (datos simulados con fines didácticos).</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

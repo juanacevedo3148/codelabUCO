@@ -1,0 +1,295 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Intervalos de confianza en Excel: qué significa realmente el 95 %</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e2-intervalos-confianza-simulacion-excel"
+                  title="Intervalos de confianza en Excel: qué significa realmente el 95 %"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Intervalos de confianza en Excel: qué significa realmente el 95 %.</li>
+<li>⏱️ <strong>Duración:</strong> 80 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística II.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Distribución normal y distribución t de Student. Excel 2016 o posterior. Descargar <a href="recursos/Intervalos%20de%20confianza%20-%20datos.xlsx">Intervalos de confianza - datos.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de intervalos de confianza!</strong></p>
+<p>Una empresa empaca café en bolsas de 500 g. Para controlar el proceso toma muestras de 25 bolsas y estima el peso promedio. En este codelab vas a calcular un intervalo de confianza y, lo más importante, vas a comprobar con una simulación qué significa decir que tenemos "un 95 % de confianza".</p>
+<aside class="special"><p><strong>Nota:</strong> Un estimador puntual, como la media muestral $\bar{x}$, da un solo número. Un intervalo de confianza da un rango de valores plausibles para el parámetro y, además, dice qué tan confiable es el procedimiento que lo produjo.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> El 95 % no es la probabilidad de que la media real esté dentro de <em>este</em> intervalo en particular. Es la proporción de intervalos que contendrían la media real si repitiéramos el muestreo muchas veces. Lo vas a ver con tus propios ojos en la simulación.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Intervalos%20de%20confianza%20-%20datos.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (Excel): Intervalos de confianza - datos.xlsx</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Calcular un intervalo de confianza para la media con $\sigma$ desconocida.</li>
+<li>Interpretar correctamente el nivel de confianza.</li>
+<li>Analizar cómo cambia el ancho del intervalo con el tamaño de muestra y el nivel de confianza.</li>
+<li>Calcular un intervalo de confianza para una proporción.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="15">
+        <h2 is-upgraded>Error estándar</h2>
+<p>La media muestral varía de una muestra a otra. Su desviación estándar se llama <strong>error estándar</strong>:</p>
+<p>$$SE(\bar{x}) = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}$$</p>
+<h2 is-upgraded>Intervalo para la media (σ desconocida)</h2>
+<p>Si la población es aproximadamente normal (o $n$ es grande), un intervalo de confianza del $(1-\alpha)100\%$ para $\mu$ es:</p>
+<p>$$\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}$$</p>
+<p>La cantidad $E = t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}$ es el <strong>margen de error</strong>.</p>
+<h2 is-upgraded>Intervalo para una proporción</h2>
+<p>Si $n\hat{p} \ge 5$ y $n(1-\hat{p}) \ge 5$:</p>
+<p>$$\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$</p>
+<aside class="special"><p><strong>Ejemplo:</strong> En una muestra de 25 bolsas, $\bar{x} = 504{,}95$ g y $s = 11{,}69$ g. Con 24 grados de libertad, $t_{0{,}025;24} = 2{,}064$.</p>
+<p>$E = 2{,}064 \times \frac{11{,}69}{\sqrt{25}} = 4{,}82$ g, así que el intervalo del 95 % es $[500{,}13;\ 509{,}78]$ g.</p>
+<p>Con 95 % de confianza, el peso promedio de todas las bolsas está entre 500,13 y 509,78 g.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> En una inspección de 300 bolsas, 18 estaban mal selladas. Calcula a mano el intervalo del 95 % para la proporción de bolsas mal selladas. (Respuesta: entre 3,3 % y 8,7 %.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Calcular un intervalo en Excel" duration="10">
+        <ol>
+<li>Abre <a href="recursos/Intervalos%20de%20confianza%20-%20datos.xlsx">Intervalos de confianza - datos.xlsx</a>. La hoja <strong>Muestra</strong> tiene los pesos de 25 bolsas en B4:B28.</li>
+<li>En las columnas D y E construye esta tabla:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula en Excel (español)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td><code>=CONTAR(B4:B28)</code></td>
+</tr>
+<tr>
+<td>Media</td>
+<td><code>=PROMEDIO(B4:B28)</code></td>
+</tr>
+<tr>
+<td>Desviación estándar</td>
+<td><code>=DESVEST.M(B4:B28)</code></td>
+</tr>
+<tr>
+<td>Error estándar</td>
+<td><code>=E5/RAIZ(E3)</code></td>
+</tr>
+<tr>
+<td>Margen de error (95 %)</td>
+<td><code>=INTERVALO.CONFIANZA.T(0,05;E5;E3)</code></td>
+</tr>
+<tr>
+<td>Límite inferior</td>
+<td><code>=E4-E7</code></td>
+</tr>
+<tr>
+<td>Límite superior</td>
+<td><code>=E4+E7</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Punto de control:</strong> Media = 504,952 g; desviación estándar = 11,687 g; margen de error = 4,824 g; intervalo = [500,128; 509,776] g.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> <code>INTERVALO.CONFIANZA.T</code> devuelve el <strong>margen de error</strong>, no el intervalo. El primer argumento es $\alpha$ (0,05 para el 95 %), no el nivel de confianza.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Verifica el margen de error con la fórmula completa: <code>=INV.T.2C(0,05;24)*E6</code>. ¿Obtienes lo mismo?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Simular 100 muestras" duration="20">
+        <p>Ahora viene lo interesante. Supongamos que conocemos la población: el peso de las bolsas sigue una normal con $\mu = 500$ g y $\sigma = 12$ g. Vamos a sacar 100 muestras de 25 bolsas, calcular un intervalo para cada una y contar cuántos contienen el verdadero valor de $\mu$.</p>
+<ol>
+<li>Crea una hoja llamada <strong>Simulación</strong>.</li>
+<li>En A4:A103 numera las muestras del 1 al 100.</li>
+<li>En B4 escribe la fórmula que genera un peso aleatorio de la población:</li>
+</ol>
+<pre><code>=INV.NORM(ALEATORIO();500;12)
+</code></pre>
+<ol start="4">
+<li>Copia B4 hasta Z4 (25 columnas = 25 bolsas) y luego hasta la fila 103.</li>
+<li>En las columnas AA a AF calcula, para cada fila:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Contenido</th>
+<th>Fórmula para la fila 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA</td>
+<td>Media</td>
+<td><code>=PROMEDIO(B4:Z4)</code></td>
+</tr>
+<tr>
+<td>AB</td>
+<td>s</td>
+<td><code>=DESVEST.M(B4:Z4)</code></td>
+</tr>
+<tr>
+<td>AC</td>
+<td>Margen</td>
+<td><code>=INTERVALO.CONFIANZA.T(0,05;AB4;25)</code></td>
+</tr>
+<tr>
+<td>AD</td>
+<td>Límite inferior</td>
+<td><code>=AA4-AC4</code></td>
+</tr>
+<tr>
+<td>AE</td>
+<td>Límite superior</td>
+<td><code>=AA4+AC4</code></td>
+</tr>
+<tr>
+<td>AF</td>
+<td>¿Contiene μ?</td>
+<td><code>=SI(Y(AD4&lt;=500;500&lt;=AE4);1;0)</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>En AH4 calcula la cobertura: <code>=SUMA(AF4:AF103)/100</code>.</li>
+<li>Presiona <strong>F9</strong> varias veces y observa cómo cambia la cobertura.</li>
+</ol>
+<p><img alt="100 intervalos de confianza; en rojo los que no contienen μ" src="img/37dd83d4fe43cbee.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Cada vez que presionas F9 obtienes 100 muestras nuevas. La cobertura cambia (89 %, 96 %, 94 %...), pero ronda el 95 %. Eso es exactamente lo que significa el nivel de confianza: el <strong>procedimiento</strong> acierta el 95 % de las veces.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Las fórmulas con <code>ALEATORIO()</code> se recalculan cada vez que cambias algo en el libro. Si quieres conservar un resultado, copia las celdas y pégalas como <strong>valores</strong>.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Ancho del intervalo" duration="10">
+        <p>El ancho del intervalo es $2E$. Depende de tres cosas: el nivel de confianza (a través de $t$), la variabilidad ($s$) y el tamaño de muestra ($n$).</p>
+<ol>
+<li>En tu hoja de simulación, cambia el 0,05 de la columna AC por 0,10 (90 %) y luego por 0,01 (99 %). Observa la cobertura y el ancho promedio de los intervalos.</li>
+<li>Analiza la gráfica: para reducir el ancho a la mitad hay que multiplicar $n$ por cuatro, porque el ancho depende de $1/\sqrt{n}$.</li>
+</ol>
+<p><img alt="Ancho del intervalo según n y nivel de confianza" src="img/fff5cb2c552658a5.png" /></p>
+<aside class="special"><p><strong>Tamaño de muestra:</strong> despejando $n$ del margen de error, para estimar $\mu$ con un error máximo $E$ se necesitan $n = \left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2$ observaciones. Con $\sigma = 12$ g y $E = 2$ g al 95 %: $n = (1{,}96 \times 12 / 2)^2 = 138{,}3$, es decir, 139 bolsas.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Intervalo para una proporción" duration="10">
+        <p>En la inspección de 300 bolsas, 18 estaban mal selladas. Construye en Excel:</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\hat{p}$</td>
+<td><code>=18/300</code></td>
+</tr>
+<tr>
+<td>$z_{0{,}025}$</td>
+<td><code>=INV.NORM.ESTAND(0,975)</code></td>
+</tr>
+<tr>
+<td>Error estándar</td>
+<td><code>=RAIZ(p*(1-p)/300)</code> (usa la celda de $\hat{p}$)</td>
+</tr>
+<tr>
+<td>Margen de error</td>
+<td><code>=z*SE</code></td>
+</tr>
+<tr>
+<td>Intervalo</td>
+<td>$\hat{p} \pm E$</td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Punto de control:</strong> $\hat{p} = 0{,}06$; el intervalo del 95 % es aproximadamente [0,033; 0,087]. La proporción de bolsas mal selladas en todo el proceso está, con 95 % de confianza, entre 3,3 % y 8,7 %.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Adapta la hoja de simulación para proporciones: genera 100 muestras de 300 bolsas con <code>=SI(ALEATORIO()<0,06;1;0)</code> y verifica la cobertura del intervalo. ¿Se acerca al 95 %?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>Cambia la población de la simulación por una muy asimétrica: <code>=-500*LN(ALEATORIO())</code> (exponencial con media 500) y usa muestras de 5 datos. ¿La cobertura sigue cerca del 95 %? ¿Qué supuesto se está violando?</li>
+<li>Repite con muestras de 25 datos. ¿Qué cambia? (Pista: es el tema del siguiente codelab, el teorema del límite central.)</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ahora sabes calcular intervalos de confianza y, sobre todo, entiendes qué significa su nivel de confianza.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Calcular el error estándar y el margen de error.</li>
+<li>Construir intervalos de confianza para la media y para la proporción en Excel.</li>
+<li>Interpretar el nivel de confianza como la cobertura del procedimiento, comprobada por simulación.</li>
+<li>Relacionar el ancho del intervalo con el tamaño de muestra y el nivel de confianza.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Intervalos de confianza para la varianza (distribución chi-cuadrado).</li>
+<li>Intervalos para la diferencia de medias y de proporciones.</li>
+<li>Intervalos bootstrap, que no suponen normalidad.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson.</p>
+<p>Montgomery, D. C. y Runger, G. C. (2018). <em>Applied Statistics and Probability for Engineers</em> (7.ª ed.). Wiley.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Herramientas para análisis: <a target="_blank" href="https://support.microsoft.com/excel/use-the-analysis-toolpak-to-perform-complex-data-analysis">Soporte de Microsoft – Analysis ToolPak</a></li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

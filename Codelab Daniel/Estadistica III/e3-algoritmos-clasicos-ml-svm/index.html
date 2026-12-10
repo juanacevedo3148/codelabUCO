@@ -1,0 +1,321 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Algoritmos clásicos de machine learning y máquinas de vectores de soporte con scikit-learn</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e3-algoritmos-clasicos-ml-svm"
+                  title="Algoritmos clásicos de machine learning y máquinas de vectores de soporte con scikit-learn"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Algoritmos clásicos de machine learning y máquinas de vectores de soporte con scikit-learn.</li>
+<li>⏱️ <strong>Duración:</strong> 100 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística III.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Python con pandas y Matplotlib. Haber visto la introducción al aprendizaje automático y el codelab de regresión logística. Google Colab o Python con scikit-learn.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de algoritmos clásicos de clasificación!</strong></p>
+<p>Vamos a construir modelos que clasifican tumores de mama como <strong>malignos</strong> o <strong>benignos</strong> a partir de 30 medidas de las células, tomadas de imágenes digitalizadas de biopsias (el conjunto de datos de Wisconsin, con 569 casos). Compararemos cinco familias de algoritmos y dedicaremos una parte especial a las <strong>máquinas de vectores de soporte (SVM)</strong>.</p>
+<aside class="special"><p><strong>Nota:</strong> No hay un algoritmo que sea el mejor para todos los problemas. Por eso, en la práctica se comparan varios con el mismo protocolo de evaluación y se elige según el desempeño y según lo que importa en el problema.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> En un diagnóstico médico los dos errores no cuestan lo mismo: decir "benigno" a un tumor maligno (falso negativo) es mucho más grave que lo contrario. Por eso, además de la exactitud, vamos a mirar el <strong>recall de la clase maligna</strong>: la proporción de tumores malignos que el modelo detecta.</p></aside>
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Explicar la idea de k vecinos, Naive Bayes, árboles de decisión, regresión logística y SVM.</li>
+<li>Entender el margen, los vectores de soporte, el parámetro C y el truco del kernel en las SVM.</li>
+<li>Construir pipelines que escalan los datos sin filtrar información.</li>
+<li>Comparar modelos con validación cruzada y elegir hiperparámetros con búsqueda en rejilla.</li>
+<li>Evaluar el modelo final con la matriz de confusión y el reporte de clasificación.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Los algoritmos clásicos" duration="15">
+        <table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Idea</th>
+<th>¿Necesita escalar?</th>
+<th>Hiperparámetro clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k vecinos (KNN)</td>
+<td>Asigna la clase mayoritaria entre los $k$ puntos de entrenamiento más cercanos</td>
+<td>Sí</td>
+<td>$k$</td>
+</tr>
+<tr>
+<td>Naive Bayes</td>
+<td>Aplica el teorema de Bayes suponiendo que las variables son independientes dada la clase</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Árbol de decisión</td>
+<td>Divide los datos con preguntas del tipo "¿variable ≤ umbral?" que separan mejor las clases</td>
+<td>No</td>
+<td>Profundidad máxima</td>
+</tr>
+<tr>
+<td>Regresión logística</td>
+<td>Modela $P(y = 1 \mid x)$ con la función sigmoide de una combinación lineal</td>
+<td>Sí</td>
+<td>Regularización C</td>
+</tr>
+<tr>
+<td>SVM</td>
+<td>Busca la frontera con el mayor margen posible entre las clases</td>
+<td>Sí</td>
+<td>C y el kernel</td>
+</tr>
+</tbody>
+</table>
+<h2 is-upgraded>k vecinos más cercanos</h2>
+<p>No "aprende" una fórmula: guarda los datos y, para clasificar un punto nuevo, calcula la distancia a todos los puntos de entrenamiento. Con $k$ pequeño la frontera se ajusta demasiado al ruido (sobreajuste); con $k$ grande se vuelve demasiado suave.</p>
+<h2 is-upgraded>Naive Bayes gaussiano</h2>
+<p>Por el teorema de Bayes, $P(\text{clase} \mid x) \propto P(\text{clase}) \prod_{j} P(x_j \mid \text{clase})$, donde cada $P(x_j \mid \text{clase})$ es una normal. El supuesto de independencia casi nunca se cumple, pero el método funciona sorprendentemente bien y es muy rápido.</p>
+<h2 is-upgraded>Árbol de decisión</h2>
+<p>En cada nodo elige la variable y el umbral que más reducen la impureza (por ejemplo, el índice de Gini $G = 1 - \sum_k p_k^2$). Es el modelo más fácil de explicar, pero tiende a sobreajustar si se deja crecer sin límite.</p>
+<aside class="warning"><p><strong>Ejercicio:</strong> Un nodo tiene 40 tumores malignos y 10 benignos. Calcula su índice de Gini. ¿Cuánto valdría si todos fueran malignos?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Máquinas de vectores de soporte" duration="15">
+        <h2 is-upgraded>Margen máximo</h2>
+<p>Una SVM lineal busca el hiperplano $\mathbf{w}^\top\mathbf{x} + b = 0$ que separa las clases con el <strong>mayor margen</strong>: la mayor distancia posible a los puntos más cercanos de cada clase. Ese margen mide $2/\lVert\mathbf{w}\rVert$, así que maximizarlo equivale a:</p>
+<p>$$\min_{\mathbf{w},b}\ \frac{1}{2}\lVert\mathbf{w}\rVert^2 \quad \text{sujeto a} \quad y_i(\mathbf{w}^\top\mathbf{x}_i + b) \ge 1$$</p>
+<p>con $y_i \in \{-1, +1\}$. Los puntos que quedan sobre el borde del margen son los <strong>vectores de soporte</strong>: son los únicos que definen la frontera.</p>
+<h2 is-upgraded>Margen suave y el parámetro C</h2>
+<p>Con datos reales las clases se superponen, así que se permiten violaciones del margen ($\xi_i \ge 0$) con un costo:</p>
+<p>$$\min_{\mathbf{w},b,\xi}\ \frac{1}{2}\lVert\mathbf{w}\rVert^2 + C\sum_{i=1}^{n}\xi_i \quad \text{sujeto a} \quad y_i(\mathbf{w}^\top\mathbf{x}_i + b) \ge 1 - \xi_i$$</p>
+<ul>
+<li><strong>C grande:</strong> castiga mucho los errores; margen estrecho y riesgo de sobreajuste.</li>
+<li><strong>C pequeño:</strong> tolera más errores; margen amplio y modelo más simple.</li>
+</ul>
+<h2 is-upgraded>El truco del kernel</h2>
+<p>Cuando la frontera no es una recta, la SVM reemplaza el producto punto por una función <strong>kernel</strong>, que equivale a trabajar en un espacio de más dimensiones sin calcularlo. El más usado es el <strong>RBF</strong> (función de base radial):</p>
+<p>$$K(\mathbf{x}, \mathbf{x}') = \exp\left(-\gamma\,\lVert\mathbf{x} - \mathbf{x}'\rVert^2\right)$$</p>
+<p>$\gamma$ controla qué tan lejos llega la influencia de cada punto: con $\gamma$ grande la frontera se vuelve muy irregular.</p>
+<p><img alt="Frontera de decisión de una SVM lineal y una RBF con dos variables" src="img/f23ff0b8eb436f67.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Con dos variables (radio medio y puntos cóncavos medios), la línea continua es la frontera y las punteadas son los bordes del margen. Los puntos con círculo negro son los vectores de soporte. El kernel RBF produce una frontera curva que se adapta mejor a la forma de los datos.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> La SVM y los k vecinos trabajan con distancias. Si una variable va de 144 a 2501 (área media) y otra de 0 a 0,2 (puntos cóncavos medios), la primera domina la distancia. Siempre se escalan los datos antes, y dentro de un pipeline.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Preparar los datos" duration="10">
+        <pre><code class="language-Python">import numpy as np, pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+data = load_breast_cancer(as_frame=True)
+X, y = data.data, data.target          # 0 = maligno, 1 = benigno
+print(X.shape, y.value_counts().to_dict())   # (569, 30) {1: 357, 0: 212}
+
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)
+</code></pre>
+<aside class="special"><p><strong>Nota:</strong> <code>stratify=y</code> mantiene la misma proporción de malignos (37 %) en entrenamiento y prueba. El conjunto de prueba (114 casos) se guarda y no se toca hasta el final.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Entrenar y comparar los modelos" duration="15">
+        <pre><code class="language-Python">from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
+from sklearn.model_selection import cross_validate
+from sklearn.metrics import recall_score, make_scorer
+
+modelos = {
+    &quot;k vecinos (k=5)&quot;: make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)),
+    &quot;Naive Bayes&quot;: GaussianNB(),
+    &quot;Árbol de decisión&quot;: DecisionTreeClassifier(max_depth=4, random_state=42),
+    &quot;Regresión logística&quot;: make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000)),
+    &quot;SVM lineal&quot;: make_pipeline(StandardScaler(), SVC(kernel=&quot;linear&quot;, C=1)),
+    &quot;SVM RBF&quot;: make_pipeline(StandardScaler(), SVC(kernel=&quot;rbf&quot;, C=1, gamma=&quot;scale&quot;)),
+}
+
+recall_maligno = make_scorer(recall_score, pos_label=0)
+filas = []
+for nombre, m in modelos.items():
+    cv = cross_validate(m, X_tr, y_tr, cv=5,
+                        scoring={&quot;exactitud&quot;: &quot;accuracy&quot;, &quot;recall_maligno&quot;: recall_maligno})
+    filas.append([nombre, cv[&quot;test_exactitud&quot;].mean(), cv[&quot;test_recall_maligno&quot;].mean()])
+pd.DataFrame(filas, columns=[&quot;Modelo&quot;, &quot;Exactitud&quot;, &quot;Recall maligno&quot;]).sort_values(&quot;Exactitud&quot;, ascending=False)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> Resultados de la validación cruzada de 5 pliegues.</p>
+
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Exactitud</th>
+<th>Recall maligno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regresión logística</td>
+<td>0,980</td>
+<td>0,965</td>
+</tr>
+<tr>
+<td>SVM RBF</td>
+<td>0,971</td>
+<td>0,959</td>
+</tr>
+<tr>
+<td>SVM lineal</td>
+<td>0,967</td>
+<td>0,947</td>
+</tr>
+<tr>
+<td>k vecinos (k = 5)</td>
+<td>0,967</td>
+<td>0,941</td>
+</tr>
+<tr>
+<td>Árbol de decisión</td>
+<td>0,938</td>
+<td>0,900</td>
+</tr>
+<tr>
+<td>Naive Bayes</td>
+<td>0,936</td>
+<td>0,894</td>
+</tr>
+</tbody>
+</table></aside>
+<p><img alt="Comparación de los modelos" src="img/f82582446ab4842b.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Los modelos que escalan los datos y usan fronteras lineales o suaves (regresión logística y SVM) son los mejores en este problema. El árbol y Naive Bayes quedan unos 4 puntos atrás y, lo más importante, dejan sin detectar alrededor del 10 % de los tumores malignos.</p></aside>
+<h2 is-upgraded>El árbol se puede leer</h2>
+<p><img alt="Árbol de decisión de profundidad 3" src="img/ee53a13de30e53c2.png" /></p>
+<aside class="warning"><p><strong>Ejercicio:</strong> Prueba distintos valores de $k$ en el clasificador de k vecinos (de 1 a 30) y grafica la exactitud de la validación cruzada. Deberías encontrar el mejor desempeño cerca de $k = 7$ (exactitud 0,971) y el peor en $k = 1$ (0,943).</p></aside>
+<p><img alt="Exactitud según el número de vecinos" src="img/d9dfbd565c5f7dd9.png" /></p>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Ajustar la SVM" duration="15">
+        <p>Los valores por defecto (C = 1, γ = "scale") no tienen por qué ser los mejores. Buscamos la mejor combinación con validación cruzada:</p>
+<pre><code class="language-Python">from sklearn.model_selection import GridSearchCV
+
+grid = GridSearchCV(
+    make_pipeline(StandardScaler(), SVC(kernel=&quot;rbf&quot;)),
+    {&quot;svc__C&quot;: [0.1, 1, 10, 100], &quot;svc__gamma&quot;: [0.001, 0.01, 0.1, 1]},
+    cv=5, scoring=&quot;accuracy&quot;)
+grid.fit(X_tr, y_tr)
+print(grid.best_params_, round(grid.best_score_, 3))
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> La mejor combinación es C = 10 y γ = 0,01, con una exactitud de validación cruzada de 0,980.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Dentro de un pipeline, los hiperparámetros se nombran con el nombre del paso, dos guiones bajos y el parámetro: <code>svc__C</code>. Si escribes solo <code>C</code>, scikit-learn no sabrá a qué paso pertenece.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Imprime <code>pd.DataFrame(grid.cv_results_)</code> y construye un mapa de calor de la exactitud media según C y γ. ¿Qué pasa con γ = 1? ¿Por qué un γ tan grande sobreajusta?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Evaluación final" duration="10">
+        <p>Solo ahora usamos el conjunto de prueba, una única vez:</p>
+<pre><code class="language-Python">from sklearn.metrics import classification_report, ConfusionMatrixDisplay
+
+mejor = grid.best_estimator_
+pred = mejor.predict(X_te)
+print(classification_report(y_te, pred, target_names=[&quot;maligno&quot;, &quot;benigno&quot;], digits=3))
+ConfusionMatrixDisplay.from_predictions(y_te, pred, display_labels=[&quot;maligno&quot;, &quot;benigno&quot;])
+print(&quot;Vectores de soporte por clase:&quot;, mejor.named_steps[&quot;svc&quot;].n_support_)
+</code></pre>
+<p><img alt="Matriz de confusión del SVM ajustado" src="img/6df12dcd35b1689a.png" /></p>
+<aside class="special"><p><strong>Punto de control:</strong> Exactitud de prueba = 0,982. De los 42 tumores malignos de la prueba, el modelo detecta 41 (recall de 0,976) y solo comete un falso negativo y un falso positivo. El modelo usa 52 vectores de soporte (25 malignos y 27 benignos) de los 455 casos de entrenamiento.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Si usas el conjunto de prueba para elegir el modelo o sus hiperparámetros, su resultado deja de ser una estimación honesta del desempeño en datos nuevos. Por eso la comparación y el ajuste se hicieron con validación cruzada sobre el entrenamiento.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="10">
+        <ol>
+<li>Agrega <code>class_weight="balanced"</code> a la SVM y a la regresión logística. ¿Mejora el recall de la clase maligna? ¿Qué se sacrifica?</li>
+<li>Construye un pipeline <code>StandardScaler → PCA(n_components=5) → SVC</code> y compáralo con el SVM sin PCA.</li>
+<li>Usa <code>CalibratedClassifierCV</code> para obtener probabilidades del SVM y cambia el umbral de decisión para que el recall de malignos sea de al menos 0,99. ¿Cuántos falsos positivos aparecen?</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya puedes entrenar, comparar, ajustar y evaluar los principales algoritmos clásicos de clasificación con un protocolo correcto.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>La idea y los hiperparámetros de k vecinos, Naive Bayes, árboles de decisión, regresión logística y SVM.</li>
+<li>La formulación de la SVM: margen, vectores de soporte, margen suave y kernel RBF.</li>
+<li>Por qué y cómo escalar dentro de un pipeline.</li>
+<li>Comparar modelos con validación cruzada y ajustar hiperparámetros con <code>GridSearchCV</code>.</li>
+<li>Evaluar el modelo final con métricas que reflejan el costo de cada error.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Métodos de ensamble: random forest y gradient boosting.</li>
+<li>Curvas ROC y precisión-recall.</li>
+<li>SVM para regresión (SVR).</li>
+<li>Interpretabilidad de modelos (importancia por permutación, SHAP).</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Cortes, C. y Vapnik, V. (1995). Support-vector networks. <em>Machine Learning</em>, 20(3), 273–297.</p>
+<p>James, G., Witten, D., Hastie, T. y Tibshirani, R. (2023). <em>An Introduction to Statistical Learning with Applications in Python</em>. Springer.</p>
+<p>Street, W. N., Wolberg, W. H. y Mangasarian, O. L. (1993). Nuclear feature extraction for breast tumor diagnosis. <em>Proceedings of SPIE</em>, 1905, 861–870.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>SVM en scikit-learn: <a target="_blank" href="https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html">Documentación de SVC</a></li>
+<li>Guía de usuario de SVM: <a target="_blank" href="https://scikit-learn.org/stable/modules/svm.html">scikit-learn – Support Vector Machines</a></li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

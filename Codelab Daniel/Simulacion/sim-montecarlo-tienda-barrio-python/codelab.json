@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "sim-montecarlo-tienda-barrio-python",
+  "duration": 85,
+  "title": "Simulación Montecarlo en Python: ¿cuánto pan debe comprar la tienda de barrio?",
+  "summary": "Simulación Montecarlo en Python para decidir cuánto pan comprar en una tienda de barrio, con intervalos de confianza y comparación con el modelo del vendedor de periódicos",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "python",
+    "simulacion",
+    "montecarlo"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "sim-montecarlo-tienda-barrio-python"
+}

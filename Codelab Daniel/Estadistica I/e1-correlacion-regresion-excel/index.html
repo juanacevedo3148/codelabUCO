@@ -1,0 +1,314 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Correlación y regresión lineal en Excel: ¿qué tanto explica el estudio la nota?</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e1-correlacion-regresion-excel"
+                  title="Correlación y regresión lineal en Excel: ¿qué tanto explica el estudio la nota?"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Correlación y regresión lineal en Excel: ¿qué tanto explica el estudio la nota?</li>
+<li>⏱️ <strong>Duración:</strong> 90 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística I.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Haber hecho el codelab de estadística descriptiva. Tener Excel con el complemento <strong>Herramientas para análisis</strong> activado. Descargar <a href="recursos/Rendimiento%20academico%20-%20datos.xlsx">Rendimiento academico - datos.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de correlación y regresión!</strong></p>
+<p>Tenemos datos de 80 estudiantes: horas de estudio por semana, porcentaje de asistencia, horas diarias en redes sociales y nota final del curso. La pregunta es: ¿cuáles de estas variables se relacionan con la nota, qué tanto, y cómo podemos usarlas para pronosticarla?</p>
+<aside class="special"><p><strong>Nota:</strong> La correlación mide la fuerza de la relación <strong>lineal</strong> entre dos variables cuantitativas. La regresión va un paso más allá: encuentra la ecuación de la recta que mejor describe esa relación y permite hacer pronósticos.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Correlación no es causalidad. Que dos variables se muevan juntas no demuestra que una cause la otra: puede haber una tercera variable que influya en ambas.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Rendimiento%20academico%20-%20datos.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (Excel): Rendimiento academico - datos.xlsx</paper-button></a></p>
+
+<p><a href="recursos/Rendimiento%20academico%20-%20datos.csv" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (CSV): Rendimiento academico - datos.csv</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Construir e interpretar diagramas de dispersión.</li>
+<li>Calcular la covarianza y el coeficiente de correlación de Pearson.</li>
+<li>Ajustar e interpretar un modelo de regresión lineal simple y uno múltiple.</li>
+<li>Evaluar un modelo con el coeficiente de determinación y el análisis de residuos.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="15">
+        <h2 is-upgraded>Covarianza y correlación</h2>
+<p>La <strong>covarianza muestral</strong> indica si dos variables tienden a crecer juntas (positiva) o en sentido contrario (negativa):</p>
+<p>$$s_{xy} = \frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})$$</p>
+<p>Su problema es que depende de las unidades. El <strong>coeficiente de correlación de Pearson</strong> la estandariza:</p>
+<p>$$r = \frac{s_{xy}}{s_x\, s_y}, \qquad -1 \le r \le 1$$</p>
+<table>
+<thead>
+<tr>
+<th>Valor de $|r|$</th>
+<th>Interpretación habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,0 a 0,3</td>
+<td>Relación lineal débil</td>
+</tr>
+<tr>
+<td>0,3 a 0,7</td>
+<td>Relación lineal moderada</td>
+</tr>
+<tr>
+<td>0,7 a 1,0</td>
+<td>Relación lineal fuerte</td>
+</tr>
+</tbody>
+</table>
+<h2 is-upgraded>Regresión lineal simple</h2>
+<p>El modelo es $\hat{y} = b_0 + b_1 x$. Los coeficientes se obtienen por <strong>mínimos cuadrados</strong>, es decir, minimizando la suma de los residuos al cuadrado $\sum (y_i - \hat{y}_i)^2$:</p>
+<p>$$b_1 = \frac{s_{xy}}{s_x^2}, \qquad b_0 = \bar{y} - b_1\bar{x}$$</p>
+<p>El <strong>coeficiente de determinación</strong> $R^2$ es la proporción de la variación de $y$ que explica el modelo. En regresión simple, $R^2 = r^2$.</p>
+<aside class="special"><p><strong>Ejemplo:</strong> Si $\bar{x} = 9$ horas, $\bar{y} = 2{,}9$, $s_{xy} = 2{,}5$ y $s_x^2 = 27$, entonces $b_1 = 2{,}5/27 = 0{,}093$ y $b_0 = 2{,}9 - 0{,}093 \times 9 = 2{,}06$.</p>
+<p>La recta es $\hat{y} = 2{,}06 + 0{,}093x$: cada hora adicional de estudio semanal se asocia, en promedio, con 0,093 puntos más en la nota.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Con la recta del ejemplo, pronostica la nota de un estudiante que estudia 12 horas semanales. ¿Tendría sentido usar la recta para pronosticar la nota de alguien que estudia 60 horas a la semana?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Diagramas de dispersión" duration="10">
+        <ol>
+<li>Abre <a href="recursos/Rendimiento%20academico%20-%20datos.xlsx">Rendimiento academico - datos.xlsx</a>.</li>
+<li>Selecciona las columnas <strong>Horas de estudio semanales</strong> y <strong>Nota final</strong> (con Ctrl puedes seleccionar columnas que no están juntas).</li>
+<li>Ve a <strong>Insertar &gt; Gráfico de dispersión</strong>.</li>
+<li>Agrega títulos a los ejes y al gráfico.</li>
+<li>Repite con <strong>Asistencia (%)</strong> y <strong>Horas diarias en redes sociales</strong>.</li>
+</ol>
+<p><img alt="Diagramas de dispersión de las tres variables contra la nota" src="img/11a0ea5712f83425.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Las horas de estudio y la asistencia muestran una tendencia creciente con la nota. Las horas en redes sociales muestran una tendencia decreciente. La nube de las horas de estudio es la más "alargada", así que esperamos que sea la relación más fuerte.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Covarianza y correlación" duration="10">
+        <p>En una hoja nueva calcula:</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula en Excel (español)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covarianza (estudio, nota)</td>
+<td><code>=COVARIANZA.M(Datos[Horas de estudio semanales];Datos[Nota final])</code></td>
+</tr>
+<tr>
+<td>r (estudio, nota)</td>
+<td><code>=COEF.DE.CORREL(Datos[Horas de estudio semanales];Datos[Nota final])</code></td>
+</tr>
+<tr>
+<td>r (asistencia, nota)</td>
+<td><code>=COEF.DE.CORREL(Datos[Asistencia (%)];Datos[Nota final])</code></td>
+</tr>
+<tr>
+<td>r (redes, nota)</td>
+<td><code>=COEF.DE.CORREL(Datos[Horas diarias en redes sociales];Datos[Nota final])</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Punto de control:</strong> Debes obtener r = 0,606 para horas de estudio, r = 0,335 para asistencia y r = −0,357 para horas en redes sociales.</p></aside>
+<p>También puedes obtener toda la <strong>matriz de correlación</strong> de una vez: <strong>Datos &gt; Análisis de datos &gt; Coeficiente de correlación</strong>, y como rango de entrada selecciona las columnas B a E con sus títulos (marca <strong>Rótulos en la primera fila</strong>).</p>
+<aside class="warning"><p><strong>Advertencia:</strong> Si no ves el botón <strong>Análisis de datos</strong>, activa el complemento: <strong>Archivo > Opciones > Complementos > Administrar: Complementos de Excel > Ir</strong> y marca <strong>Herramientas para análisis</strong>.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Regresión lineal simple" duration="15">
+        <h2 is-upgraded>Con funciones</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula en Excel (español)</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pendiente $b_1$</td>
+<td><code>=PENDIENTE(Datos[Nota final];Datos[Horas de estudio semanales])</code></td>
+<td>0,0914</td>
+</tr>
+<tr>
+<td>Intercepto $b_0$</td>
+<td><code>=INTERSECCION.EJE(Datos[Nota final];Datos[Horas de estudio semanales])</code></td>
+<td>2,0992</td>
+</tr>
+<tr>
+<td>$R^2$</td>
+<td><code>=COEFICIENTE.R2(Datos[Nota final];Datos[Horas de estudio semanales])</code></td>
+<td>0,3671</td>
+</tr>
+<tr>
+<td>Error estándar</td>
+<td><code>=ERROR.TIPICO.XY(Datos[Nota final];Datos[Horas de estudio semanales])</code></td>
+<td>0,4532</td>
+</tr>
+</tbody>
+</table>
+<aside class="warning"><p><strong>Advertencia:</strong> En <code>PENDIENTE</code> e <code>INTERSECCION.EJE</code> el primer argumento es la variable <strong>dependiente</strong> (y) y el segundo la <strong>independiente</strong> (x). Si los inviertes, obtienes otra recta.</p></aside>
+<h2 is-upgraded>Con la línea de tendencia</h2>
+<p>En el diagrama de dispersión de estudio contra nota, haz clic derecho sobre los puntos y elige <strong>Agregar línea de tendencia &gt; Lineal</strong>. Marca <strong>Presentar ecuación en el gráfico</strong> y <strong>Presentar el valor R cuadrado</strong>.</p>
+<p><img alt="Recta de regresión de la nota sobre las horas de estudio" src="img/27377108c6b15247.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> $\hat{y} = 2{,}099 + 0{,}0914x$. Por cada hora adicional de estudio semanal la nota aumenta en promedio 0,09 puntos. El modelo explica el 36,7 % de la variación de la nota: el estudio importa, pero no lo explica todo.</p>
+<p>Para un estudiante que estudia 10 horas semanales, el pronóstico es $2{,}099 + 0{,}0914 \times 10 = 3{,}01$.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> No interpretes el intercepto como "la nota de quien no estudia nada": en los datos nadie estudia menos de 1 hora, así que $x = 0$ está fuera del rango observado. Pronosticar fuera del rango de los datos se llama <strong>extrapolar</strong> y es riesgoso.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Regresión lineal múltiple" duration="15">
+        <p>Ahora usemos las tres variables a la vez: $\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + b_3 x_3$.</p>
+<ol>
+<li>Ve a <strong>Datos &gt; Análisis de datos &gt; Regresión</strong>.</li>
+<li><strong>Rango Y de entrada:</strong> la columna <strong>Nota final</strong> con su título.</li>
+<li><strong>Rango X de entrada:</strong> las tres columnas de B a D con sus títulos (deben estar juntas).</li>
+<li>Marca <strong>Rótulos</strong> y <strong>Residuos</strong>, y elige <strong>En una hoja nueva</strong>.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> Debes obtener esta tabla de coeficientes.</p>
+
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Coeficiente</th>
+<th>Valor p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercepción</td>
+<td>−0,0484</td>
+<td>0,918</td>
+</tr>
+<tr>
+<td>Horas de estudio semanales</td>
+<td>0,0987</td>
+<td>&lt; 0,001</td>
+</tr>
+<tr>
+<td>Asistencia (%)</td>
+<td>0,0294</td>
+<td>&lt; 0,001</td>
+</tr>
+<tr>
+<td>Horas diarias en redes sociales</td>
+<td>−0,1085</td>
+<td>0,0007</td>
+</tr>
+</tbody>
+</table>
+<p>Además: $R^2 = 0{,}628$, $R^2$ ajustado $= 0{,}613$ y un estadístico F de 42,8 con valor p prácticamente 0.</p></aside>
+<h2 is-upgraded>Cómo leer la salida</h2>
+<ul>
+<li><strong>$R^2$ ajustado:</strong> pasa de 0,367 (solo estudio) a 0,613 (tres variables). Agregar asistencia y redes sociales mejora mucho el modelo. Se usa el ajustado porque el $R^2$ simple siempre sube al agregar variables, aunque no sirvan.</li>
+<li><strong>Coeficientes:</strong> cada uno es el cambio esperado en la nota cuando su variable aumenta en una unidad y las demás se mantienen fijas. Por ejemplo, una hora diaria más en redes sociales se asocia con 0,11 puntos menos.</li>
+<li><strong>Valor p:</strong> si es menor que 0,05, la variable aporta información al modelo. Las tres variables lo cumplen.</li>
+</ul>
+<aside class="warning"><p><strong>Ejercicio:</strong> Usa el modelo múltiple para pronosticar la nota de un estudiante que estudia 10 horas semanales, asiste al 90 % de las clases y pasa 2 horas diarias en redes. (Respuesta: 3,37.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Análisis de residuos" duration="10">
+        <p>Un residuo es la diferencia entre la nota real y la pronosticada: $e_i = y_i - \hat{y}_i$. Si el modelo es adecuado, los residuos deben verse como una nube sin patrón alrededor de cero.</p>
+<ol>
+<li>En la hoja de resultados, busca la tabla <strong>Análisis de los residuales</strong>.</li>
+<li>Crea un diagrama de dispersión con el <strong>Pronóstico</strong> en el eje X y los <strong>Residuos</strong> en el eje Y.</li>
+</ol>
+<p><img alt="Residuos contra valores pronosticados" src="img/bfc3a9ae92fba0fa.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Los residuos se reparten sin patrón alrededor de cero y con una dispersión parecida en todo el rango. No hay señales de que la relación sea curva ni de que la variabilidad cambie con el pronóstico.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Si los residuos forman una curva, la relación no es lineal. Si forman un "embudo", la variabilidad no es constante. En esos casos el modelo lineal no es el adecuado.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>Calcula la correlación entre las horas de estudio y la asistencia. ¿Es fuerte? ¿Por qué importa que las variables X no estén muy correlacionadas entre sí?</li>
+<li>Ajusta un modelo con solo asistencia y redes sociales. Compara su $R^2$ ajustado con el del modelo completo.</li>
+<li>Redacta un párrafo de recomendaciones para los estudiantes, con cuidado de no afirmar relaciones de causa y efecto.</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya puedes medir la relación entre variables cuantitativas y construir modelos de regresión para describirlas y hacer pronósticos.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Construir e interpretar diagramas de dispersión.</li>
+<li>Calcular la covarianza y la correlación de Pearson.</li>
+<li>Ajustar una regresión lineal simple con funciones y con la línea de tendencia.</li>
+<li>Ajustar una regresión múltiple con el complemento Análisis de datos e interpretar su salida.</li>
+<li>Revisar los supuestos del modelo con el análisis de residuos.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Intervalos de confianza y de predicción en regresión.</li>
+<li>Multicolinealidad y selección de variables.</li>
+<li>Regresión con variables cualitativas (variables ficticias).</li>
+<li>Regresión no lineal y transformaciones (logaritmos).</li>
+<li>Regresión logística, para variables de respuesta binarias.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Montgomery, D. C., Peck, E. A. y Vining, G. G. (2012). <em>Introduction to Linear Regression Analysis</em> (5.ª ed.). Wiley.</p>
+<p>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Regresión con Excel: <a target="_blank" href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica-empresarial/pages/13-7-como-utilizar-microsoft-excel-r-para-el-analisis-de-regresion">OpenStax – Cómo utilizar Microsoft Excel para el análisis de regresión</a></li>
+<li>Herramientas para análisis: <a target="_blank" href="https://support.microsoft.com/excel/use-the-analysis-toolpak-to-perform-complex-data-analysis">Soporte de Microsoft – Analysis ToolPak</a></li>
+<li>Datos del codelab: <a href="recursos/Rendimiento%20academico%20-%20datos.xlsx">Rendimiento academico - datos.xlsx</a> (datos simulados con fines didácticos).</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

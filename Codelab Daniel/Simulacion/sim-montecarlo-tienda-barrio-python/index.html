@@ -1,0 +1,241 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Simulación Montecarlo en Python: ¿cuánto pan debe comprar la tienda de barrio?</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="sim-montecarlo-tienda-barrio-python"
+                  title="Simulación Montecarlo en Python: ¿cuánto pan debe comprar la tienda de barrio?"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Simulación Montecarlo en Python: ¿cuánto pan debe comprar la tienda de barrio?</li>
+<li>⏱️ <strong>Duración:</strong> 85 minutos.</li>
+<li>📚 <strong>Curso:</strong> Simulación.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Generación de variables aleatorias (transformada inversa y distribuciones discretas), el caso de la tienda de barrio visto en clase y Python básico con NumPy. Google Colab o Python con NumPy y Matplotlib.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de simulación Montecarlo!</strong></p>
+<p>Retomamos la tienda de barrio de la clase: los clientes llegan cada 6 a 14 minutos (uniforme) y cada uno compra entre 0 y 6 panes con probabilidades conocidas. Ahora el tendero tiene que tomar una decisión todas las mañanas: <strong>cuántos panes comprar a la panadería</strong>. Si compra pocos, pierde ventas; si compra muchos, le sobra pan que solo puede rematar barato al final del día. Vamos a usar la simulación para encontrar la mejor cantidad y medir qué tan seguros estamos.</p>
+<aside class="special"><p><strong>Nota:</strong> El método Montecarlo estima una cantidad (aquí, la utilidad esperada) repitiendo un experimento aleatorio muchas veces y promediando los resultados. Por la ley de los grandes números, el promedio se acerca al valor esperado a medida que aumentan las repeticiones.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Un resultado de simulación sin intervalo de confianza está incompleto. Dos corridas con semillas distintas dan números distintos, y hay que saber si una diferencia entre dos políticas es real o es ruido de la simulación.</p></aside>
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Simular un día de operación combinando una variable continua y una discreta.</li>
+<li>Estimar la distribución de la demanda diaria con miles de réplicas.</li>
+<li>Evaluar varias políticas de compra con números aleatorios comunes.</li>
+<li>Construir intervalos de confianza y calcular cuántas réplicas hacen falta.</li>
+<li>Validar la simulación con un modelo analítico (el vendedor de periódicos).</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="El problema" duration="10">
+        <table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horario de la tienda</td>
+<td>12 horas (720 minutos)</td>
+</tr>
+<tr>
+<td>Tiempo entre llegadas de clientes</td>
+<td>Uniforme entre 6 y 14 minutos</td>
+</tr>
+<tr>
+<td>Panes por cliente</td>
+<td>0, 1, 2, 3, 4, 5 o 6 con probabilidades 0,03; 0,10; 0,26; 0,31; 0,18; 0,07; 0,05</td>
+</tr>
+<tr>
+<td>Costo de compra</td>
+<td>600 pesos por pan</td>
+</tr>
+<tr>
+<td>Precio de venta</td>
+<td>1000 pesos por pan</td>
+</tr>
+<tr>
+<td>Precio de remate del pan sobrante</td>
+<td>200 pesos por pan</td>
+</tr>
+</tbody>
+</table>
+<p>Si el tendero compra $Q$ panes y la demanda del día es $D$, la utilidad es:</p>
+<p>$$U(Q, D) = 1000\,\min(Q, D) + 200\,\max(Q - D, 0) - 600\,Q$$</p>
+<aside class="special"><p><strong>Ejemplo:</strong> Si compra $Q = 200$ y llegan clientes que piden $D = 215$ panes, vende 200 y pierde 15 ventas: $U = 1000(200) - 600(200) = 80\,000$.</p>
+<p>Si en cambio $D = 190$, vende 190 y remata 10: $U = 1000(190) + 200(10) - 600(200) = 72\,000$.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Calcula a mano la demanda esperada de un día. Pista: primero calcula los panes esperados por cliente, $\sum k\,p_k$, y luego cuántos clientes llegan en promedio en 720 minutos si llega uno cada 10 minutos en promedio.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Simular un día" duration="10">
+        <pre><code class="language-Python">import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)      # semilla: resultados reproducibles
+JORNADA = 12 * 60
+T_MIN, T_MAX = 6, 14
+PANES = np.arange(7)
+PROBS = [0.03, 0.10, 0.26, 0.31, 0.18, 0.07, 0.05]
+COSTO, PRECIO, REMATE = 600, 1000, 200
+
+def demanda_dia(rng):
+    t, panes = 0.0, 0
+    while True:
+        t += rng.uniform(T_MIN, T_MAX)          # llega el siguiente cliente
+        if t &gt; JORNADA:                         # ya cerró la tienda
+            return panes
+        panes += rng.choice(PANES, p=PROBS)     # cuántos panes pide
+
+print(&quot;Demanda de un día:&quot;, demanda_dia(rng))
+</code></pre>
+<aside class="special"><p><strong>Nota:</strong> <code>rng.choice(PANES, p=PROBS)</code> hace internamente lo mismo que la cadena de <code>if r &lt; P_acumulada</code> que programamos en clase: genera un uniforme y busca en qué intervalo de la probabilidad acumulada cae.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Usa siempre un generador con semilla (<code>np.random.default_rng(semilla)</code>). Sin semilla, cada ejecución da resultados distintos y no podrás reproducir ni depurar tu simulación.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="La distribución de la demanda" duration="10">
+        <pre><code class="language-Python">N = 10_000
+D = np.array([demanda_dia(rng) for _ in range(N)])
+print(f&quot;Media {D.mean():.1f}  DE {D.std(ddof=1):.1f}  mediana {np.median(D):.0f}&quot;)
+print(f&quot;P5 {np.percentile(D, 5):.0f}  P95 {np.percentile(D, 95):.0f}&quot;)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> Media de 208,9 panes, desviación estándar de 12,8, mediana de 209. En el 90 % de los días la demanda está entre 188 y 230 panes.</p></aside>
+<p><img alt="Histograma de la demanda diaria simulada" src="img/440a3a9a3247eec1.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> La demanda diaria tiene forma de campana aunque cada cliente compre una cantidad discreta y muy variable. Es el teorema del límite central otra vez: la demanda del día es la suma de lo que compran unos 72 clientes.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Evaluar políticas de compra" duration="15">
+        <pre><code class="language-Python">def utilidad(Q, d):
+    vendidos = np.minimum(Q, d)
+    sobrantes = Q - vendidos
+    return PRECIO * vendidos + REMATE * sobrantes - COSTO * Q
+
+for Q in range(190, 231, 5):
+    u = utilidad(Q, D)
+    media, ee = u.mean(), u.std(ddof=1) / np.sqrt(N)
+    print(f&quot;Q={Q}: {media:,.0f}  IC95 [{media - 1.96*ee:,.0f}; {media + 1.96*ee:,.0f}]&quot;
+          f&quot;  P(faltante) {np.mean(D &gt; Q):.2f}&quot;)
+</code></pre>
+<aside class="special"><p><strong>Números aleatorios comunes:</strong> todas las políticas se evalúan con los <strong>mismos</strong> 10 000 días simulados (el arreglo <code>D</code>). Así, las diferencias de utilidad se deben a la política y no a que a una le tocaron días con más clientes. Esta técnica reduce mucho la variabilidad al comparar alternativas.</p></aside>
+<p><img alt="Utilidad esperada según la cantidad comprada" src="img/ad58b510b2ebebba.png" /></p>
+<aside class="special"><p><strong>Punto de control:</strong> La utilidad máxima se alcanza alrededor de $Q = 209$ panes, con una utilidad media de unos 79 469 pesos por día (IC 95 %: ± 117 pesos). Entre 207 y 211 panes las utilidades son prácticamente iguales: la curva es muy plana cerca del óptimo.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Con $Q = 209$ la probabilidad de quedarse sin pan es de cerca del 50 %. ¿Te parece una buena política para la reputación de la tienda? ¿Cuánta utilidad se sacrifica si el tendero exige que la probabilidad de faltante sea a lo sumo del 10 %?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Precisión de la simulación" duration="10">
+        <p>El error estándar del estimador es $s/\sqrt{n}$. Para lograr un margen de error $E$ con 95 % de confianza se necesitan:</p>
+<p>$$n = \left(\frac{1{,}96\,s}{E}\right)^2$$</p>
+<pre><code class="language-Python">u = utilidad(209, D)
+s = u.std(ddof=1)
+E = 200      # pesos
+print(&quot;DE de la utilidad:&quot;, round(s), &quot; días necesarios:&quot;, int(np.ceil((1.96 * s / E) ** 2)))
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> La desviación estándar de la utilidad diaria es de unos 6000 pesos, así que para un margen de error de 200 pesos hacen falta cerca de 3700 días simulados. Con 10 000 días estamos por encima de ese requisito.</p></aside>
+<p><img alt="Convergencia de la utilidad media" src="img/3457b76fa0e7d140.png" /></p>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Validar con el vendedor de periódicos" duration="10">
+        <p>Este problema tiene una solución analítica conocida, el <strong>modelo del vendedor de periódicos</strong> (<em>newsvendor</em>). Con $c_u$ = costo de quedarse corto (ganancia perdida por pan no vendido) y $c_o$ = costo de pasarse (pérdida por pan sobrante):</p>
+<p>$$c_u = 1000 - 600 = 400, \qquad c_o = 600 - 200 = 400$$</p>
+<p>La cantidad óptima es el percentil de la demanda dado por la <strong>razón crítica</strong>:</p>
+<p>$$P(D \le Q^*) = \frac{c_u}{c_u + c_o} = \frac{400}{800} = 0{,}5$$</p>
+<pre><code class="language-Python">cu, co = PRECIO - COSTO, COSTO - REMATE
+print(&quot;Q* =&quot;, np.percentile(D, 100 * cu / (cu + co)))   # 209
+</code></pre>
+<aside class="special"><p><strong>Validación:</strong> la teoría dice que $Q^*$ es la mediana de la demanda, 209 panes, y la búsqueda por simulación encontró el mismo valor. Comparar con un caso que tiene solución conocida es una forma de <strong>validar</strong> que el modelo de simulación está bien construido.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Si el pan sobrante no se puede rematar ($REMATE = 0$), recalcula la razón crítica y $Q^*$. Verifica con la simulación. (Respuesta: razón 0,4 y $Q^* \approx 206$ panes.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="10">
+        <ol>
+<li>Los sábados los clientes llegan cada 4 a 10 minutos. Simula la demanda del sábado y encuentra su $Q^*$.</li>
+<li>La panadería ofrece un descuento: si el tendero compra 240 panes o más, cada pan le cuesta 550 pesos. Modifica la función de utilidad y decide si le conviene aceptar.</li>
+<li>Reescribe <code>demanda_dia</code> sin el ciclo <code>while</code>, generando de una vez los tiempos entre llegadas con <code>rng.uniform(6, 14, 120).cumsum()</code>. Compara el tiempo de ejecución.</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Usaste la simulación Montecarlo para tomar una decisión real con incertidumbre, mediste la precisión de tus estimaciones y validaste el modelo con la teoría.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Simular un sistema que combina variables continuas y discretas.</li>
+<li>Estimar distribuciones y valores esperados con muchas réplicas.</li>
+<li>Comparar políticas con números aleatorios comunes.</li>
+<li>Construir intervalos de confianza y calcular el número de réplicas necesarias.</li>
+<li>Validar una simulación contra un modelo analítico.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Técnicas de reducción de varianza: variables antitéticas y variables de control.</li>
+<li>Simulación de inventarios de varios periodos con revisión periódica (s, S).</li>
+<li>Optimización vía simulación.</li>
+<li>Análisis de riesgo: valor en riesgo de la utilidad diaria.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Law, A. M. (2015). <em>Simulation Modeling and Analysis</em> (5.ª ed.). McGraw-Hill.</p>
+<p>Ross, S. M. (2013). <em>Simulation</em> (5.ª ed.). Academic Press.</p>
+<p>Nahmias, S. y Olsen, T. L. (2015). <em>Production and Operations Analysis</em> (7.ª ed.). Waveland Press.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Generadores aleatorios en NumPy: <a target="_blank" href="https://numpy.org/doc/stable/reference/random/generator.html">NumPy – Random Generator</a></li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

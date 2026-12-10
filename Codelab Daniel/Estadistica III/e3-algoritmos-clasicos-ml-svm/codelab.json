@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e3-algoritmos-clasicos-ml-svm",
+  "duration": 100,
+  "title": "Algoritmos clásicos de machine learning y máquinas de vectores de soporte con scikit-learn",
+  "summary": "Algoritmos clásicos de clasificación con scikit-learn (k vecinos, Naive Bayes, árbol de decisión, regresión logística y SVM) y su comparación con validación cruzada",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "python",
+    "data-science",
+    "machine-learning"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e3-algoritmos-clasicos-ml-svm"
+}

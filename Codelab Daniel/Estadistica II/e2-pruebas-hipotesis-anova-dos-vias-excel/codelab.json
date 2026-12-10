@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e2-pruebas-hipotesis-anova-dos-vias-excel",
+  "duration": 90,
+  "title": "Pruebas de hipótesis y ANOVA de dos vías en Excel: ¿qué método y qué turno ensamblan más rápido?",
+  "summary": "Pruebas de hipótesis para dos medias y análisis de varianza de dos factores con interacción en Excel",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "estadistica",
+    "diseno-de-experimentos"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e2-pruebas-hipotesis-anova-dos-vias-excel"
+}

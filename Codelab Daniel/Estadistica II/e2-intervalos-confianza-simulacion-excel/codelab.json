@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "e2-intervalos-confianza-simulacion-excel",
+  "duration": 80,
+  "title": "Intervalos de confianza en Excel: qué significa realmente el 95 %",
+  "summary": "Estimación puntual e intervalos de confianza para la media y la proporción, y su significado comprobado por simulación en Excel",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "estadistica",
+    "inferencia"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "e2-intervalos-confianza-simulacion-excel"
+}

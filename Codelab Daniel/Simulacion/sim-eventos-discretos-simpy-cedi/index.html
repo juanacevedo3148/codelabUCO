@@ -1,0 +1,259 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Simulación de eventos discretos con SimPy: ¿cuántos muelles necesita el centro logístico?</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="sim-eventos-discretos-simpy-cedi"
+                  title="Simulación de eventos discretos con SimPy: ¿cuántos muelles necesita el centro logístico?"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Simulación de eventos discretos con SimPy: ¿cuántos muelles necesita el centro logístico?</li>
+<li>⏱️ <strong>Duración:</strong> 90 minutos.</li>
+<li>📚 <strong>Curso:</strong> Simulación.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Teoría de colas (modelo M/M/c), generación de variables aleatorias y Python con NumPy. Haber visto en clase la simulación del centro logístico con lista de eventos. Google Colab o Python con la librería <code>simpy</code> (<code>pip install simpy</code>).</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de simulación de eventos discretos!</strong></p>
+<p>En clase simulamos el centro logístico programando a mano la lista de eventos con <code>heapq</code>. Funciona, pero cada nuevo detalle (prioridades, turnos, fallas) complica mucho el código. <strong>SimPy</strong> es una librería de Python que se encarga de la lista de eventos por nosotros: solo describimos qué hace cada camión. Vamos a usarla para decidir cuántos muelles de descarga debe operar el centro.</p>
+<aside class="special"><p><strong>Nota:</strong> En la simulación de eventos discretos el reloj no avanza minuto a minuto: salta de un evento al siguiente (una llegada, el fin de una descarga). Por eso puede simular meses de operación en segundos.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Un modelo de simulación que no se ha validado puede dar resultados muy precisos y completamente equivocados. Antes de usarlo para decidir, lo compararemos con un caso que tiene solución teórica conocida.</p></aside>
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Modelar un sistema de colas con procesos y recursos de SimPy.</li>
+<li>Validar un modelo de simulación con la fórmula de Erlang C del modelo M/M/c.</li>
+<li>Manejar el periodo de calentamiento y las réplicas independientes.</li>
+<li>Comparar alternativas con intervalos de confianza y números aleatorios comunes.</li>
+<li>Tomar una decisión de capacidad con un análisis de costos.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="El sistema y la teoría" duration="15">
+        <h2 is-upgraded>El centro logístico</h2>
+<ul>
+<li>Los camiones llegan en promedio cada <strong>20 minutos</strong>, con tiempos entre llegadas exponenciales (llegadas de Poisson).</li>
+<li>Hay <strong>3 muelles</strong> de descarga. Si todos están ocupados, el camión hace fila.</li>
+<li>La descarga tarda entre <strong>30 y 50 minutos</strong> (uniforme), con un promedio de 40.</li>
+</ul>
+<h2 is-upgraded>El modelo M/M/c</h2>
+<p>Si la descarga fuera exponencial (media $1/\mu$), el sistema sería un M/M/c, que tiene fórmulas exactas. Con $a = \lambda/\mu$ y $\rho = a/c &lt; 1$:</p>
+<p>$$P(\text{esperar}) = \frac{\dfrac{a^c}{c!}\,\dfrac{1}{1-\rho}}{\displaystyle\sum_{k=0}^{c-1}\frac{a^k}{k!} + \frac{a^c}{c!}\,\frac{1}{1-\rho}} \qquad \text{(fórmula de Erlang C)}$$</p>
+<p>$$W_q = \frac{P(\text{esperar})}{c\mu - \lambda}$$</p>
+<aside class="special"><p><strong>Ejemplo:</strong> Con $\lambda = 1/20$ por minuto, $\mu = 1/40$ por minuto y $c = 3$: $a = 2$ y $\rho = 2/3$.</p>
+<p>$\sum_{k=0}^{2} \frac{2^k}{k!} = 1 + 2 + 2 = 5$ y $\frac{2^3}{3!}\cdot\frac{1}{1/3} = 4$, así que $P(\text{esperar}) = \frac{4}{5 + 4} = 0{,}444$.</p>
+<p>$W_q = \frac{0{,}444}{3/40 - 1/20} = \frac{0{,}444}{0{,}025} = 17{,}78$ minutos.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Calcula $\rho$ con 2 muelles. ¿Qué pasa con la fila si $\rho \ge 1$?</p></aside>
+<pre><code class="language-Python">import math
+import numpy as np
+import simpy
+
+def erlang_c(lam, mu, c):
+    a = lam / mu
+    rho = a / c
+    suma = sum(a**k / math.factorial(k) for k in range(c))
+    pc = (a**c / math.factorial(c)) / (1 - rho)
+    p_espera = pc / (suma + pc)
+    return rho, p_espera, p_espera / (c * mu - lam)
+
+print(erlang_c(1/20, 1/40, 3))     # (0.667, 0.444, 17.78)
+</code></pre>
+      </google-codelab-step>
+    
+      <google-codelab-step label="El modelo en SimPy" duration="15">
+        <p>SimPy tiene tres piezas: el <strong>entorno</strong> (<code>Environment</code>, que lleva el reloj), los <strong>procesos</strong> (funciones con <code>yield</code> que describen lo que hace cada entidad) y los <strong>recursos</strong> (<code>Resource</code>, aquí los muelles).</p>
+<pre><code class="language-Python">def camion(env, nombre, muelles, servicio, esperas, calentamiento):
+    llegada = env.now
+    with muelles.request() as turno:
+        yield turno                                # espera hasta que haya un muelle libre
+        if llegada &gt;= calentamiento:
+            esperas.append(env.now - llegada)      # registra la espera en fila
+        yield env.timeout(servicio())              # ocupa el muelle mientras descarga
+
+def generador(env, muelles, rng, media_llegada, servicio, esperas, calentamiento):
+    i = 0
+    while True:
+        yield env.timeout(rng.exponential(media_llegada))   # siguiente llegada
+        i += 1
+        env.process(camion(env, i, muelles, servicio, esperas, calentamiento))
+
+def correr(c, servicio_fn, horizonte, calentamiento, semilla, media_llegada=20):
+    rng = np.random.default_rng(semilla)
+    env = simpy.Environment()
+    muelles = simpy.Resource(env, capacity=c)
+    esperas = []
+    env.process(generador(env, muelles, rng, media_llegada,
+                          lambda: servicio_fn(rng), esperas, calentamiento))
+    env.run(until=horizonte)
+    return np.mean(esperas), len(esperas)
+</code></pre>
+<aside class="special"><p><strong>Nota:</strong> Compara este código con el de la clase. No hay lista de eventos ni contador de muelles libres: <code>muelles.request()</code> se encarga de la fila y <code>with</code> libera el muelle automáticamente cuando el camión termina.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> El sistema empieza vacío, y eso no es representativo de la operación normal. Los camiones que llegan al principio esperan menos de lo habitual. Por eso descartamos las esperas de los primeros minutos (el <strong>periodo de calentamiento</strong>) cuando queremos medir el comportamiento de largo plazo.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Validar el modelo" duration="15">
+        <p>Corremos el modelo con descargas <strong>exponenciales</strong> de media 40 minutos, para poder compararlo con la fórmula. Hacemos 20 réplicas independientes (semillas distintas) de 200 000 minutos cada una, con 10 000 minutos de calentamiento.</p>
+<pre><code class="language-Python">exp_serv = lambda rng: rng.exponential(40)
+W = np.array([correr(3, exp_serv, 200_000, 10_000, s)[0] for s in range(20)])
+ee = W.std(ddof=1) / np.sqrt(len(W))
+t = 2.093                                    # t de Student con 19 grados de libertad
+print(f&quot;Wq simulado = {W.mean():.2f}  IC95 [{W.mean()-t*ee:.2f}; {W.mean()+t*ee:.2f}]&quot;)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong> La simulación da $W_q = 17{,}27$ minutos, con un intervalo de confianza del 95 % de [16,60; 17,95]. El valor teórico de 17,78 está dentro del intervalo: el modelo reproduce la teoría, así que está validado.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> No construyas el intervalo con las esperas de todos los camiones de una misma corrida como si fueran independientes: el camión que llega detrás de uno que esperó mucho también tiende a esperar mucho. Las réplicas con semillas distintas sí son independientes, y por eso el intervalo se calcula con el promedio de cada réplica.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="El caso real: descarga uniforme" duration="10">
+        <p>Ahora usamos la distribución real de la descarga, uniforme entre 30 y 50 minutos, y probamos con 2, 3 y 4 muelles:</p>
+<pre><code class="language-Python">uni_serv = lambda rng: rng.uniform(30, 50)
+for c in [2, 3, 4]:
+    W = np.array([correr(c, uni_serv, 200_000, 10_000, s)[0] for s in range(20)])
+    ee = W.std(ddof=1) / np.sqrt(len(W))
+    print(f&quot;{c} muelles: Wq = {W.mean():.2f}  IC95 ±{2.093*ee:.2f}&quot;)
+</code></pre>
+<aside class="special"><p><strong>Punto de control:</strong></p>
+
+<table>
+<thead>
+<tr>
+<th>Muelles</th>
+<th>$W_q$ (minutos)</th>
+<th>IC 95 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>más de 1000, y crece con el horizonte</td>
+<td>inestable</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9,57</td>
+<td>[9,24; 9,91]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2,01</td>
+<td>[1,96; 2,06]</td>
+</tr>
+</tbody>
+</table></aside>
+<p><img alt="Espera media según el número de muelles" src="img/1f90afa824ff6da7.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Con 3 muelles la espera real (9,6 minutos) es casi la mitad de la del modelo M/M/3 (17,8), aunque la descarga promedio es la misma. La razón es la variabilidad: la descarga uniforme varía mucho menos que la exponencial. Usar la fórmula M/M/c habría sobreestimado la espera. Con 2 muelles el sistema es inestable ($\rho = 1$): la fila crece sin límite.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Decidir con costos" duration="15">
+        <p>El centro opera turnos de 8 horas que empiezan sin camiones (una simulación con <strong>horizonte finito</strong>, como en clase). Cada hora que un camión espera cuesta 60 000 pesos (conductor y vehículo parados) y cada muelle cuesta 350 000 pesos por turno (operario y montacargas).</p>
+<pre><code class="language-Python">def turno(c, semilla):
+    rng = np.random.default_rng(semilla)
+    env = simpy.Environment()
+    muelles = simpy.Resource(env, capacity=c)
+    esperas = []
+    env.process(generador(env, muelles, rng, 20, lambda: uni_serv(rng), esperas, 0))
+    env.run(until=480)
+    return sum(esperas) / 60                       # horas de espera en el turno
+
+COSTO_ESPERA, COSTO_MUELLE = 60_000, 350_000
+d = np.array([(COSTO_MUELLE*4 + COSTO_ESPERA*turno(4, s)) -
+              (COSTO_MUELLE*3 + COSTO_ESPERA*turno(3, s)) for s in range(30)])
+ee = d.std(ddof=1) / np.sqrt(30)
+print(f&quot;Costo(4) - Costo(3) = {d.mean():,.0f}  IC95 ±{2.045*ee:,.0f}&quot;)
+</code></pre>
+<p><img alt="Fila de camiones durante un turno con 3 y 4 muelles" src="img/1e28ced417e88491.png" /></p>
+<aside class="special"><p><strong>Punto de control:</strong> Con 3 muelles los camiones acumulan en promedio 2,48 horas de espera por turno, y con 4 muelles, 0,43 horas. El cuarto muelle cuesta en promedio 226 944 pesos más por turno (IC 95 %: entre 171 860 y 282 028 pesos). Como todo el intervalo es positivo, conviene operar con 3 muelles.</p></aside>
+
+<aside class="special"><p><strong>Números aleatorios comunes:</strong> cada par de corridas (3 y 4 muelles) usa la misma semilla, así que ambas ven los mismos camiones llegando a las mismas horas. La diferencia se debe solo al número de muelles, y el intervalo de la diferencia es mucho más estrecho que si las corridas fueran independientes.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> ¿Desde qué costo por hora de espera empieza a convenir el cuarto muelle? (Pista: el equilibrio está donde el ahorro en horas de espera, unas 2,05 horas por turno, iguala el costo del muelle. Respuesta: cerca de 170 000 pesos por hora.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="10">
+        <ol>
+<li>En la temporada de fin de año los camiones llegan cada 15 minutos en promedio. Repite el análisis de costos. ¿Siguen bastando 3 muelles?</li>
+<li>Agrega prioridades: los camiones refrigerados (20 % de las llegadas) pasan primero. Usa <code>simpy.PriorityResource</code> y mide la espera de cada tipo de camión.</li>
+<li>Agrega una restricción de horario: los camiones que no han empezado a descargar al final del turno se devuelven. ¿Cuántos se devuelven por turno con 3 muelles?</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Construiste un modelo de simulación de eventos discretos, lo validaste con la teoría y lo usaste para tomar una decisión de capacidad con intervalos de confianza.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Modelar entidades, recursos y procesos con SimPy.</li>
+<li>Validar un modelo de simulación con un modelo analítico (Erlang C).</li>
+<li>Distinguir entre simulaciones de estado estable (con calentamiento) y de horizonte finito.</li>
+<li>Construir intervalos de confianza con réplicas independientes.</li>
+<li>Comparar alternativas con números aleatorios comunes y un análisis de costos.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Método de lotes (<em>batch means</em>) para estimar intervalos con una sola corrida larga.</li>
+<li>Procedimiento de Welch para elegir el periodo de calentamiento.</li>
+<li>Modelos con prioridades, abandonos de la fila y fallas de los servidores.</li>
+<li>Animación de simulaciones y gemelos digitales de centros logísticos.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Banks, J., Carson, J. S., Nelson, B. L. y Nicol, D. M. (2010). <em>Discrete-Event System Simulation</em> (5.ª ed.). Pearson.</p>
+<p>Law, A. M. (2015). <em>Simulation Modeling and Analysis</em> (5.ª ed.). McGraw-Hill.</p>
+<p>Hillier, F. S. y Lieberman, G. J. (2021). <em>Introduction to Operations Research</em> (11.ª ed.). McGraw-Hill.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Documentación de SimPy: <a target="_blank" href="https://simpy.readthedocs.io/en/latest/">simpy.readthedocs.io</a></li>
+<li>Ejemplo de colas en SimPy: <a target="_blank" href="https://simpy.readthedocs.io/en/latest/examples/bank_renege.html">Bank Renege</a></li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

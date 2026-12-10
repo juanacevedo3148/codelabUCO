@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "sim-eventos-discretos-simpy-cedi",
+  "duration": 90,
+  "title": "Simulación de eventos discretos con SimPy: ¿cuántos muelles necesita el centro logístico?",
+  "summary": "Simulación de eventos discretos con SimPy de los muelles de descarga de un centro logístico, validada con el modelo M/M/c y usada para decidir cuántos muelles operar",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "python",
+    "simulacion",
+    "teoria-de-colas"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "sim-eventos-discretos-simpy-cedi"
+}

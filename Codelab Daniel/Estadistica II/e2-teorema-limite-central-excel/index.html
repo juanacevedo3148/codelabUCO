@@ -1,0 +1,292 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>El teorema del límite central en Excel: por qué la normal aparece en todas partes</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e2-teorema-limite-central-excel"
+                  title="El teorema del límite central en Excel: por qué la normal aparece en todas partes"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> El teorema del límite central en Excel: por qué la normal aparece en todas partes.</li>
+<li>⏱️ <strong>Duración:</strong> 70 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística II.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Variables aleatorias, distribución normal y media muestral. Excel 2016 o posterior. Descargar <a href="recursos/Teorema%20del%20limite%20central%20-%20plantilla.xlsx">Teorema del limite central - plantilla.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab del teorema del límite central!</strong></p>
+<p>En una oficina de atención al cliente, el tiempo de atención de cada persona sigue una distribución exponencial con media de 10 minutos: la mayoría de las atenciones son cortas, pero algunas son muy largas. Su distribución no se parece en nada a una campana. Sin embargo, si promediamos los tiempos de 30 clientes, ese promedio sí se comporta como una normal. ¿Por qué? Eso es lo que dice el teorema del límite central (TLC), y lo vamos a comprobar con una simulación.</p>
+<aside class="special"><p><strong>Nota:</strong> El TLC es la razón por la que podemos usar la distribución normal para construir intervalos de confianza y hacer pruebas de hipótesis sobre medias, aunque la población no sea normal.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> El TLC habla de la distribución de la <strong>media muestral</strong>, no de los datos. Los tiempos individuales siguen siendo exponenciales, por grande que sea la muestra.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Teorema%20del%20limite%20central%20-%20plantilla.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Plantilla (Excel): Teorema del limite central - plantilla.xlsx</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Explicar qué es la distribución muestral de la media.</li>
+<li>Enunciar el teorema del límite central y sus condiciones.</li>
+<li>Comprobar por simulación cómo cambian la forma y la dispersión de la media muestral con $n$.</li>
+<li>Usar el TLC para calcular probabilidades sobre promedios.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="10">
+        <h2 is-upgraded>Distribución muestral de la media</h2>
+<p>Si tomamos muchas muestras de tamaño $n$ y calculamos la media de cada una, esas medias forman una distribución. Si la población tiene media $\mu$ y desviación estándar $\sigma$:</p>
+<p>$$E(\bar{X}) = \mu, \qquad SE(\bar{X}) = \frac{\sigma}{\sqrt{n}}$$</p>
+<h2 is-upgraded>Teorema del límite central</h2>
+<p>Si $X_1, \ldots, X_n$ son independientes y provienen de una población con media $\mu$ y varianza $\sigma^2$ finita, entonces, cuando $n$ crece:</p>
+<p>$$Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \ \longrightarrow\ N(0, 1)$$</p>
+<p>Una regla práctica habitual es que $n \ge 30$ basta para la mayoría de poblaciones. Si la población ya es simétrica, basta con menos; si es muy asimétrica, puede hacer falta más.</p>
+<aside class="special"><p><strong>Ejemplo:</strong> Los tiempos de atención tienen $\mu = \sigma = 10$ minutos. Atendemos a 36 clientes. ¿Cuál es la probabilidad de que el tiempo promedio supere los 12 minutos?</p>
+<p>Por el TLC, $\bar{X} \approx N\left(10,\ \frac{10}{\sqrt{36}}\right) = N(10;\ 1{,}667)$.</p>
+<p>$z = \frac{12 - 10}{1{,}667} = 1{,}2$, así que $P(\bar{X} &gt; 12) = 1 - \Phi(1{,}2) = 0{,}115$.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Con los mismos datos, ¿cuál es la probabilidad de que <strong>un solo</strong> cliente tarde más de 12 minutos? Usa la distribución exponencial: $P(X &gt; 12) = e^{-12/10}$. Compara con el resultado anterior y explica la diferencia.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="La población" duration="5">
+        <p>Para generar un tiempo exponencial con media 10 usamos el <strong>método de la transformada inversa</strong>:</p>
+<p>$$X = -10\,\ln(1 - U), \qquad U \sim \text{Uniforme}(0, 1)$$</p>
+<p>En Excel: <code>=-10*LN(1-ALEATORIO())</code>.</p>
+<p><img alt="Distribución de la población: exponencial con media 10" src="img/27e31c7e479fccf3.png" /></p>
+<aside class="special"><p><strong>Nota:</strong> La exponencial tiene media y desviación estándar iguales ($\mu = \sigma = 10$) y una asimetría de 2: es una población muy alejada de la normal. Por eso es un buen caso para poner a prueba el TLC.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Simular 1000 muestras" duration="15">
+        <ol>
+<li>Abre <a href="recursos/Teorema%20del%20limite%20central%20-%20plantilla.xlsx">Teorema del limite central - plantilla.xlsx</a> y crea una hoja llamada <strong>Simulación</strong>.</li>
+<li>En A1 escribe <strong>Muestra</strong> y numera de 1 a 1000 en A2:A1001.</li>
+<li>En B2 escribe <code>=-10*LN(1-ALEATORIO())</code> y cópiala hasta AE2 (30 columnas) y luego hasta la fila 1001. Cada fila es una muestra de 30 clientes.</li>
+<li>En AF:AI calcula la media de cada fila con distintos tamaños de muestra:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Encabezado</th>
+<th>Fórmula en la fila 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF</td>
+<td>Media n = 1</td>
+<td><code>=PROMEDIO(B2:B2)</code></td>
+</tr>
+<tr>
+<td>AG</td>
+<td>Media n = 5</td>
+<td><code>=PROMEDIO(B2:F2)</code></td>
+</tr>
+<tr>
+<td>AH</td>
+<td>Media n = 10</td>
+<td><code>=PROMEDIO(B2:K2)</code></td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Media n = 30</td>
+<td><code>=PROMEDIO(B2:AE2)</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="5">
+<li>Copia las fórmulas hasta la fila 1001.</li>
+</ol>
+<aside class="warning"><p><strong>Advertencia:</strong> Son 30 000 números aleatorios: cada recálculo puede tardar un momento. Si tu computador se pone lento, ve a <strong>Fórmulas > Opciones para el cálculo > Manual</strong> y presiona F9 solo cuando quieras recalcular.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Analizar las medias" duration="15">
+        <p>Crea una hoja <strong>Resumen</strong> y calcula, para cada tamaño de muestra:</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>Media de las medias</th>
+<th>DE de las medias</th>
+<th>$\sigma/\sqrt{n}$ teórico</th>
+<th>Asimetría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>=PROMEDIO(Simulación!AF2:AF1001)</code></td>
+<td><code>=DESVEST.M(...)</code></td>
+<td><code>=10/RAIZ(1)</code></td>
+<td><code>=COEFICIENTE.ASIMETRIA(...)</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>...</td>
+<td>...</td>
+<td>4,472</td>
+<td>...</td>
+</tr>
+<tr>
+<td>10</td>
+<td>...</td>
+<td>...</td>
+<td>3,162</td>
+<td>...</td>
+</tr>
+<tr>
+<td>30</td>
+<td>...</td>
+<td>...</td>
+<td>1,826</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>Luego construye un <strong>histograma</strong> de cada columna de medias (<strong>Insertar &gt; Gráfico estadístico &gt; Histograma</strong>).</p>
+<p><img alt="Histogramas de 1000 medias muestrales para n = 1, 5, 10 y 30" src="img/33df009857c51a13.png" /></p>
+<aside class="special"><p><strong>Punto de control:</strong> En una corrida típica obtendrás valores como estos (los tuyos cambian con cada recálculo):</p>
+
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>Media de las medias</th>
+<th>DE de las medias</th>
+<th>$\sigma/\sqrt{n}$</th>
+<th>Asimetría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9,51</td>
+<td>9,26</td>
+<td>10,00</td>
+<td>1,84</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9,92</td>
+<td>4,59</td>
+<td>4,47</td>
+<td>0,82</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9,93</td>
+<td>3,13</td>
+<td>3,16</td>
+<td>0,57</td>
+</tr>
+<tr>
+<td>30</td>
+<td>9,98</td>
+<td>1,81</td>
+<td>1,83</td>
+<td>0,29</td>
+</tr>
+</tbody>
+</table></aside>
+
+<aside class="special"><p><strong>Interpretación:</strong> Se cumplen las tres predicciones de la teoría:</p>
+<p>1. La media de las medias se mantiene cerca de $\mu = 10$ para cualquier $n$.</p>
+<p>2. La dispersión de las medias baja como $\sigma/\sqrt{n}$.</p>
+<p>3. La forma pasa de muy asimétrica ($n = 1$) a casi simétrica y acampanada ($n = 30$): la asimetría baja de cerca de 2 a menos de 0,3.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Cuenta cuántas de las 1000 medias con $n = 30$ superan los 12 minutos con <code>=CONTAR.SI(Simulación!AI2:AI1001;">12")/1000</code>. Compara con la probabilidad teórica $1 - \Phi\left(\frac{12-10}{10/\sqrt{30}}\right) = 0{,}137$.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Un caso discreto: los dados" duration="10">
+        <p>El TLC no solo funciona con variables continuas. El resultado de un dado es uniforme discreto (cada cara tiene probabilidad 1/6), pero el promedio de varios dados se vuelve acampanado.</p>
+<ol>
+<li>En una hoja nueva genera 5000 filas con dos dados: <code>=ALEATORIO.ENTRE(1;6)</code> en A y B.</li>
+<li>En C calcula el promedio de los dos dados y haz un histograma.</li>
+<li>Repite con 5 dados y con 10 dados.</li>
+</ol>
+<p><img alt="Promedio de dos dados" src="img/86ce633d38881969.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Con un dado, todas las caras son igual de probables (distribución plana). Con dos dados, el promedio ya tiene forma de triángulo: el 3,5 es el valor más probable. Con 10 dados la forma es casi una campana.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>Cambia la población por una uniforme entre 0 y 20 (<code>=20*ALEATORIO()</code>). ¿Con qué $n$ las medias ya se ven normales? Compara con la exponencial y explica la diferencia.</li>
+<li>Una fábrica llena botellas con una media de 1000 ml y una desviación estándar de 15 ml (no sabemos si es normal). Si se revisa una caja de 40 botellas, ¿cuál es la probabilidad de que el promedio de la caja sea menor que 995 ml?</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Comprobaste con tus propios datos simulados el resultado más importante de la estadística inferencial.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Qué es la distribución muestral de la media y cuál es su error estándar.</li>
+<li>Qué dice el teorema del límite central y cuándo se puede aplicar.</li>
+<li>Cómo generar variables aleatorias exponenciales con la transformada inversa.</li>
+<li>Cómo usar el TLC para calcular probabilidades sobre promedios.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Ley de los grandes números.</li>
+<li>TLC para proporciones: aproximación normal a la binomial.</li>
+<li>Distribuciones muestrales de la varianza (chi-cuadrado) y del cociente de varianzas (F).</li>
+<li>Remuestreo bootstrap.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson.</p>
+<p>Ross, S. M. (2014). <em>Introduction to Probability and Statistics for Engineers and Scientists</em> (5.ª ed.). Academic Press.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Histogramas en Excel: <a target="_blank" href="https://support.microsoft.com/excel/use-the-analysis-toolpak-to-perform-complex-data-analysis">Soporte de Microsoft – Herramientas para análisis</a></li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

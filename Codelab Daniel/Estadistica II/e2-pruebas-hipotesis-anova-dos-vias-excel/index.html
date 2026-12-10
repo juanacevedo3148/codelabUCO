@@ -1,0 +1,334 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Pruebas de hipótesis y ANOVA de dos vías en Excel: ¿qué método y qué turno ensamblan más rápido?</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="e2-pruebas-hipotesis-anova-dos-vias-excel"
+                  title="Pruebas de hipótesis y ANOVA de dos vías en Excel: ¿qué método y qué turno ensamblan más rápido?"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Pruebas de hipótesis y ANOVA de dos vías en Excel.</li>
+<li>⏱️ <strong>Duración:</strong> 90 minutos.</li>
+<li>📚 <strong>Curso:</strong> Estadística II.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Pruebas de hipótesis (hipótesis nula y alternativa, valor p, nivel de significancia). Excel con el complemento <strong>Herramientas para análisis</strong> activado. Descargar <a href="recursos/Ensamble%20-%20datos.xlsx">Ensamble - datos.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de pruebas de hipótesis y ANOVA de dos vías!</strong></p>
+<p>Una planta ensambla un producto con tres métodos de trabajo distintos y en dos turnos. Para decidir qué método adoptar, el ingeniero de procesos diseñó un experimento: en cada combinación de método y turno se midió el tiempo de ensamble de 5 unidades (30 mediciones en total). Vamos a responder tres preguntas: ¿el turno influye en el tiempo?, ¿el método influye?, y ¿el efecto del método depende del turno?</p>
+<aside class="special"><p><strong>Nota:</strong> El ANOVA de dos vías estudia el efecto de dos factores a la vez y, además, su <strong>interacción</strong>. Hacer dos experimentos separados, uno para cada factor, no permitiría detectar si el mejor método cambia según el turno.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Un valor p pequeño indica que es poco probable observar diferencias tan grandes si la hipótesis nula fuera cierta. No indica que la diferencia sea grande o importante en la práctica: para eso hay que mirar las medias.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Ensamble%20-%20datos.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos (Excel): Ensamble - datos.xlsx</paper-button></a></p>
+
+<p><a href="recursos/Ensamble%20-%20datos%20largos.csv" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Datos en formato largo (CSV): Ensamble - datos largos.csv</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Plantear hipótesis y tomar decisiones con el valor p.</li>
+<li>Comparar dos medias con la prueba t, verificando antes la igualdad de varianzas con la prueba F.</li>
+<li>Organizar datos de un diseño factorial y ejecutar un ANOVA de dos factores con réplicas.</li>
+<li>Interpretar los efectos principales y la interacción con un gráfico de interacción.</li>
+<li>Revisar los supuestos del ANOVA.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="15">
+        <h2 is-upgraded>Prueba de hipótesis</h2>
+<ol>
+<li>Plantear $H_0$ (no hay efecto o diferencia) y $H_1$ (sí lo hay).</li>
+<li>Elegir el nivel de significancia $\alpha$ (usaremos 0,05).</li>
+<li>Calcular el estadístico de prueba y su valor p.</li>
+<li>Decidir: si $p &lt; \alpha$, se rechaza $H_0$.</li>
+</ol>
+<h2 is-upgraded>Prueba t para dos medias (varianzas iguales)</h2>
+<p>$$t = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}, \qquad s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$$</p>
+<h2 is-upgraded>ANOVA de dos factores con interacción</h2>
+<p>El modelo es:</p>
+<p>$$y_{ijk} = \mu + \tau_i + \beta_j + (\tau\beta)_{ij} + \varepsilon_{ijk}$$</p>
+<p>donde $\tau_i$ es el efecto del nivel $i$ del factor A (turno), $\beta_j$ el del nivel $j$ del factor B (método), $(\tau\beta)_{ij}$ la interacción y $\varepsilon_{ijk}$ el error aleatorio. Se prueban tres pares de hipótesis:</p>
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>$H_0$</th>
+<th>Estadístico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turno (A)</td>
+<td>Todos los $\tau_i = 0$</td>
+<td>$F_A = CM_A / CM_E$</td>
+</tr>
+<tr>
+<td>Método (B)</td>
+<td>Todos los $\beta_j = 0$</td>
+<td>$F_B = CM_B / CM_E$</td>
+</tr>
+<tr>
+<td>Interacción</td>
+<td>Todos los $(\tau\beta)_{ij} = 0$</td>
+<td>$F_{AB} = CM_{AB} / CM_E$</td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Ejemplo:</strong> Hay interacción cuando el efecto de un factor depende del nivel del otro. Si el método 3 fuera el más rápido en la mañana pero el más lento en la tarde, la pregunta "¿cuál es el mejor método?" no tendría una sola respuesta: dependería del turno.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> En este experimento, ¿cuántos grados de libertad tienen el turno, el método, la interacción y el error? (Pista: con $a$ niveles de A, $b$ de B y $n$ réplicas, son $a-1$, $b-1$, $(a-1)(b-1)$ y $ab(n-1)$.)</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Explorar los datos" duration="10">
+        <ol>
+<li>Abre <a href="recursos/Ensamble%20-%20datos.xlsx">Ensamble - datos.xlsx</a>. La hoja <strong>Datos</strong> está organizada como la pide el complemento de Excel: la columna A indica el turno, cada columna B a D es un método y cada turno ocupa 5 filas (las réplicas).</li>
+<li>Calcula la media de cada celda del diseño (turno × método) con <code>=PROMEDIO()</code>.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> Medias de tiempo de ensamble (minutos).</p>
+
+<table>
+<thead>
+<tr>
+<th>Turno</th>
+<th>Método 1</th>
+<th>Método 2</th>
+<th>Método 3</th>
+<th>Media del turno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mañana</td>
+<td>22,18</td>
+<td>19,68</td>
+<td>18,44</td>
+<td>20,10</td>
+</tr>
+<tr>
+<td>Tarde</td>
+<td>23,52</td>
+<td>21,68</td>
+<td>21,32</td>
+<td>22,17</td>
+</tr>
+<tr>
+<td>Media del método</td>
+<td>22,85</td>
+<td>20,68</td>
+<td>19,88</td>
+<td>21,14</td>
+</tr>
+</tbody>
+</table></aside>
+<p><img alt="Tiempo de ensamble por método y turno" src="img/ad6afc6edac6cefa.png" /></p>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Prueba t: ¿influye el turno?" duration="15">
+        <p>Primero comparamos los turnos ignorando el método: 15 mediciones de la mañana contra 15 de la tarde.</p>
+<p>$H_0: \mu_{\text{mañana}} = \mu_{\text{tarde}}$ contra $H_1: \mu_{\text{mañana}} \ne \mu_{\text{tarde}}$.</p>
+<h2 is-upgraded>Paso 1: ¿las varianzas son iguales?</h2>
+<ol>
+<li>En una hoja nueva copia en una columna los 15 tiempos de la mañana y en otra los 15 de la tarde.</li>
+<li>Ve a <strong>Datos &gt; Análisis de datos &gt; Prueba F para varianzas de dos muestras</strong>.</li>
+<li>Selecciona las dos columnas y usa $\alpha = 0{,}05$.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> $F = 4{,}429 / 1{,}892 = 2{,}34$, con valor p de una cola de 0,062 y valor crítico de 2,48. Como $p &gt; 0{,}05$, no hay evidencia de que las varianzas sean distintas: podemos usar la prueba t con varianzas iguales.</p></aside>
+<h2 is-upgraded>Paso 2: prueba t</h2>
+<ol>
+<li>Ve a <strong>Datos &gt; Análisis de datos &gt; Prueba t para dos muestras suponiendo varianzas iguales</strong>.</li>
+<li><strong>Diferencia hipotética entre las medias:</strong> 0. <strong>Alfa:</strong> 0,05.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> $t = -3{,}19$ con 28 grados de libertad; valor p de dos colas = 0,0035; valor crítico de dos colas = 2,048.</p>
+<p><strong>Decisión:</strong> como $p = 0{,}0035 &lt; 0{,}05$, se rechaza $H_0$. El turno de la tarde tarda en promedio unos 2,1 minutos más que el de la mañana.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Si la prueba F hubiera rechazado la igualdad de varianzas, habría que usar <strong>Prueba t para dos muestras suponiendo varianzas desiguales</strong> (prueba de Welch). Con estos datos ambas llevan a la misma conclusión (Welch: p = 0,0039).</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="ANOVA de dos factores" duration="15">
+        <p>La prueba t solo mira un factor. Ahora analizamos turno y método a la vez.</p>
+<ol>
+<li>Ve a <strong>Datos &gt; Análisis de datos &gt; Análisis de varianza de dos factores con varias muestras por grupo</strong>.</li>
+<li><strong>Rango de entrada:</strong> <code>A1:D11</code> (incluye los títulos).</li>
+<li><strong>Filas por muestra:</strong> 5.</li>
+<li><strong>Alfa:</strong> 0,05. Elige <strong>En una hoja nueva</strong>.</li>
+</ol>
+<aside class="warning"><p><strong>Advertencia:</strong> En la salida de Excel el factor de las filas se llama <strong>Muestra</strong> (aquí, el turno) y el de las columnas se llama <strong>Columnas</strong> (el método). La fila <strong>Dentro del grupo</strong> es el error.</p></aside>
+
+<aside class="special"><p><strong>Punto de control:</strong> Debes obtener esta tabla ANOVA.</p>
+
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>SC</th>
+<th>gl</th>
+<th>CM</th>
+<th>F</th>
+<th>Valor p</th>
+<th>F crítico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muestra (turno)</td>
+<td>32,24</td>
+<td>1</td>
+<td>32,24</td>
+<td>20,22</td>
+<td>&lt; 0,001</td>
+<td>4,26</td>
+</tr>
+<tr>
+<td>Columnas (método)</td>
+<td>47,23</td>
+<td>2</td>
+<td>23,62</td>
+<td>14,81</td>
+<td>&lt; 0,001</td>
+<td>3,40</td>
+</tr>
+<tr>
+<td>Interacción</td>
+<td>2,98</td>
+<td>2</td>
+<td>1,49</td>
+<td>0,94</td>
+<td>0,406</td>
+<td>3,40</td>
+</tr>
+<tr>
+<td>Dentro del grupo</td>
+<td>38,27</td>
+<td>24</td>
+<td>1,59</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>120,73</td>
+<td>29</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></aside>
+<h2 is-upgraded>Cómo leer la tabla</h2>
+<ol>
+<li><strong>Primero la interacción:</strong> $p = 0{,}406 &gt; 0{,}05$, así que no hay evidencia de interacción. El efecto del método es el mismo en los dos turnos, y podemos interpretar cada factor por separado.</li>
+<li><strong>Turno:</strong> $p &lt; 0{,}001$. El turno influye en el tiempo de ensamble.</li>
+<li><strong>Método:</strong> $p &lt; 0{,}001$. Al menos un método tiene un tiempo medio distinto de los demás.</li>
+</ol>
+<aside class="warning"><p><strong>Advertencia:</strong> Siempre se revisa la interacción antes que los efectos principales. Si la interacción fuera significativa, hablar del "mejor método en general" podría ser engañoso: habría que comparar los métodos dentro de cada turno.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Gráfico de interacción" duration="10">
+        <ol>
+<li>Con la tabla de medias por celda, selecciona las filas de la mañana y la tarde (sin la media general).</li>
+<li>Ve a <strong>Insertar &gt; Gráfico de líneas con marcadores</strong>. Pon los métodos en el eje horizontal y una línea por turno.</li>
+</ol>
+<p><img alt="Gráfico de interacción método × turno" src="img/3e5b23eeb682aadf.png" /></p>
+<aside class="special"><p><strong>Interpretación:</strong> Las dos líneas van más o menos paralelas: en ambos turnos el método 1 es el más lento y los métodos 2 y 3 son más rápidos. La línea de la tarde está por encima de la de la mañana en todos los métodos. Líneas paralelas significan que no hay interacción, lo que coincide con el valor p de 0,406.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> El ANOVA dice que hay diferencias entre métodos, pero no cuáles. Usa la prueba t para comparar el método 2 con el método 3 (10 datos de cada uno). ¿La diferencia es significativa? En Estadística III o en diseño de experimentos verás pruebas de comparaciones múltiples como la de Tukey, que corrigen el error de hacer muchas pruebas t.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Supuestos del ANOVA" duration="10">
+        <p>El ANOVA supone que los errores son independientes, se distribuyen normalmente y tienen la misma varianza en todos los grupos.</p>
+<ol>
+<li><strong>Residuos:</strong> en una hoja nueva calcula el residuo de cada dato: el dato menos la media de su celda (turno × método).</li>
+<li><strong>Normalidad:</strong> haz un histograma de los 30 residuos. Debe verse aproximadamente simétrico y centrado en cero.</li>
+<li><strong>Varianza constante:</strong> calcula la desviación estándar de cada una de las 6 celdas con <code>DESVEST.M</code> y grafica los residuos contra la media de su celda. La dispersión debe verse parecida en todos los grupos. Con solo 5 datos por celda las desviaciones estándar varían bastante por azar (aquí van de 0,53 a 1,85), así que conviene confirmar con una prueba formal.</li>
+</ol>
+<aside class="special"><p><strong>Resultado:</strong> Con estos datos los residuos son compatibles con la normalidad (prueba de Shapiro-Wilk, p = 0,71) y las varianzas de las celdas son homogéneas (prueba de Levene, p = 0,53). Estas dos pruebas no están en Excel; las verás en Python en Estadística III.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>Redacta una recomendación de una página para la gerencia: qué método adoptar, qué tanto se gana y qué pasa en el turno de la tarde. Incluye el gráfico de interacción.</li>
+<li>Cambia en la hoja <strong>Datos</strong> los tiempos del método 3 en la tarde, sumándoles 3 minutos, y repite el ANOVA. ¿Qué pasa con la interacción? ¿Cómo cambia el gráfico?</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya puedes analizar un experimento con dos factores y explicar sus resultados con números y gráficos.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Plantear hipótesis y decidir con el valor p.</li>
+<li>Verificar la igualdad de varianzas con la prueba F y comparar dos medias con la prueba t.</li>
+<li>Organizar un diseño factorial para el complemento de Excel y ejecutar el ANOVA de dos factores con réplicas.</li>
+<li>Interpretar la interacción y los efectos principales, apoyándote en el gráfico de interacción.</li>
+<li>Revisar los supuestos del ANOVA con los residuos.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Comparaciones múltiples: Tukey, Bonferroni.</li>
+<li>Diseños factoriales $2^k$ y diseños por bloques.</li>
+<li>ANOVA de dos factores sin réplicas (diseño en bloques completos al azar).</li>
+<li>Pruebas no paramétricas cuando no se cumplen los supuestos (Kruskal-Wallis).</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Montgomery, D. C. (2017). <em>Design and Analysis of Experiments</em> (9.ª ed.). Wiley.</p>
+<p>Gutiérrez Pulido, H. y De la Vara Salazar, R. (2012). <em>Análisis y diseño de experimentos</em> (3.ª ed.). McGraw-Hill.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>ANOVA y pruebas con el complemento de Excel: <a target="_blank" href="https://support.microsoft.com/excel/use-the-analysis-toolpak-to-perform-complex-data-analysis">Soporte de Microsoft – Analysis ToolPak</a></li>
+<li>Datos del codelab: <a href="recursos/Ensamble%20-%20datos.xlsx">Ensamble - datos.xlsx</a> (datos simulados con fines didácticos).</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>

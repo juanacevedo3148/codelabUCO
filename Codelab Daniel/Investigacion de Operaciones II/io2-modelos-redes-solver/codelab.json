@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-10T10:50:09-05:00",
+  "id": "io2-modelos-redes-solver",
+  "duration": 85,
+  "title": "Modelos de redes con Solver de Excel: ruta más corta y flujo de costo mínimo",
+  "summary": "Modelos de optimización en redes (ruta más corta y flujo de costo mínimo) resueltos con Solver de Excel, con análisis de sensibilidad",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "excel",
+    "investigacion-de-operaciones",
+    "optimizacion"
+  ],
+  "tags": [
+    "tutorial",
+    "web"
+  ],
+  "feedback": "mailto:dbetancur@uco.edu.co",
+  "url": "io2-modelos-redes-solver"
+}

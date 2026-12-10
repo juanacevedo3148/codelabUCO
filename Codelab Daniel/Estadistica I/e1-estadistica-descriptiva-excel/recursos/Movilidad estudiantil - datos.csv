@@ -1,0 +1,151 @@
+ID,Municipio,Medio de transporte,Jornada,Semestre,Tiempo de desplazamiento (min),Gasto semanal en transporte (COP)
+1,Rionegro,Bicicleta o a pie,Nocturna,7,30,0
+2,La Ceja,Bus,Diurna,1,53,36000
+3,Marinilla,Moto,Diurna,10,29,49500
+4,Rionegro,Bus,Nocturna,10,27,60000
+5,Rionegro,Carro,Diurna,3,20,75000
+6,El Carmen de Viboral,Bus,Nocturna,9,52,41500
+7,Guarne,Carro,Diurna,3,44,80000
+8,Rionegro,Moto,Diurna,5,57,35000
+9,La Ceja,Bus,Nocturna,2,54,35500
+10,Rionegro,Carro,Diurna,3,21,84500
+11,El Retiro,Moto,Nocturna,8,51,42500
+12,Guarne,Bus,Nocturna,3,59,39000
+13,La Ceja,Bus,Diurna,3,51,20500
+14,El Carmen de Viboral,Carro,Diurna,3,39,52500
+15,Marinilla,Bus,Diurna,3,47,49000
+16,Guarne,Bus,Nocturna,4,54,52000
+17,Marinilla,Bicicleta o a pie,Diurna,5,28,3000
+18,Rionegro,Bus,Nocturna,1,26,55000
+19,Rionegro,Bus,Diurna,10,37,32500
+20,Rionegro,Moto,Diurna,4,19,39500
+21,Marinilla,Bus,Diurna,5,50,44000
+22,Marinilla,Bus,Nocturna,1,47,48000
+23,La Ceja,Moto,Nocturna,5,31,38500
+24,Rionegro,Bicicleta o a pie,Diurna,1,25,3000
+25,Marinilla,Bicicleta o a pie,Diurna,3,34,4500
+26,Rionegro,Bus,Nocturna,9,33,59000
+27,Rionegro,Bicicleta o a pie,Diurna,2,15,3500
+28,La Ceja,Bus,Diurna,7,57,33000
+29,Marinilla,Carro,Nocturna,8,34,46000
+30,Rionegro,Bus,Diurna,8,29,45500
+31,Rionegro,Carro,Diurna,1,28,71500
+32,Guarne,Moto,Diurna,7,39,28000
+33,El Carmen de Viboral,Carro,Diurna,10,49,79000
+34,La Ceja,Bicicleta o a pie,Diurna,4,27,8500
+35,Rionegro,Bus,Nocturna,9,26,40000
+36,El Retiro,Moto,Nocturna,7,57,39000
+37,La Ceja,Moto,Diurna,9,43,33000
+38,Marinilla,Bus,Diurna,9,43,54500
+39,Guarne,Moto,Diurna,3,42,39500
+40,Rionegro,Bus,Nocturna,10,50,33000
+41,El Carmen de Viboral,Bus,Diurna,5,52,41500
+42,Rionegro,Moto,Nocturna,5,31,37000
+43,Rionegro,Moto,Nocturna,1,20,33000
+44,El Carmen de Viboral,Moto,Diurna,9,33,28000
+45,Rionegro,Moto,Diurna,1,19,29000
+46,Marinilla,Moto,Diurna,8,33,28000
+47,La Ceja,Bicicleta o a pie,Diurna,10,30,4000
+48,Rionegro,Bus,Diurna,3,30,40000
+49,El Carmen de Viboral,Bus,Diurna,1,59,56000
+50,Marinilla,Bus,Diurna,6,60,33500
+51,La Ceja,Carro,Diurna,9,32,75500
+52,Rionegro,Carro,Nocturna,3,25,57500
+53,Marinilla,Bus,Diurna,7,45,38000
+54,Marinilla,Moto,Diurna,3,38,29500
+55,Marinilla,Carro,Diurna,4,48,41500
+56,La Ceja,Carro,Diurna,5,33,77000
+57,La Ceja,Bus,Diurna,5,56,36500
+58,Marinilla,Bus,Diurna,7,47,42500
+59,Rionegro,Bicicleta o a pie,Nocturna,2,22,7500
+60,El Carmen de Viboral,Carro,Diurna,1,36,60000
+61,Marinilla,Bus,Diurna,3,49,36500
+62,Rionegro,Moto,Diurna,4,38,28000
+63,Marinilla,Bus,Nocturna,8,52,51000
+64,Rionegro,Moto,Nocturna,4,19,24500
+65,Guarne,Bus,Diurna,8,56,35000
+66,El Retiro,Bus,Nocturna,3,80,40000
+67,Rionegro,Bus,Diurna,1,42,41000
+68,Rionegro,Bicicleta o a pie,Nocturna,8,30,6000
+69,El Carmen de Viboral,Moto,Nocturna,5,43,16500
+70,Rionegro,Bus,Nocturna,3,27,47000
+71,La Ceja,Bus,Diurna,7,60,46500
+72,Marinilla,Moto,Nocturna,6,38,25500
+73,El Carmen de Viboral,Moto,Diurna,5,39,32000
+74,El Retiro,Moto,Diurna,9,47,27000
+75,Guarne,Bus,Diurna,9,71,52500
+76,La Ceja,Bus,Diurna,10,48,40500
+77,Rionegro,Moto,Diurna,4,32,9500
+78,El Retiro,Bicicleta o a pie,Diurna,2,21,4000
+79,Rionegro,Moto,Diurna,5,19,23500
+80,Rionegro,Bicicleta o a pie,Diurna,3,24,8000
+81,Rionegro,Bus,Diurna,5,36,42500
+82,La Ceja,Bus,Diurna,3,46,40500
+83,Marinilla,Carro,Diurna,10,34,61500
+84,Rionegro,Moto,Nocturna,4,23,35500
+85,Rionegro,Moto,Diurna,6,22,36500
+86,La Ceja,Bus,Diurna,3,47,36000
+87,Marinilla,Bus,Nocturna,3,58,48500
+88,La Ceja,Moto,Diurna,8,33,32000
+89,La Ceja,Bus,Nocturna,4,51,40000
+90,Guarne,Bus,Diurna,5,77,53000
+91,Guarne,Carro,Diurna,9,40,77000
+92,Rionegro,Bicicleta o a pie,Diurna,1,27,6000
+93,El Retiro,Bicicleta o a pie,Diurna,2,29,6000
+94,El Carmen de Viboral,Moto,Diurna,3,33,42500
+95,La Ceja,Bus,Diurna,2,61,52500
+96,La Ceja,Bus,Nocturna,3,53,46500
+97,Marinilla,Moto,Diurna,1,44,21500
+98,Guarne,Bus,Nocturna,8,61,21000
+99,Rionegro,Bus,Diurna,7,26,28500
+100,La Ceja,Bus,Diurna,2,46,40500
+101,Guarne,Bicicleta o a pie,Diurna,8,16,1500
+102,Rionegro,Bus,Diurna,1,26,50500
+103,La Ceja,Bus,Nocturna,2,51,41000
+104,Marinilla,Bicicleta o a pie,Diurna,7,24,3000
+105,El Carmen de Viboral,Moto,Nocturna,9,42,29500
+106,Rionegro,Carro,Diurna,1,19,63000
+107,La Ceja,Bus,Diurna,1,55,32500
+108,Guarne,Bicicleta o a pie,Diurna,8,34,4000
+109,La Ceja,Bicicleta o a pie,Nocturna,9,8,0
+110,Rionegro,Moto,Diurna,2,43,29000
+111,La Ceja,Bicicleta o a pie,Diurna,7,9,6500
+112,Rionegro,Moto,Diurna,7,18,27000
+113,La Ceja,Bus,Diurna,1,63,33500
+114,Rionegro,Carro,Diurna,4,29,62500
+115,Rionegro,Moto,Diurna,1,25,20000
+116,Rionegro,Bus,Diurna,1,27,32000
+117,Rionegro,Moto,Nocturna,3,23,47500
+118,La Ceja,Bus,Nocturna,7,49,37500
+119,Rionegro,Bicicleta o a pie,Nocturna,6,31,5500
+120,Marinilla,Moto,Diurna,1,33,23000
+121,La Ceja,Bus,Diurna,10,50,43500
+122,Guarne,Bicicleta o a pie,Diurna,8,30,1000
+123,Rionegro,Bicicleta o a pie,Nocturna,1,34,1500
+124,Rionegro,Carro,Diurna,10,24,54500
+125,Rionegro,Moto,Diurna,10,23,34000
+126,Rionegro,Moto,Diurna,3,29,34500
+127,La Ceja,Bus,Diurna,5,57,45500
+128,Guarne,Bus,Nocturna,5,60,29500
+129,Marinilla,Bus,Diurna,7,49,51000
+130,La Ceja,Bus,Diurna,8,54,33000
+131,El Retiro,Carro,Nocturna,8,40,75500
+132,El Carmen de Viboral,Bus,Diurna,4,63,57500
+133,El Carmen de Viboral,Bus,Nocturna,4,57,37500
+134,Guarne,Moto,Nocturna,6,48,20500
+135,Rionegro,Bicicleta o a pie,Diurna,3,21,2000
+136,La Ceja,Carro,Diurna,1,33,51000
+137,El Carmen de Viboral,Moto,Diurna,5,33,29500
+138,Guarne,Bicicleta o a pie,Diurna,4,18,3000
+139,Rionegro,Moto,Diurna,8,19,26000
+140,La Ceja,Carro,Nocturna,3,40,49500
+141,La Ceja,Bus,Diurna,10,56,53000
+142,Marinilla,Bus,Diurna,7,49,41500
+143,Rionegro,Bicicleta o a pie,Diurna,8,29,3000
+144,Rionegro,Moto,Nocturna,7,21,16500
+145,El Retiro,Moto,Nocturna,10,52,32000
+146,Rionegro,Moto,Diurna,7,25,9500
+147,Rionegro,Bus,Nocturna,10,29,57000
+148,Rionegro,Bus,Diurna,9,34,26000
+149,Rionegro,Moto,Diurna,8,21,25500
+150,Rionegro,Carro,Diurna,10,25,55500

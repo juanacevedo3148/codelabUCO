@@ -1,0 +1,352 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Programación entera con variables binarias: ¿dónde abrir los centros de distribución?</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+    google-codelab-step table { border-collapse: collapse; margin: 12px 0; }
+    google-codelab-step th, google-codelab-step td { border: 1px solid #ccc; padding: 4px 10px; }
+    google-codelab-step th { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="io2-programacion-entera-binarias-solver"
+                  title="Programación entera con variables binarias: ¿dónde abrir los centros de distribución?"
+                  environment="web"
+                  feedback-link="mailto:dbetancur@uco.edu.co">
+    
+      <google-codelab-step label="Presentación" duration="5">
+        <h2 is-upgraded>Acerca de este Codelab ...</h2>
+<ul>
+<li>📅 <strong>Última actualización:</strong> Diciembre 9, 2026</li>
+<li>👤 <strong>Autor:</strong> Daniel Betancur Trujillo</li>
+<li>🏷️ <strong>Título:</strong> Programación entera con variables binarias: ¿dónde abrir los centros de distribución?</li>
+<li>⏱️ <strong>Duración:</strong> 85 minutos.</li>
+<li>📚 <strong>Curso:</strong> Investigación de Operaciones II.</li>
+<li>📋 <strong>Prerrequisitos:</strong> Programación lineal y el codelab de modelos de redes. Excel con el complemento <strong>Solver</strong> activado. Descargar <a href="recursos/Localizacion%20CEDI%20-%20plantilla.xlsx">Localizacion CEDI - plantilla.xlsx</a>.</li>
+</ul>
+<p><strong>¡Bienvenidos a este codelab de programación entera con variables binarias!</strong></p>
+<p>Una empresa de consumo masivo quiere atender a seis zonas del Valle de Aburrá y del Oriente antioqueño. Puede abrir centros de distribución (CEDI) en cuatro municipios candidatos: Guarne, Rionegro, Marinilla y La Ceja. Abrir un CEDI tiene un <strong>costo fijo</strong> mensual (arriendo, personal y servicios), y cada unidad enviada tiene un <strong>costo de transporte</strong>. ¿Cuáles CEDI conviene abrir y cómo se reparte la demanda?</p>
+<aside class="special"><p><strong>Nota:</strong> Las variables binarias (0 o 1) permiten modelar decisiones de "sí o no": abrir o no una planta, aprobar o no un proyecto, asignar o no una tarea. Con ellas la programación lineal puede representar costos fijos y condiciones lógicas.</p></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Redondear la solución de un modelo lineal no garantiza obtener la mejor solución entera, y a veces ni siquiera una solución factible. Por eso hacen falta métodos específicos como el de <strong>ramificación y acotamiento</strong>.</p></aside>
+<h2 is-upgraded>Archivos del codelab</h2>
+<p>Descarga los archivos antes de empezar:</p>
+<p><a href="recursos/Localizacion%20CEDI%20-%20plantilla.xlsx" download><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Plantilla (Excel): Localizacion CEDI - plantilla.xlsx</paper-button></a></p>
+
+<h2 is-upgraded>Resumen General y Ruta de Aprendizaje</h2>
+<p>Al finalizar este codelab podrás:</p>
+<ul>
+<li>Modelar costos fijos con variables binarias y restricciones de capacidad del tipo "si abro, puedo enviar".</li>
+<li>Escribir restricciones lógicas con variables binarias (a lo sumo $k$, si–entonces, excluyentes).</li>
+<li>Resolver modelos enteros mixtos con Solver.</li>
+<li>Comparar la relajación lineal con la solución entera y relacionarlas con la ramificación y acotamiento.</li>
+</ul>
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conceptos clave" duration="15">
+        <h2 is-upgraded>Variables del modelo</h2>
+<ul>
+<li>$y_i \in \{0, 1\}$: vale 1 si se abre el CEDI $i$.</li>
+<li>$x_{ij} \ge 0$: unidades enviadas al mes desde el CEDI $i$ a la zona $j$.</li>
+</ul>
+<h2 is-upgraded>Modelo de localización con capacidad</h2>
+<p>$$\min \ \sum_{i} f_i\,y_i + \sum_{i}\sum_{j} c_{ij}\,x_{ij}$$</p>
+<p>$$\text{sujeto a} \quad \sum_{i} x_{ij} = d_j \quad \text{(cada zona recibe su demanda)}$$</p>
+<p>$$\sum_{j} x_{ij} \le K_i\,y_i \quad \text{(solo se envía desde un CEDI abierto, hasta su capacidad)}$$</p>
+<p>$$y_i \in \{0,1\}, \quad x_{ij} \ge 0$$</p>
+<p>La restricción de capacidad es la clave: si $y_i = 0$, el lado derecho vale 0 y el CEDI no puede enviar nada; si $y_i = 1$, puede enviar hasta $K_i$.</p>
+<h2 is-upgraded>Restricciones lógicas con binarias</h2>
+<table>
+<thead>
+<tr>
+<th>Condición</th>
+<th>Restricción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir a lo sumo 2 CEDI</td>
+<td>$y_1 + y_2 + y_3 + y_4 \le 2$</td>
+</tr>
+<tr>
+<td>Abrir al menos uno entre Guarne y Rionegro</td>
+<td>$y_G + y_R \ge 1$</td>
+</tr>
+<tr>
+<td>Guarne y Rionegro son excluyentes</td>
+<td>$y_G + y_R \le 1$</td>
+</tr>
+<tr>
+<td>Si se abre Marinilla, se abre La Ceja</td>
+<td>$y_M \le y_{LC}$</td>
+</tr>
+</tbody>
+</table>
+<aside class="special"><p><strong>Ejemplo:</strong> ¿Por qué $y_M \le y_{LC}$ representa "si Marinilla, entonces La Ceja"? Revisemos los casos. Si $y_M = 1$, la restricción obliga a que $y_{LC} = 1$. Si $y_M = 0$, la restricción queda $0 \le y_{LC}$, que se cumple con cualquier valor: La Ceja puede abrirse o no.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> Escribe la restricción para "se abren exactamente dos CEDI, y si se abre La Ceja no se abre Marinilla".</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Los datos" duration="5">
+        <p>Cifras en miles de pesos; capacidad y demanda en unidades por mes.</p>
+<table>
+<thead>
+<tr>
+<th>CEDI</th>
+<th>Medellín</th>
+<th>Envigado</th>
+<th>Rionegro</th>
+<th>El Santuario</th>
+<th>La Ceja</th>
+<th>El Retiro</th>
+<th>Costo fijo</th>
+<th>Capacidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guarne</td>
+<td>40</td>
+<td>55</td>
+<td>35</td>
+<td>70</td>
+<td>75</td>
+<td>60</td>
+<td>60 000</td>
+<td>900</td>
+</tr>
+<tr>
+<td>Rionegro</td>
+<td>70</td>
+<td>70</td>
+<td>10</td>
+<td>45</td>
+<td>35</td>
+<td>40</td>
+<td>75 000</td>
+<td>800</td>
+</tr>
+<tr>
+<td>Marinilla</td>
+<td>90</td>
+<td>100</td>
+<td>30</td>
+<td>20</td>
+<td>55</td>
+<td>70</td>
+<td>50 000</td>
+<td>600</td>
+</tr>
+<tr>
+<td>La Ceja</td>
+<td>95</td>
+<td>75</td>
+<td>35</td>
+<td>65</td>
+<td>10</td>
+<td>25</td>
+<td>45 000</td>
+<td>500</td>
+</tr>
+<tr>
+<td><strong>Demanda</strong></td>
+<td>420</td>
+<td>180</td>
+<td>200</td>
+<td>110</td>
+<td>140</td>
+<td>90</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>La demanda total es de 1140 unidades. Ningún CEDI puede atenderla solo: hay que abrir al menos dos.</p>
+<aside class="warning"><p><strong>Advertencia:</strong> Los costos y capacidades son ilustrativos y sirven para practicar el modelado.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Construir el modelo en Excel" duration="15">
+        <p>Abre <a href="recursos/Localizacion%20CEDI%20-%20plantilla.xlsx">Localizacion CEDI - plantilla.xlsx</a>. La hoja <strong>Modelo</strong> tiene:</p>
+<ol>
+<li><strong>Datos (filas 4 a 7):</strong> costos de transporte (B4:G7), costos fijos (H4:H7) y capacidades (I4:I7).</li>
+<li><strong>Variables (en amarillo):</strong>
+   * Unidades enviadas $x_{ij}$: B10:G13.
+   * Abrir CEDI $y_i$: J10:J13.</li>
+<li><strong>Fórmulas auxiliares:</strong>
+   * Total enviado por cada CEDI: <code>=SUMA(B10:G10)</code> en H10.
+   * Capacidad disponible: <code>=I4*J10</code> en I10 (capacidad × abrir).
+   * Total recibido por cada zona: <code>=SUMA(B10:B13)</code> en la fila 14.</li>
+<li><strong>Objetivo:</strong>
+   * Costo de transporte: <code>=SUMAPRODUCTO(B4:G7;B10:G13)</code>.
+   * Costo fijo: <code>=SUMAPRODUCTO(H4:H7;J10:J13)</code>.
+   * Costo total (B19): la suma de los dos.</li>
+</ol>
+<aside class="special"><p><strong>Nota:</strong> La fórmula <code>=I4*J10</code> es la versión en Excel de $K_i\,y_i$. Así la restricción "total enviado ≤ capacidad × abrir" se escribe como H10:H13 &lt;= I10:I13.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Resolver con Solver" duration="10">
+        <ol>
+<li><strong>Establecer objetivo:</strong> <code>$B$19</code>, <strong>Mín</strong>.</li>
+<li><strong>Cambiando las celdas:</strong> <code>$B$10:$G$13;$J$10:$J$13</code>.</li>
+<li><strong>Restricciones:</strong>
+   * <code>$B$14:$G$14 = $B$15:$G$15</code> (demanda).
+   * <code>$H$10:$H$13 &lt;= $I$10:$I$13</code> (capacidad condicionada a abrir).
+   * <code>$J$10:$J$13 = binario</code> (en el cuadro de restricción elige <strong>bin</strong>).</li>
+<li>Método <strong>Simplex LP</strong> y variables no negativas.</li>
+<li>Resolver.</li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> La solución óptima abre <strong>Guarne y La Ceja</strong>, con un costo total de <strong>149 500</strong> miles de pesos al mes: 105 000 de costos fijos y 44 500 de transporte.</p>
+
+<table>
+<thead>
+<tr>
+<th>CEDI</th>
+<th>Medellín</th>
+<th>Envigado</th>
+<th>Rionegro</th>
+<th>El Santuario</th>
+<th>La Ceja</th>
+<th>El Retiro</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guarne</td>
+<td>420</td>
+<td>180</td>
+<td>40</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>640 de 900</td>
+</tr>
+<tr>
+<td>La Ceja</td>
+<td>0</td>
+<td>0</td>
+<td>160</td>
+<td>110</td>
+<td>140</td>
+<td>90</td>
+<td>500 de 500</td>
+</tr>
+</tbody>
+</table></aside>
+
+<aside class="warning"><p><strong>Advertencia:</strong> Si en <strong>Opciones</strong> de Solver está marcado <strong>Omitir restricciones enteras</strong>, Solver ignora la condición binaria. Verifica que esté desmarcado y que la <strong>tolerancia de enteros</strong> sea 0 % para obtener el óptimo exacto.</p></aside>
+<h2 is-upgraded>Interpretación</h2>
+<ul>
+<li>Guarne atiende el Valle de Aburrá (Medellín y Envigado), que concentra la mitad de la demanda y está cerca.</li>
+<li>La Ceja trabaja a plena capacidad (500 de 500) y atiende el sur del Oriente. Por eso Guarne completa las 40 unidades de Rionegro que La Ceja ya no alcanza a enviar.</li>
+<li>Abrir Rionegro, aunque está en el centro de la red, no compensa su costo fijo de 75 000.</li>
+</ul>
+<p><img alt="Costo óptimo de cada combinación de CEDI" src="img/52903bff8976d2bf.png" /></p>
+<aside class="special"><p><strong>Nota:</strong> Con 4 candidatos hay solo 15 combinaciones posibles, y 10 de ellas tienen capacidad suficiente. Podríamos evaluarlas todas a mano, como en la gráfica. Pero con 30 candidatos serían más de mil millones de combinaciones: para eso existe la programación entera.</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Restricciones lógicas" duration="10">
+        <p>Agrega estas condiciones del negocio, una a la vez, y vuelve a resolver. Escribe cada restricción con una celda auxiliar, por ejemplo <code>=SUMA(J10:J13)</code> para el número de CEDI abiertos.</p>
+<ol>
+<li><strong>La Ceja no está disponible</strong> porque el arriendo se cayó: fija $y_{LC} = 0$.</li>
+<li><strong>Se deben abrir exactamente 3 CEDI</strong> para mejorar la cobertura.</li>
+<li><strong>Si se abre Marinilla, también debe abrirse La Ceja.</strong></li>
+</ol>
+<aside class="special"><p><strong>Punto de control:</strong> En el caso 1, la mejor opción pasa a ser Guarne + Marinilla, con un costo de 158 000 (8500 más). En el caso 2, la mejor combinación de tres CEDI es Guarne + Marinilla + La Ceja, con un costo de 193 550.</p></aside>
+
+<aside class="warning"><p><strong>Ejercicio:</strong> ¿Cuánto cuesta la exigencia de abrir tres CEDI frente a la solución óptima? ¿En qué situación valdría la pena pagar esa diferencia?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Relajación lineal y ramificación y acotamiento" duration="15">
+        <p>Quita la restricción <strong>binario</strong> y cámbiala por $0 \le y_i \le 1$. Ese modelo es la <strong>relajación lineal</strong>.</p>
+<aside class="special"><p><strong>Punto de control:</strong> La relajación lineal da un costo de 122 750, con valores fraccionarios: $y_G = 0{,}889$, $y_M = 0{,}183$, $y_{LC} = 0{,}46$ y $y_R = 0$.</p></aside>
+<h2 is-upgraded>¿Qué significa?</h2>
+<ul>
+<li>Abrir "el 46 % de un CEDI" no tiene sentido físico: la relajación paga solo una parte del costo fijo, por eso su costo es menor.</li>
+<li>Su valor (122 750) es una <strong>cota inferior</strong>: ninguna solución entera puede costar menos.</li>
+<li>Si redondeamos ($y_G = 1$ y los demás a 0), solo abriríamos Guarne, que no tiene capacidad para las 1140 unidades: la solución redondeada <strong>no es factible</strong>.</li>
+</ul>
+<h2 is-upgraded>Ramificación y acotamiento (idea)</h2>
+<ol>
+<li>Resolver la relajación. Si la solución es entera, terminamos.</li>
+<li>Si no, elegir una variable fraccionaria, por ejemplo $y_{LC} = 0{,}46$, y crear dos subproblemas: uno con $y_{LC} = 0$ y otro con $y_{LC} = 1$.</li>
+<li>Resolver la relajación de cada subproblema. Descartar ("podar") los que sean infactibles o cuyo costo sea peor que la mejor solución entera conocida.</li>
+<li>Repetir hasta que no queden subproblemas abiertos.</li>
+</ol>
+<aside class="warning"><p><strong>Ejercicio:</strong> Haz a mano los dos primeros subproblemas con Solver: fija $y_{LC} = 0$ y resuelve la relajación; luego fija $y_{LC} = 1$ y resuelve. ¿Cuál rama parece más prometedora?</p></aside>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Reto final" duration="5">
+        <ol>
+<li>Agrega una restricción de servicio: El Santuario solo puede ser atendido desde Marinilla o Rionegro. ¿Cómo cambia la solución?</li>
+<li>La empresa recibe una oferta para ampliar la capacidad de La Ceja a 700 unidades por 8000 adicionales al mes. Modela la decisión con una nueva variable binaria y decide si conviene.</li>
+</ol>
+      </google-codelab-step>
+    
+      <google-codelab-step label="¡Felicitaciones!" duration="5">
+        <p>Terminaste el codelab. Ya puedes modelar decisiones de sí o no con variables binarias y resolverlas con Solver.</p>
+<h2 is-upgraded>¿Qué has aprendido?</h2>
+<ul>
+<li>Modelar costos fijos y capacidades condicionadas con variables binarias.</li>
+<li>Escribir restricciones lógicas: a lo sumo, al menos, excluyentes y si–entonces.</li>
+<li>Resolver un modelo entero mixto con Solver y revisar sus opciones.</li>
+<li>Interpretar la relajación lineal como cota inferior y entender la idea de la ramificación y acotamiento.</li>
+</ul>
+<h2 is-upgraded>¿En qué temas puedo profundizar?</h2>
+<ul>
+<li>Problemas de cubrimiento de conjuntos (set covering) y de la mochila.</li>
+<li>Programación de horarios y asignación de turnos con binarias.</li>
+<li>Planos de corte y heurísticas para problemas enteros grandes.</li>
+<li>Modelado algebraico en Python con PuLP o Pyomo.</li>
+</ul>
+<h2 is-upgraded>Referencias</h2>
+<p>Hillier, F. S. y Lieberman, G. J. (2021). <em>Introduction to Operations Research</em> (11.ª ed.). McGraw-Hill.</p>
+<p>Winston, W. L. (2004). <em>Investigación de operaciones: aplicaciones y algoritmos</em> (4.ª ed.). Thomson.</p>
+<h2 is-upgraded>Sobre el autor</h2>
+<aside class="special"><p><strong>Daniel Betancur Trujillo:</strong> Docente del programa de Ingeniería de Sistemas de la Facultad de Ingenierías de la Universidad Católica de Oriente y miembro del Grupo de Investigación en Ingeniería Multidisciplinar (GIMU).</p></aside>
+<h2 is-upgraded>Más Información</h2>
+<ul>
+<li>Solver: <a target="_blank" href="https://support.microsoft.com/es-ES/Excel/define-and-solve-a-problem-by-using-solver">Soporte de Microsoft – Definir y resolver un problema con Solver</a></li>
+<li>Plantilla del codelab: <a href="recursos/Localizacion%20CEDI%20-%20plantilla.xlsx">Localizacion CEDI - plantilla.xlsx</a>.</li>
+</ul>
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+</script>
+</body>
+
+</html>
